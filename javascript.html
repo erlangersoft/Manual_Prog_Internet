@@ -1,0 +1,2156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutorial Interactivo de JavaScript</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .progress-bar {
+            background: rgba(255,255,255,0.2);
+            border-radius: 10px;
+            height: 10px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #4CAF50, #81C784);
+            height: 100%;
+            width: 0%;
+            transition: width 0.5s ease;
+            border-radius: 10px;
+        }
+
+        .lesson-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 20px 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            display: none;
+            animation: slideIn 0.5s ease;
+        }
+
+        .lesson-card.active {
+            display: block;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .lesson-title {
+            color: #5e72e4;
+            font-size: 2rem;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #5e72e4;
+            padding-bottom: 10px;
+        }
+
+        .concept {
+            background: #f8f9fa;
+            border-left: 4px solid #5e72e4;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .example {
+            background: #e8f5e8;
+            border: 1px solid #4CAF50;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .code-block {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 20px;
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+            margin: 15px 0;
+            position: relative;
+            white-space: pre-wrap;
+            line-height: 1.5;
+            overflow-wrap: break-word;
+            counter-reset: line;
+            padding-left: 60px;
+        }
+
+        .code-block::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 50px;
+            background: #1a202c;
+            border-radius: 10px 0 0 10px;
+            border-right: 2px solid #4a5568;
+        }
+
+        .code-block .line {
+            display: block;
+            counter-increment: line;
+        }
+
+        .code-block .line::before {
+            content: counter(line);
+            position: absolute;
+            left: 10px;
+            width: 30px;
+            text-align: right;
+            color: #718096;
+            font-size: 12px;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+
+        .run-btn {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            margin-top: 10px;
+            transition: background 0.3s;
+        }
+
+        .run-btn:hover {
+            background: #45a049;
+        }
+
+        .output {
+            background: #1a202c;
+            color: #68d391;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 10px;
+            font-family: monospace;
+            min-height: 50px;
+            border: 2px solid #4a5568;
+            white-space: pre-wrap;
+            overflow-wrap: break-word;
+            overflow-x: auto;
+        }
+
+        .exercise {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .exercise h3 {
+            color: #e17055;
+            margin-bottom: 15px;
+        }
+
+        .exercise-input {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            margin: 10px 0;
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .check-btn {
+            background: #e17055;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-right: 10px;
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+
+        .nav-btn {
+            background: #5e72e4;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        .nav-btn:hover {
+            background: #4c63d2;
+            transform: translateY(-2px);
+        }
+
+        .nav-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .lesson-menu {
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .lesson-item {
+            color: white;
+            padding: 10px 15px;
+            margin: 5px 0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .lesson-item:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+        .lesson-item.completed {
+            background: rgba(76, 175, 80, 0.3);
+        }
+
+        .lesson-item.active {
+            background: rgba(255,255,255,0.2);
+            font-weight: bold;
+        }
+
+        .success {
+            color: #4CAF50;
+            font-weight: bold;
+        }
+
+        .error {
+            color: #f44336;
+            font-weight: bold;
+        }
+
+        .interactive-demo {
+            background: #f0f8ff;
+            border: 2px solid #87ceeb;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .demo-controls {
+            margin: 15px 0;
+        }
+
+        .demo-controls input, .demo-controls select {
+            padding: 8px;
+            margin: 5px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+
+        .highlight {
+            background: yellow;
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+
+        /* Tutorial Navigation Styles */
+        .tutorial-nav-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding: 15px 0;
+        }
+
+        .back-to-home-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 0.9em;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .back-to-home-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+            background: linear-gradient(135deg, #5a67d8 0%, #6b46c1 100%);
+        }
+
+        .tutorial-info {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .tutorial-badge {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.8em;
+            font-weight: 600;
+        }
+
+        .tutorial-level {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.8em;
+            font-weight: 600;
+        }
+
+        /* Tutorial Navigation Bottom */
+        .tutorial-nav-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 40px;
+            padding: 25px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .nav-left, .nav-right {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .tutorial-nav-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .tutorial-nav-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            border-color: rgba(255, 255, 255, 0.6);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 255, 255, 0.2);
+        }
+
+        .tutorial-nav-btn.btn-next {
+            background: linear-gradient(135deg, #4ecdc4 0%, #44a08d 100%);
+            border-color: #4ecdc4;
+        }
+
+        .tutorial-nav-btn.btn-next:hover {
+            background: linear-gradient(135deg, #3bb3af 0%, #3a8d7a 100%);
+            box-shadow: 0 6px 20px rgba(78, 205, 196, 0.4);
+        }
+
+        .tutorial-nav-btn.disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+
+        .completion-message {
+            display: none;
+            text-align: center;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 20px;
+            margin: 30px 0;
+            box-shadow: 0 8px 25px rgba(79, 172, 254, 0.3);
+        }
+
+        .completion-message.show {
+            display: block;
+            animation: slideDown 0.5s ease;
+        }
+
+        .completion-content {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .completion-icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .completion-message h3 {
+            margin-bottom: 15px;
+            font-size: 1.8em;
+        }
+
+        .completion-message p {
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .completion-btn {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+
+        .completion-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            border-color: rgba(255, 255, 255, 0.6);
+            transform: translateY(-2px);
+        }
+
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        /* Toast notifications */
+        .toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            z-index: 1001;
+            opacity: 0;
+            transform: translateX(100%);
+            transition: all 0.3s ease;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .toast.success {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        .toast.warning {
+            background: linear-gradient(135deg, #ffc107 0%, #ff8f00 100%);
+        }
+
+        .toast.error {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .tutorial-nav-bottom {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .nav-left, .nav-right {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .tutorial-nav-top {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+
+        /* Clases adicionales para evitar estilos inline */
+        .dom-demo {
+            padding: 20px;
+            border: 2px solid #ddd;
+            margin: 10px 0;
+            border-radius: 5px;
+        }
+
+        .test-div {
+            padding: 10px;
+            border: 1px solid #ccc;
+            margin: 10px 0;
+        }
+
+        .completion-section {
+            text-align: center;
+            padding: 40px;
+        }
+
+        .completion-title {
+            color: #4CAF50;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .completion-summary {
+            background: linear-gradient(135deg, #4CAF50, #81C784);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+
+        .completion-list {
+            text-align: left;
+            margin: 20px 0;
+            font-size: 1.1rem;
+        }
+
+        .next-steps {
+            background: #f0f8ff;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .next-steps-title {
+            color: #5e72e4;
+        }
+
+        .next-steps-list {
+            text-align: left;
+            margin: 10px 0;
+        }
+
+        .restart-btn {
+            font-size: 1.2rem;
+            padding: 20px 40px;
+        }
+
+        .lesson-menu h3 {
+            color: white;
+            margin-bottom: 15px;
+        }
+        .bottom-navigation {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            padding: 20px;
+            text-align: center;
+            margin-top: 40px;
+            border-radius: 15px;
+        }
+
+        .bottom-navigation h3 {
+            color: white;
+            margin-bottom: 15px;
+        }
+
+        .bottom-nav-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .bottom-nav-links .nav-link {
+            background: rgba(255,255,255,0.1);
+            border: 2px solid rgba(255,255,255,0.2);
+            color: white;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .bottom-nav-links .nav-link:hover {
+            background: rgba(255,255,255,0.2);
+            border-color: rgba(255,255,255,0.4);
+            transform: translateY(-2px);
+        }
+
+        .bottom-nav-links .nav-link.active {
+            background: rgba(255,255,255,0.3);
+            border-color: rgba(255,255,255,0.5);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="tutorial-nav-top">
+                <a href="index.html" class="back-to-home-btn" title="Volver al menú principal">
+                    <span>🏠</span>
+                    <span>Menú Principal</span>
+                </a>
+                <div class="tutorial-info">
+                    <span class="tutorial-badge">Tutorial 4/7</span>
+                    <span class="tutorial-level">Intermedio</span>
+                </div>
+            </div>
+            
+            <h1>🚀 Tutorial Interactivo de JavaScript</h1>
+            <p>Aprende JavaScript de forma práctica y divertida</p>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressBar"></div>
+        </div>
+
+        <div class="lesson-menu" id="lessonMenu">
+            <!-- Se generará dinámicamente -->
+        </div>
+
+        <!-- Lección 1: Introducción -->
+        <div class="lesson-card active" id="lesson-1">
+            <h2 class="lesson-title">🌟 Lección 1: Introducción a JavaScript</h2>
+            
+            <div class="concept">
+                <h3>¿Qué es JavaScript?</h3>
+                <p>JavaScript es un lenguaje de programación dinámico que se ejecuta en el navegador y permite crear páginas web interactivas. Es uno de los lenguajes más populares del mundo.</p>
+            </div>
+
+            <div class="example">
+                <h3>Tu primer programa JavaScript:</h3>
+                <div class="code-block">
+console.log("¡Hola, mundo!");
+console.log("Bienvenido a JavaScript");
+                </div>
+                <button class="run-btn" onclick="runCode(`console.log('¡Hola, mundo!'); console.log('Bienvenido a JavaScript');`, 'output1')">Ejecutar</button>
+                <div class="output" id="output1"></div>
+            </div>
+
+            <div class="exercise">
+                <h3>🎯 Ejercicio 1:</h3>
+                <p>Escribe un programa que muestre tu nombre en la consola usando console.log()</p>
+                <textarea class="exercise-input" id="exercise1" placeholder="Escribe tu código aquí..."></textarea>
+                <button class="check-btn" onclick="checkExercise(1)">Verificar</button>
+                <div id="result1"></div>
+            </div>
+        </div>
+
+        <!-- Lección 2: Variables -->
+        <div class="lesson-card" id="lesson-2">
+            <h2 class="lesson-title">📦 Lección 2: Variables</h2>
+            
+            <div class="concept">
+                <h3>¿Qué son las variables?</h3>
+                <p>Las variables son contenedores que almacenan datos. En JavaScript puedes usar <code>let</code>, <code>const</code> y <code>var</code> para declarar variables.</p>
+                <ul>
+                    <li><strong>let</strong>: Variable que puede cambiar</li>
+                    <li><strong>const</strong>: Variable constante (no cambia)</li>
+                    <li><strong>var</strong>: Forma antigua (evita usarla)</li>
+                </ul>
+            </div>
+
+            <div class="interactive-demo">
+                <h3>Demo Interactiva:</h3>
+                <div class="demo-controls">
+                    <input type="text" id="varName" placeholder="Nombre de variable" value="miNombre">
+                    <input type="text" id="varValue" placeholder="Valor" value="Juan">
+                    <button onclick="createVariable()">Crear Variable</button>
+                </div>
+                <div class="code-block" id="varDemo"></div>
+                <button class="run-btn" onclick="runVarDemo()">Ejecutar</button>
+                <div class="output" id="varOutput"></div>
+            </div>
+
+            <div class="example">
+                <h3>Ejemplos de variables:</h3>
+                <div class="code-block">
+let edad = 25;
+const nombre = "Ana";
+let esEstudiante = true;
+
+console.log("Nombre:", nombre);
+console.log("Edad:", edad);
+console.log("¿Es estudiante?", esEstudiante);
+
+// Cambiando el valor
+edad = 26;
+console.log("Nueva edad:", edad);
+                </div>
+                <button class="run-btn" onclick="runCode(`
+let edad = 25;
+const nombre = 'Ana';
+let esEstudiante = true;
+console.log('Nombre:', nombre);
+console.log('Edad:', edad);
+console.log('¿Es estudiante?', esEstudiante);
+edad = 26;
+console.log('Nueva edad:', edad);
+                `, 'output2')">Ejecutar</button>
+                <div class="output" id="output2"></div>
+            </div>
+
+            <div class="exercise">
+                <h3>🎯 Ejercicio 2:</h3>
+                <p>Crea tres variables: tu nombre (const), tu edad (let) y si tienes mascota (boolean). Muestra toda la información en la consola.</p>
+                <textarea class="exercise-input" id="exercise2" placeholder="Escribe tu código aquí..."></textarea>
+                <button class="check-btn" onclick="checkExercise(2)">Verificar</button>
+                <div id="result2"></div>
+            </div>
+        </div>
+
+        <!-- Lección 3: Tipos de Datos -->
+        <div class="lesson-card" id="lesson-3">
+            <h2 class="lesson-title">🔢 Lección 3: Tipos de Datos</h2>
+            
+            <div class="concept">
+                <h3>Tipos de datos principales:</h3>
+                <p>JavaScript tiene varios tipos de datos primitivos:</p>
+                <ul>
+                    <li><strong>Number</strong>: 42, 3.14, -10</li>
+                    <li><strong>String</strong>: "Hola", 'JavaScript'</li>
+                    <li><strong>Boolean</strong>: true, false</li>
+                    <li><strong>Undefined</strong>: variable sin valor</li>
+                    <li><strong>Null</strong>: valor nulo intencionalmente</li>
+                </ul>
+            </div>
+
+            <div class="example">
+                <h3>Verificando tipos de datos:</h3>
+                <div class="code-block">
+let numero = 42;
+let texto = "Hola JavaScript";
+let verdadero = true;
+let indefinido;
+let nulo = null;
+
+console.log(typeof numero);     // "number"
+console.log(typeof texto);      // "string" 
+console.log(typeof verdadero);  // "boolean"
+console.log(typeof indefinido); // "undefined"
+console.log(typeof nulo);       // "object" (peculiaridad de JS)
+                </div>
+                <button class="run-btn" onclick="runCode(`
+let numero = 42;
+let texto = 'Hola JavaScript';
+let verdadero = true;
+let indefinido;
+let nulo = null;
+console.log('typeof numero:', typeof numero);
+console.log('typeof texto:', typeof texto);
+console.log('typeof verdadero:', typeof verdadero);
+console.log('typeof indefinido:', typeof indefinido);
+console.log('typeof nulo:', typeof nulo);
+                `, 'output3')">Ejecutar</button>
+                <div class="output" id="output3"></div>
+            </div>
+
+            <div class="exercise">
+                <h3>🎯 Ejercicio 3:</h3>
+                <p>Crea variables de cada tipo de dato y usa typeof para mostrar su tipo. Incluye al menos: un número, un string, un boolean y una variable undefined.</p>
+                <textarea class="exercise-input" id="exercise3" placeholder="Escribe tu código aquí..."></textarea>
+                <button class="check-btn" onclick="checkExercise(3)">Verificar</button>
+                <div id="result3"></div>
+            </div>
+        </div>
+
+        <!-- Lección 4: Operadores -->
+        <div class="lesson-card" id="lesson-4">
+            <h2 class="lesson-title">⚡ Lección 4: Operadores</h2>
+            
+            <div class="concept">
+                <h3>Tipos de operadores:</h3>
+                <p><strong>Aritméticos:</strong> +, -, *, /, % (módulo), ** (exponente)</p>
+                <p><strong>Comparación:</strong> ==, ===, !=, !==, <, >, <=, >=</p>
+                <p><strong>Lógicos:</strong> && (y), || (o), ! (no)</p>
+                <p><strong>Asignación:</strong> =, +=, -=, *=, /=</p>
+            </div>
+
+            <div class="interactive-demo">
+                <h3>Calculadora Interactiva:</h3>
+                <div class="demo-controls">
+                    <input type="number" id="num1" placeholder="Número 1" value="10">
+                    <select id="operator">
+                        <option value="+">+</option>
+                        <option value="-">-</option>
+                        <option value="*">*</option>
+                        <option value="/">/</option>
+                        <option value="%">%</option>
+                    </select>
+                    <input type="number" id="num2" placeholder="Número 2" value="5">
+                    <button onclick="calculate()">Calcular</button>
+                </div>
+                <div class="output" id="calcOutput"></div>
+            </div>
+
+            <div class="example">
+                <h3>Ejemplos de operadores:</h3>
+                <div class="code-block">
+// Operadores aritméticos
+let a = 10;
+let b = 3;
+
+console.log("Suma:", a + b);        // 13
+console.log("Resta:", a - b);       // 7
+console.log("Multiplicación:", a * b); // 30
+console.log("División:", a / b);     // 3.333...
+console.log("Módulo:", a % b);      // 1
+
+// Operadores de comparación
+console.log("a > b:", a > b);       // true
+console.log("a === 10:", a === 10); // true
+
+// Operadores lógicos
+let edad = 20;
+let tieneLicencia = true;
+console.log("Puede conducir:", edad >= 18 && tieneLicencia);
+                </div>
+                <button class="run-btn" onclick="runCode(`
+let a = 10;
+let b = 3;
+console.log('Suma:', a + b);
+console.log('Resta:', a - b);
+console.log('Multiplicación:', a * b);
+console.log('División:', a / b);
+console.log('Módulo:', a % b);
+console.log('a > b:', a > b);
+console.log('a === 10:', a === 10);
+let edad = 20;
+let tieneLicencia = true;
+console.log('Puede conducir:', edad >= 18 && tieneLicencia);
+                `, 'output4')">Ejecutar</button>
+                <div class="output" id="output4"></div>
+            </div>
+
+            <div class="exercise">
+                <h3>🎯 Ejercicio 4:</h3>
+                <p>Crea un programa que calcule el área de un rectángulo (base * altura) y determine si el área es mayor a 100. Usa variables para base=12 y altura=8.</p>
+                <textarea class="exercise-input" id="exercise4" placeholder="Escribe tu código aquí..."></textarea>
+                <button class="check-btn" onclick="checkExercise(4)">Verificar</button>
+                <div id="result4"></div>
+            </div>
+        </div>
+
+        <!-- Lección 5: Condicionales -->
+        <div class="lesson-card" id="lesson-5">
+            <h2 class="lesson-title">🔀 Lección 5: Condicionales</h2>
+            
+            <div class="concept">
+                <h3>Estructuras condicionales:</h3>
+                <p>Los condicionales permiten que tu programa tome decisiones basadas en condiciones.</p>
+                <ul>
+                    <li><strong>if</strong>: ejecuta código si la condición es verdadera</li>
+                    <li><strong>else</strong>: ejecuta código si la condición es falsa</li>
+                    <li><strong>else if</strong>: evalúa múltiples condiciones</li>
+                    <li><strong>switch</strong>: para múltiples opciones específicas</li>
+                </ul>
+            </div>
+
+            <div class="interactive-demo">
+                <h3>Verificador de Edad:</h3>
+                <div class="demo-controls">
+                    <input type="number" id="ageInput" placeholder="Ingresa tu edad" value="18">
+                    <button onclick="checkAge()">Verificar</button>
+                </div>
+                <div class="output" id="ageOutput"></div>
+            </div>
+
+            <div class="example">
+                <h3>Ejemplos de condicionales:</h3>
+                <div class="code-block">
+let edad = 20;
+let tiempo = "soleado";
+
+// if-else simple
+if (edad >= 18) {
+    console.log("Eres mayor de edad");
+} else {
+    console.log("Eres menor de edad");
+}
+
+// if-else if-else
+if (edad < 13) {
+    console.log("Eres un niño");
+} else if (edad < 18) {
+    console.log("Eres un adolescente");
+} else if (edad < 65) {
+    console.log("Eres un adulto");
+} else {
+    console.log("Eres un adulto mayor");
+}
+
+// switch
+switch (tiempo) {
+    case "soleado":
+        console.log("¡Perfecto para salir!");
+        break;
+    case "lluvioso":
+        console.log("Mejor quédate en casa");
+        break;
+    default:
+        console.log("El clima está bien");
+}
+                </div>
+                <button class="run-btn" onclick="runCode(`
+let edad = 20;
+let tiempo = 'soleado';
+if (edad >= 18) {
+    console.log('Eres mayor de edad');
+} else {
+    console.log('Eres menor de edad');
+}
+if (edad < 13) {
+    console.log('Eres un niño');
+} else if (edad < 18) {
+    console.log('Eres un adolescente');
+} else if (edad < 65) {
+    console.log('Eres un adulto');
+} else {
+    console.log('Eres un adulto mayor');
+}
+switch (tiempo) {
+    case 'soleado':
+        console.log('¡Perfecto para salir!');
+        break;
+    case 'lluvioso':
+        console.log('Mejor quédate en casa');
+        break;
+    default:
+        console.log('El clima está bien');
+}
+                `, 'output5')">Ejecutar</button>
+                <div class="output" id="output5"></div>
+            </div>
+
+            <div class="exercise">
+                <h3>🎯 Ejercicio 5:</h3>
+                <p>Crea un programa que evalúe una calificación (0-100) y muestre: "Excelente" (90-100), "Bueno" (80-89), "Regular" (70-79), "Necesita mejorar" (<70).</p>
+                <textarea class="exercise-input" id="exercise5" placeholder="let calificacion = 85; // Cambia este valor&#10;// Tu código aquí..."></textarea>
+                <button class="check-btn" onclick="checkExercise(5)">Verificar</button>
+                <div id="result5"></div>
+            </div>
+        </div>
+
+        <!-- Lección 6: Bucles -->
+        <div class="lesson-card" id="lesson-6">
+            <h2 class="lesson-title">🔄 Lección 6: Bucles (Loops)</h2>
+            
+            <div class="concept">
+                <h3>¿Qué son los bucles?</h3>
+                <p>Los bucles permiten repetir código múltiples veces. Son fundamentales para automatizar tareas repetitivas.</p>
+                <ul>
+                    <li><strong>for</strong>: cuando sabes cuántas veces repetir</li>
+                    <li><strong>while</strong>: repite mientras la condición sea verdadera</li>
+                    <li><strong>do-while</strong>: ejecuta al menos una vez</li>
+                </ul>
+            </div>
+
+            <div class="interactive-demo">
+                <h3>Generador de Tablas de Multiplicar:</h3>
+                <div class="demo-controls">
+                    <input type="number" id="tableNumber" placeholder="Número" value="5" min="1" max="12">
+                    <button onclick="generateTable()">Generar Tabla</button>
+                </div>
+                <div class="output" id="tableOutput"></div>
+            </div>
+
+            <div class="example">
+                <h3>Ejemplos de bucles:</h3>
+                <div class="code-block">
+// Bucle for
+console.log("Contando del 1 al 5:");
+for (let i = 1; i <= 5; i++) {
+    console.log("Número:", i);
+}
+
+// Bucle while
+console.log("\\nContando hacia atrás:");
+let contador = 5;
+while (contador > 0) {
+    console.log("Contador:", contador);
+    contador--;
+}
+
+// Bucle do-while
+console.log("\\nEjecutar al menos una vez:");
+let numero = 10;
+do {
+    console.log("Número:", numero);
+    numero++;
+} while (numero < 10); // Falso, pero se ejecuta una vez
+
+// Recorrer un array
+let frutas = ["manzana", "banana", "naranja"];
+console.log("\\nFrutas:");
+for (let i = 0; i < frutas.length; i++) {
+    console.log((i + 1) + ".", frutas[i]);
+}
+                </div>
+                <button class="run-btn" onclick="runCode(`
+console.log('Contando del 1 al 5:');
+for (let i = 1; i <= 5; i++) {
+    console.log('Número:', i);
+}
+console.log('\\nContando hacia atrás:');
+let contador = 5;
+while (contador > 0) {
+    console.log('Contador:', contador);
+    contador--;
+}
+console.log('\\nEjecutar al menos una vez:');
+let numero = 10;
+do {
+    console.log('Número:', numero);
+    numero++;
+} while (numero < 10);
+let frutas = ['manzana', 'banana', 'naranja'];
+console.log('\\nFrutas:');
+for (let i = 0; i < frutas.length; i++) {
+    console.log((i + 1) + '.', frutas[i]);
+}
+                `, 'output6')">Ejecutar</button>
+                <div class="output" id="output6"></div>
+            </div>
+
+            <div class="exercise">
+                <h3>🎯 Ejercicio 6:</h3>
+                <p>Crea un programa que use un bucle for para calcular la suma de los números del 1 al 10 y muestre el resultado.</p>
+                <textarea class="exercise-input" id="exercise6" placeholder="// Calcula la suma de 1 + 2 + 3 + ... + 10&#10;// Tu código aquí..."></textarea>
+                <button class="check-btn" onclick="checkExercise(6)">Verificar</button>
+                <div id="result6"></div>
+            </div>
+        </div>
+
+        <!-- Lección 7: Funciones -->
+        <div class="lesson-card" id="lesson-7">
+            <h2 class="lesson-title">🔧 Lección 7: Funciones</h2>
+            
+            <div class="concept">
+                <h3>¿Qué son las funciones?</h3>
+                <p>Las funciones son bloques de código reutilizable que realizan una tarea específica. Son fundamentales para organizar y reutilizar código.</p>
+                <ul>
+                    <li><strong>Declaración</strong>: function nombreFuncion() {}</li>
+                    <li><strong>Expresión</strong>: const miFuncion = function() {}</li>
+                    <li><strong>Arrow function</strong>: const miFuncion = () => {}</li>
+                </ul>
+            </div>
+
+            <div class="interactive-demo">
+                <h3>Calculadora de Funciones:</h3>
+                <div class="demo-controls">
+                    <input type="number" id="funcNum1" placeholder="Número 1" value="8">
+                    <input type="number" id="funcNum2" placeholder="Número 2" value="3">
+                    <button onclick="testFunctions()">Probar Funciones</button>
+                </div>
+                <div class="output" id="funcOutput"></div>
+            </div>
+
+            <div class="example">
+                <h3>Ejemplos de funciones:</h3>
+                <div class="code-block">
+// Función básica
+function saludar() {
+    console.log("¡Hola desde una función!");
+}
+
+// Función con parámetros
+function saludarPersona(nombre) {
+    console.log("¡Hola, " + nombre + "!");
+}
+
+// Función que retorna un valor
+function sumar(a, b) {
+    return a + b;
+}
+
+// Arrow function
+const multiplicar = (a, b) => a * b;
+
+// Función con múltiples parámetros y lógica
+function calcularPromedio(nota1, nota2, nota3) {
+    const suma = nota1 + nota2 + nota3;
+    const promedio = suma / 3;
+    return promedio;
+}
+
+// Usando las funciones
+saludar();
+saludarPersona("Ana");
+console.log("Suma:", sumar(5, 3));
+console.log("Multiplicación:", multiplicar(4, 6));
+console.log("Promedio:", calcularPromedio(85, 90, 78));
+                </div>
+                <button class="run-btn" onclick="runCode(`
+function saludar() {
+    console.log('¡Hola desde una función!');
+}
+function saludarPersona(nombre) {
+    console.log('¡Hola, ' + nombre + '!');
+}
+function sumar(a, b) {
+    return a + b;
+}
+const multiplicar = (a, b) => a * b;
+function calcularPromedio(nota1, nota2, nota3) {
+    const suma = nota1 + nota2 + nota3;
+    const promedio = suma / 3;
+    return promedio;
+}
+saludar();
+saludarPersona('Ana');
+console.log('Suma:', sumar(5, 3));
+console.log('Multiplicación:', multiplicar(4, 6));
+console.log('Promedio:', calcularPromedio(85, 90, 78));
+                `, 'output7')">Ejecutar</button>
+                <div class="output" id="output7"></div>
+            </div>
+
+            <div class="exercise">
+                <h3>🎯 Ejercicio 7:</h3>
+                <p>Crea una función llamada "calcularCirculo" que reciba el radio como parámetro y retorne un objeto con el área y perímetro del círculo. (Área = π * r², Perímetro = 2 * π * r)</p>
+                <textarea class="exercise-input" id="exercise7" placeholder="function calcularCirculo(radio) {&#10;    // Tu código aquí...&#10;}"></textarea>
+                <button class="check-btn" onclick="checkExercise(7)">Verificar</button>
+                <div id="result7"></div>
+            </div>
+        </div>
+
+        <!-- Lección 8: Arrays -->
+        <div class="lesson-card" id="lesson-8">
+            <h2 class="lesson-title">📚 Lección 8: Arrays (Arreglos)</h2>
+            
+            <div class="concept">
+                <h3>¿Qué son los arrays?</h3>
+                <p>Los arrays son estructuras de datos que permiten almacenar múltiples valores en una sola variable. Son muy útiles para manejar listas de elementos.</p>
+                <ul>
+                    <li><strong>Declaración</strong>: let miArray = [1, 2, 3]</li>
+                    <li><strong>Acceso</strong>: miArray[0] // primer elemento</li>
+                    <li><strong>Métodos útiles</strong>: push(), pop(), length, forEach()</li>
+                </ul>
+            </div>
+
+            <div class="interactive-demo">
+                <h3>Gestor de Lista de Tareas:</h3>
+                <div class="demo-controls">
+                    <input type="text" id="taskInput" placeholder="Nueva tarea" value="Estudiar JavaScript">
+                    <button onclick="addTask()">Agregar Tarea</button>
+                    <button onclick="removeTask()">Eliminar Última</button>
+                    <button onclick="showTasks()">Mostrar Lista</button>
+                </div>
+                <div class="output" id="taskOutput"></div>
+            </div>
+
+            <div class="example">
+                <h3>Ejemplos con arrays:</h3>
+                <div class="code-block">
+// Crear arrays
+let numeros = [1, 2, 3, 4, 5];
+let frutas = ["manzana", "banana", "naranja"];
+let mixto = [1, "hola", true, null];
+
+console.log("Array de números:", numeros);
+console.log("Primer elemento:", numeros[0]);
+console.log("Longitud:", numeros.length);
+
+// Métodos de arrays
+frutas.push("uva");           // Agregar al final
+console.log("Después de push:", frutas);
+
+let ultimaFruta = frutas.pop(); // Eliminar del final
+console.log("Fruta eliminada:", ultimaFruta);
+console.log("Array actualizado:", frutas);
+
+// Recorrer arrays
+console.log("\\nRecorriendo con forEach:");
+frutas.forEach(function(fruta, indice) {
+    console.log(indice + ":", fruta);
+});
+
+// Otros métodos útiles
+let numerosPares = numeros.filter(num => num % 2 === 0);
+console.log("Números pares:", numerosPares);
+
+let numerosDobles = numeros.map(num => num * 2);
+console.log("Números multiplicados por 2:", numerosDobles);
+                </div>
+                <button class="run-btn" onclick="runCode(`
+let numeros = [1, 2, 3, 4, 5];
+let frutas = ['manzana', 'banana', 'naranja'];
+let mixto = [1, 'hola', true, null];
+console.log('Array de números:', numeros);
+console.log('Primer elemento:', numeros[0]);
+console.log('Longitud:', numeros.length);
+frutas.push('uva');
+console.log('Después de push:', frutas);
+let ultimaFruta = frutas.pop();
+console.log('Fruta eliminada:', ultimaFruta);
+console.log('Array actualizado:', frutas);
+console.log('\\nRecorriendo con forEach:');
+frutas.forEach(function(fruta, indice) {
+    console.log(indice + ':', fruta);
+});
+let numerosPares = numeros.filter(num => num % 2 === 0);
+console.log('Números pares:', numerosPares);
+let numerosDobles = numeros.map(num => num * 2);
+console.log('Números multiplicados por 2:', numerosDobles);
+                `, 'output8')">Ejecutar</button>
+                <div class="output" id="output8"></div>
+            </div>
+
+            <div class="exercise">
+                <h3>🎯 Ejercicio 8:</h3>
+                <p>Crea un array con 5 números, calcula su suma total y encuentra el número mayor usando un bucle for.</p>
+                <textarea class="exercise-input" id="exercise8" placeholder="let numeros = [10, 25, 8, 30, 15];&#10;// Tu código aquí..."></textarea>
+                <button class="check-btn" onclick="checkExercise(8)">Verificar</button>
+                <div id="result8"></div>
+            </div>
+        </div>
+
+        <!-- Lección 9: Objetos -->
+        <div class="lesson-card" id="lesson-9">
+            <h2 class="lesson-title">🎯 Lección 9: Objetos</h2>
+            
+            <div class="concept">
+                <h3>¿Qué son los objetos?</h3>
+                <p>Los objetos son estructuras de datos que permiten agrupar propiedades y métodos relacionados. Son la base de la programación orientada a objetos en JavaScript.</p>
+                <ul>
+                    <li><strong>Propiedades</strong>: variables dentro del objeto</li>
+                    <li><strong>Métodos</strong>: funciones dentro del objeto</li>
+                    <li><strong>Acceso</strong>: objeto.propiedad o objeto['propiedad']</li>
+                </ul>
+            </div>
+
+            <div class="interactive-demo">
+                <h3>Creador de Personas:</h3>
+                <div class="demo-controls">
+                    <input type="text" id="personName" placeholder="Nombre" value="Ana">
+                    <input type="number" id="personAge" placeholder="Edad" value="25">
+                    <input type="text" id="personJob" placeholder="Profesión" value="Desarrolladora">
+                    <button onclick="createPerson()">Crear Persona</button>
+                </div>
+                <div class="output" id="personOutput"></div>
+            </div>
+
+            <div class="example">
+                <h3>Ejemplos con objetos:</h3>
+                <div class="code-block">
+// Crear un objeto
+let persona = {
+    nombre: "Juan",
+    edad: 30,
+    profesion: "Programador",
+    esEstudiante: false,
+    
+    // Método del objeto
+    presentarse: function() {
+        return "Hola, soy " + this.nombre + " y tengo " + this.edad + " años";
+    },
+    
+    cumplirAnios: function() {
+        this.edad++;
+        return "¡Feliz cumpleaños! Ahora tengo " + this.edad + " años";
+    }
+};
+
+console.log("Objeto persona:", persona);
+console.log("Nombre:", persona.nombre);
+console.log("Edad:", persona["edad"]);
+console.log(persona.presentarse());
+
+// Modificar propiedades
+persona.edad = 31;
+persona.ciudad = "Madrid"; // Agregar nueva propiedad
+console.log("Después de modificar:", persona);
+
+// Usar métodos
+console.log(persona.cumplirAnios());
+
+// Objeto con arrays
+let estudiante = {
+    nombre: "María",
+    materias: ["Matemáticas", "Historia", "Ciencias"],
+    calificaciones: [90, 85, 92],
+    
+    obtenerPromedio: function() {
+        let suma = this.calificaciones.reduce((a, b) => a + b, 0);
+        return suma / this.calificaciones.length;
+    }
+};
+
+console.log("\\nEstudiante:", estudiante.nombre);
+console.log("Materias:", estudiante.materias);
+console.log("Promedio:", estudiante.obtenerPromedio());
+                </div>
+                <button class="run-btn" onclick="runCode(`
+let persona = {
+    nombre: 'Juan',
+    edad: 30,
+    profesion: 'Programador',
+    esEstudiante: false,
+    presentarse: function() {
+        return 'Hola, soy ' + this.nombre + ' y tengo ' + this.edad + ' años';
+    },
+    cumplirAnios: function() {
+        this.edad++;
+        return '¡Feliz cumpleaños! Ahora tengo ' + this.edad + ' años';
+    }
+};
+console.log('Objeto persona:', persona);
+console.log('Nombre:', persona.nombre);
+console.log('Edad:', persona['edad']);
+console.log(persona.presentarse());
+persona.edad = 31;
+persona.ciudad = 'Madrid';
+console.log('Después de modificar:', persona);
+console.log(persona.cumplirAnios());
+let estudiante = {
+    nombre: 'María',
+    materias: ['Matemáticas', 'Historia', 'Ciencias'],
+    calificaciones: [90, 85, 92],
+    obtenerPromedio: function() {
+        let suma = this.calificaciones.reduce((a, b) => a + b, 0);
+        return suma / this.calificaciones.length;
+    }
+};
+console.log('\\nEstudiante:', estudiante.nombre);
+console.log('Materias:', estudiante.materias);
+console.log('Promedio:', estudiante.obtenerPromedio());
+                `, 'output9')">Ejecutar</button>
+                <div class="output" id="output9"></div>
+            </div>
+
+            <div class="exercise">
+                <h3>🎯 Ejercicio 9:</h3>
+                <p>Crea un objeto "coche" con propiedades: marca, modelo, año, color. Añade un método "describir" que retorne una descripción completa del coche.</p>
+                <textarea class="exercise-input" id="exercise9" placeholder="let coche = {&#10;    // Tus propiedades aquí...&#10;    describir: function() {&#10;        // Tu código aquí...&#10;    }&#10;};"></textarea>
+                <button class="check-btn" onclick="checkExercise(9)">Verificar</button>
+                <div id="result9"></div>
+            </div>
+        </div>
+
+        <!-- Lección 10: DOM (Document Object Model) -->
+        <div class="lesson-card" id="lesson-10">
+            <h2 class="lesson-title">🌐 Lección 10: DOM - Interacción con HTML</h2>
+            
+            <div class="concept">
+                <h3>¿Qué es el DOM?</h3>
+                <p>El DOM (Document Object Model) permite a JavaScript interactuar con elementos HTML de la página web. Puedes cambiar contenido, estilos y responder a eventos del usuario.</p>
+                <ul>
+                    <li><strong>document.getElementById()</strong>: obtener elemento por ID</li>
+                    <li><strong>element.innerHTML</strong>: cambiar contenido HTML</li>
+                    <li><strong>element.style</strong>: cambiar estilos CSS</li>
+                    <li><strong>addEventListener()</strong>: responder a eventos</li>
+                </ul>
+            </div>
+
+            <div class="interactive-demo">
+                <h3>Demo Interactiva del DOM:</h3>
+                <div class="demo-controls">
+                    <input type="text" id="domText" placeholder="Texto para mostrar" value="¡Hola DOM!">
+                    <input type="color" id="domColor" value="#ff6b6b">
+                    <button onclick="changeDomElement()">Cambiar Elemento</button>
+                    <button onclick="createNewElement()">Crear Nuevo Elemento</button>
+                </div>
+                <div id="domDemo" class="dom-demo">
+                    <p id="demoText">Este texto cambiará con JavaScript</p>
+                </div>
+            </div>
+
+            <div class="example">
+                <h3>Ejemplos de manipulación del DOM:</h3>
+                <div class="code-block">
+// Seleccionar elementos
+let titulo = document.getElementById("miTitulo");
+let parrafos = document.getElementsByTagName("p");
+let elementos = document.getElementsByClassName("miClase");
+
+// Cambiar contenido
+document.getElementById("miTexto").innerHTML = "Nuevo contenido";
+document.getElementById("miTexto").textContent = "Solo texto";
+
+// Cambiar estilos
+let elemento = document.getElementById("miElemento");
+elemento.style.color = "red";
+elemento.style.fontSize = "20px";
+elemento.style.backgroundColor = "yellow";
+
+// Crear nuevos elementos
+let nuevoParrafo = document.createElement("p");
+nuevoParrafo.textContent = "Párrafo creado con JavaScript";
+document.body.appendChild(nuevoParrafo);
+
+// Responder a eventos
+document.getElementById("miBoton").addEventListener("click", function() {
+    alert("¡Botón clickeado!");
+});
+
+// Evento de teclado
+document.addEventListener("keydown", function(event) {
+    console.log("Tecla presionada:", event.key);
+});
+
+console.log("Manipulación del DOM completada");
+                </div>
+                <button class="run-btn" onclick="runCode(`
+console.log('Ejemplo de manipulación del DOM:');
+console.log('1. Seleccionar elementos por ID, tag, clase');
+console.log('2. Cambiar innerHTML y textContent');
+console.log('3. Modificar estilos CSS');
+console.log('4. Crear nuevos elementos');
+console.log('5. Agregar event listeners');
+console.log('¡Revisa la demo interactiva arriba!');
+                `, 'output10')">Ejecutar</button>
+                <div class="output" id="output10"></div>
+            </div>
+
+            <div class="exercise">
+                <h3>🎯 Ejercicio 10:</h3>
+                <p>Escribe código JavaScript que cambie el color de fondo de un elemento con id "miDiv" a azul y su texto a "¡Cambiado con JavaScript!"</p>
+                <textarea class="exercise-input" id="exercise10" placeholder="// Selecciona el elemento y cambia sus propiedades&#10;// Tu código aquí..."></textarea>
+                <button class="check-btn" onclick="checkExercise(10)">Verificar</button>
+                <div id="result10"></div>
+                <div id="miDiv" class="test-div">Este div cambiará con tu código</div>
+            </div>
+        </div>
+
+        <!-- Navegación -->
+        <div class="navigation">
+            <button class="nav-btn" id="prevBtn" onclick="previousLesson()">⬅️ Anterior</button>
+            <button class="nav-btn" id="nextBtn" onclick="nextLesson()">Siguiente ➡️</button>
+        </div>
+
+        <!-- Lección de Felicitaciones -->
+        <div class="lesson-card" id="lesson-complete">
+            <h2 class="lesson-title">🎉 ¡Felicitaciones!</h2>
+            
+            <div class="completion-section">
+                <h3 class="completion-title">¡Has completado el Tutorial de JavaScript!</h3>
+                
+                <div class="completion-summary">
+                    <h4>🎯 Lo que has aprendido:</h4>
+                    <ul class="completion-list">
+                        <li>✅ Fundamentos de JavaScript</li>
+                        <li>✅ Variables y tipos de datos</li>
+                        <li>✅ Operadores y expresiones</li>
+                        <li>✅ Estructuras de control (if, loops)</li>
+                        <li>✅ Funciones y scope</li>
+                        <li>✅ Arrays y métodos</li>
+                        <li>✅ Objetos y propiedades</li>
+                        <li>✅ Manipulación del DOM</li>
+                    </ul>
+                </div>
+
+                <div class="next-steps">
+                    <h4 class="next-steps-title">🚀 Próximos pasos recomendados:</h4>
+                    <ul class="next-steps-list">
+                        <li>🌟 Practica creando pequeños proyectos</li>
+                        <li>🌟 Aprende sobre ES6+ (async/await, destructuring)</li>
+                        <li>🌟 Explora frameworks como React o Vue</li>
+                        <li>🌟 Construye aplicaciones web completas</li>
+                    </ul>
+                </div>
+
+                <button class="nav-btn restart-btn" onclick="restartTutorial()">
+                    🔄 Reiniciar Tutorial
+                </button>
+            </div>
+        </div>
+        
+        <!-- Navegación inferior -->
+        <div class="tutorial-nav-bottom">
+            <div class="nav-left">
+                <a href="index.html" class="tutorial-nav-btn">
+                    <span>🏠</span>
+                    <span>Menú Principal</span>
+                </a>
+                <a href="php_poo.html" class="tutorial-nav-btn">
+                    <span>⬅️</span>
+                    <span>Anterior: POO</span>
+                </a>
+            </div>
+            <div class="nav-right">
+                <a href="xml.html" class="tutorial-nav-btn btn-next" id="nextTutorialBtn">
+                    <span>Siguiente: XML</span>
+                    <span>➡️</span>
+                </a>
+            </div>
+        </div>
+        
+        <!-- Mensaje de finalización -->
+        <div class="completion-message" id="completionMessage">
+            <div class="completion-content">
+                <div class="completion-icon">🎉</div>
+                <h3>¡Felicitaciones!</h3>
+                <p>Has completado el tutorial de <strong>JavaScript</strong></p>
+                <p>Ya puedes continuar con el siguiente tutorial: <strong>XML</strong></p>
+                <button onclick="goToNextTutorial()" class="completion-btn">
+                    Ir a XML ➡️
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Estado del tutorial
+        let currentLesson = 1;
+        let totalLessons = 10;
+        let completedLessons = new Set();
+        let tasks = [];
+
+        // Datos de las lecciones
+        const lessons = [
+            { id: 1, title: "🌟 Introducción a JavaScript", completed: false },
+            { id: 2, title: "📦 Variables", completed: false },
+            { id: 3, title: "🔢 Tipos de Datos", completed: false },
+            { id: 4, title: "⚡ Operadores", completed: false },
+            { id: 5, title: "🔀 Condicionales", completed: false },
+            { id: 6, title: "🔄 Bucles", completed: false },
+            { id: 7, title: "🔧 Funciones", completed: false },
+            { id: 8, title: "📚 Arrays", completed: false },
+            { id: 9, title: "🎯 Objetos", completed: false },
+            { id: 10, title: "🌐 DOM", completed: false }
+        ];
+
+        // Inicializar el tutorial
+        document.addEventListener('DOMContentLoaded', function() {
+            // Inicializar sistema de finalización
+            initializeCompletionSystem();
+            
+            generateLessonMenu();
+            updateProgressBar();
+            updateNavigation();
+            addLineNumbers();
+        });
+
+        // Función para añadir números de línea a los bloques de código
+        function addLineNumbers() {
+            const codeBlocks = document.querySelectorAll('.code-block');
+            codeBlocks.forEach(block => {
+                // Solo procesar si no tiene números de línea ya
+                if (!block.querySelector('.line')) {
+                    const lines = block.textContent.split('\n');
+                    const lineElements = lines.map(line => {
+                        const span = document.createElement('span');
+                        span.className = 'line';
+                        span.textContent = line;
+                        return span;
+                    });
+                    
+                    // Limpiar el contenido y añadir las líneas numeradas
+                    block.innerHTML = '';
+                    lineElements.forEach(lineElement => {
+                        block.appendChild(lineElement);
+                    });
+                }
+            });
+        }
+
+        // Generar menú de lecciones
+        function generateLessonMenu() {
+            const lessonMenu = document.getElementById('lessonMenu');
+            lessonMenu.innerHTML = '<h3>📋 Lecciones</h3>';
+            
+            lessons.forEach(lesson => {
+                const lessonItem = document.createElement('div');
+                lessonItem.className = 'lesson-item';
+                lessonItem.innerHTML = lesson.title;
+                lessonItem.onclick = () => goToLesson(lesson.id);
+                
+                if (lesson.id === currentLesson) {
+                    lessonItem.classList.add('active');
+                }
+                if (completedLessons.has(lesson.id)) {
+                    lessonItem.classList.add('completed');
+                }
+                
+                lessonMenu.appendChild(lessonItem);
+            });
+        }
+
+        // Ir a una lección específica
+        function goToLesson(lessonNumber) {
+            if (lessonNumber >= 1 && lessonNumber <= totalLessons) {
+                // Ocultar lección actual
+                document.getElementById(`lesson-${currentLesson}`).classList.remove('active');
+                document.getElementById('lesson-complete').classList.remove('active');
+                
+                // Mostrar nueva lección
+                currentLesson = lessonNumber;
+                document.getElementById(`lesson-${currentLesson}`).classList.add('active');
+                
+                updateProgressBar();
+                updateNavigation();
+                generateLessonMenu();
+                
+                // Scroll al inicio
+                window.scrollTo(0, 0);
+            }
+        }
+
+        // Navegación entre lecciones
+        function nextLesson() {
+            if (currentLesson < totalLessons) {
+                completedLessons.add(currentLesson);
+                goToLesson(currentLesson + 1);
+            } else if (currentLesson === totalLessons) {
+                completedLessons.add(currentLesson);
+                showCompletionScreen();
+            }
+        }
+
+        function previousLesson() {
+            if (currentLesson > 1) {
+                goToLesson(currentLesson - 1);
+            }
+        }
+
+        // Mostrar pantalla de finalización
+        function showCompletionScreen() {
+            document.getElementById(`lesson-${currentLesson}`).classList.remove('active');
+            document.getElementById('lesson-complete').classList.add('active');
+            updateProgressBar();
+            updateNavigation();
+        }
+
+        // Reiniciar tutorial
+        function restartTutorial() {
+            currentLesson = 1;
+            completedLessons.clear();
+            document.getElementById('lesson-complete').classList.remove('active');
+            goToLesson(1);
+        }
+
+        // Actualizar barra de progreso
+        function updateProgressBar() {
+            const progress = (completedLessons.size / totalLessons) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+        }
+
+        // Actualizar navegación
+        function updateNavigation() {
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            
+            if (document.getElementById('lesson-complete').classList.contains('active')) {
+                prevBtn.style.display = 'none';
+                nextBtn.style.display = 'none';
+                return;
+            }
+            
+            prevBtn.style.display = 'block';
+            nextBtn.style.display = 'block';
+            
+            prevBtn.disabled = currentLesson === 1;
+            nextBtn.textContent = currentLesson === totalLessons ? 'Finalizar 🎉' : 'Siguiente ➡️';
+        }
+
+        // Ejecutar código
+        function runCode(code, outputId) {
+            const output = document.getElementById(outputId);
+            output.innerHTML = '';
+            
+            // Interceptar console.log
+            const originalLog = console.log;
+            const logs = [];
+            
+            console.log = function(...args) {
+                logs.push(args.map(arg => 
+                    typeof arg === 'object' ? JSON.stringify(arg, null, 2) : String(arg)
+                ).join(' '));
+                originalLog.apply(console, args);
+            };
+            
+            try {
+                eval(code);
+                if (logs.length > 0) {
+                    output.textContent = logs.join('\n');
+                } else {
+                    output.textContent = 'Código ejecutado correctamente (sin salida)';
+                }
+            } catch (error) {
+                output.innerHTML = `<span style="color: #ff6b6b;">Error: ${error.message}</span>`;
+            }
+            
+            // Restaurar console.log
+            console.log = originalLog;
+        }
+
+        // Verificar ejercicios
+        function checkExercise(exerciseNumber) {
+            const input = document.getElementById(`exercise${exerciseNumber}`);
+            const result = document.getElementById(`result${exerciseNumber}`);
+            const code = input.value.trim();
+            
+            if (!code) {
+                result.innerHTML = '<span class="error">❌ Por favor, escribe algo de código</span>';
+                return;
+            }
+            
+            const solutions = {
+                1: (code) => code.includes('console.log') && (code.includes('"') || code.includes("'")),
+                2: (code) => code.includes('const') && code.includes('let') && code.includes('console.log'),
+                3: (code) => code.includes('typeof') && code.includes('console.log'),
+                4: (code) => code.includes('*') && code.includes('12') && code.includes('8') && code.includes('>'),
+                5: (code) => code.includes('if') && (code.includes('90') || code.includes('80') || code.includes('70')),
+                6: (code) => code.includes('for') && code.includes('++') && (code.includes('suma') || code.includes('+')),
+                7: (code) => code.includes('function') && code.includes('Math.PI') && code.includes('return'),
+                8: (code) => code.includes('for') && (code.includes('suma') || code.includes('+')) && (code.includes('Math.max') || code.includes('>')),
+                9: (code) => code.includes('{') && code.includes('function') && code.includes('this'),
+                10: (code) => code.includes('getElementById') && code.includes('style') && code.includes('blue')
+            };
+            
+            try {
+                // Interceptar console.log para mostrar la salida del ejercicio
+                const originalLog = console.log;
+                const logs = [];
+                
+                console.log = function(...args) {
+                    logs.push(args.map(arg => 
+                        typeof arg === 'object' ? JSON.stringify(arg, null, 2) : String(arg)
+                    ).join(' '));
+                    originalLog.apply(console, args);
+                };
+                
+                eval(code);
+                
+                // Restaurar console.log
+                console.log = originalLog;
+                
+                if (solutions[exerciseNumber] && solutions[exerciseNumber](code)) {
+                    result.innerHTML = '<span class="success">✅ ¡Excelente! Ejercicio completado correctamente</span>';
+                    
+                    // Mostrar salida si la hay
+                    if (logs.length > 0) {
+                        result.innerHTML += '<br><strong>Salida:</strong><pre style="background: #f0f0f0; padding: 10px; border-radius: 5px; margin-top: 10px; color: #333;">' + logs.join('\n') + '</pre>';
+                    }
+                    
+                    completedLessons.add(exerciseNumber);
+                    updateProgressBar();
+                    generateLessonMenu();
+                } else {
+                    result.innerHTML = '<span class="error">❌ Revisa tu código. Asegúrate de cumplir todos los requisitos</span>';
+                }
+            } catch (error) {
+                result.innerHTML = `<span class="error">❌ Error en el código: ${error.message}</span>`;
+            }
+        }
+
+        // Funciones para demos interactivas
+
+        // Demo de variables
+        function createVariable() {
+            const name = document.getElementById('varName').value;
+            const value = document.getElementById('varValue').value;
+            const demo = document.getElementById('varDemo');
+            
+            demo.textContent = `let ${name} = "${value}";
+console.log("Variable ${name}:", ${name});`;
+        }
+
+        function runVarDemo() {
+            const name = document.getElementById('varName').value;
+            const value = document.getElementById('varValue').value;
+            const output = document.getElementById('varOutput');
+            
+            output.textContent = `Variable ${name}: ${value}`;
+        }
+
+        // Calculadora
+        function calculate() {
+            const num1 = parseFloat(document.getElementById('num1').value);
+            const num2 = parseFloat(document.getElementById('num2').value);
+            const operator = document.getElementById('operator').value;
+            const output = document.getElementById('calcOutput');
+            
+            let result;
+            switch(operator) {
+                case '+': result = num1 + num2; break;
+                case '-': result = num1 - num2; break;
+                case '*': result = num1 * num2; break;
+                case '/': result = num2 !== 0 ? num1 / num2 : 'Error: División por cero'; break;
+                case '%': result = num1 % num2; break;
+            }
+            
+            output.textContent = `${num1} ${operator} ${num2} = ${result}`;
+        }
+
+        // Verificador de edad
+        function checkAge() {
+            const age = parseInt(document.getElementById('ageInput').value);
+            const output = document.getElementById('ageOutput');
+            
+            let message;
+            if (age < 13) {
+                message = "Eres un niño 👶";
+            } else if (age < 18) {
+                message = "Eres un adolescente 🧒";
+            } else if (age < 65) {
+                message = "Eres un adulto 👨";
+            } else {
+                message = "Eres un adulto mayor 👴";
+            }
+            
+            output.textContent = `Edad: ${age} años - ${message}`;
+        }
+
+        // Generador de tablas
+        function generateTable() {
+            const number = parseInt(document.getElementById('tableNumber').value);
+            const output = document.getElementById('tableOutput');
+            
+            let table = `Tabla del ${number}:\n`;
+            for (let i = 1; i <= 10; i++) {
+                table += `${number} × ${i} = ${number * i}\n`;
+            }
+            
+            output.textContent = table;
+        }
+
+        // Funciones de demostración
+        function testFunctions() {
+            const num1 = parseFloat(document.getElementById('funcNum1').value);
+            const num2 = parseFloat(document.getElementById('funcNum2').value);
+            const output = document.getElementById('funcOutput');
+            
+            function sumar(a, b) { return a + b; }
+            function restar(a, b) { return a - b; }
+            function multiplicar(a, b) { return a * b; }
+            
+            const results = `Suma: ${sumar(num1, num2)}
+Resta: ${restar(num1, num2)}
+Multiplicación: ${multiplicar(num1, num2)}`;
+            
+            output.textContent = results;
+        }
+
+        // Gestor de tareas
+        function addTask() {
+            const taskInput = document.getElementById('taskInput');
+            const task = taskInput.value.trim();
+            
+            if (task) {
+                tasks.push(task);
+                taskInput.value = '';
+                document.getElementById('taskOutput').textContent = `Tarea "${task}" agregada. Total: ${tasks.length}`;
+            }
+        }
+
+        function removeTask() {
+            if (tasks.length > 0) {
+                const removed = tasks.pop();
+                document.getElementById('taskOutput').textContent = `Tarea "${removed}" eliminada. Total: ${tasks.length}`;
+            } else {
+                document.getElementById('taskOutput').textContent = 'No hay tareas para eliminar';
+            }
+        }
+
+        function showTasks() {
+            const output = document.getElementById('taskOutput');
+            if (tasks.length === 0) {
+                output.textContent = 'No hay tareas en la lista';
+            } else {
+                output.textContent = 'Lista de tareas:\n' + tasks.map((task, index) => `${index + 1}. ${task}`).join('\n');
+            }
+        }
+
+        // Creador de personas
+        function createPerson() {
+            const name = document.getElementById('personName').value;
+            const age = document.getElementById('personAge').value;
+            const job = document.getElementById('personJob').value;
+            const output = document.getElementById('personOutput');
+            
+            const person = {
+                nombre: name,
+                edad: parseInt(age),
+                profesion: job,
+                presentarse: function() {
+                    return `Hola, soy ${this.nombre}, tengo ${this.edad} años y soy ${this.profesion}`;
+                }
+            };
+            
+            output.textContent = `Objeto creado:
+${JSON.stringify(person, null, 2)}
+
+Presentación: ${person.presentarse()}`;
+        }
+
+        // Demo del DOM
+        function changeDomElement() {
+            const text = document.getElementById('domText').value;
+            const color = document.getElementById('domColor').value;
+            const element = document.getElementById('demoText');
+            
+            element.textContent = text;
+            element.style.color = color;
+            element.style.fontWeight = 'bold';
+        }
+
+        function createNewElement() {
+            const newElement = document.createElement('p');
+            newElement.textContent = '¡Nuevo elemento creado con JavaScript!';
+            newElement.style.background = '#e8f5e8';
+            newElement.style.padding = '10px';
+            newElement.style.margin = '10px 0';
+            newElement.style.borderRadius = '5px';
+            
+            document.getElementById('domDemo').appendChild(newElement);
+        }
+
+        // Sistema de finalización del tutorial
+        function initializeCompletionSystem() {
+            // Verificar si el tutorial ya fue completado
+            checkTutorialCompletion();
+            
+            // Observar progreso del tutorial
+            observeTutorialProgress();
+            
+            // Actualizar estado del botón siguiente
+            updateNextButtonState();
+        }
+
+        function checkTutorialCompletion() {
+            const progress = JSON.parse(localStorage.getItem('learningProgress') || '{}');
+            if (progress.javascript === 'completed') {
+                showCompletionMessage();
+                updateNextButtonState();
+            }
+        }
+
+        function observeTutorialProgress() {
+            // Detectar cuando el usuario llega a la lección final
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting && entry.target.id === 'lesson-complete') {
+                        setTimeout(() => {
+                            markTutorialAsCompleted();
+                        }, 2000);
+                    }
+                });
+            }, { threshold: 0.7 });
+
+            const completionSection = document.getElementById('lesson-complete');
+            if (completionSection) {
+                observer.observe(completionSection);
+            }
+
+            // También marcar como completado cuando se hace scroll al final
+            window.addEventListener('scroll', () => {
+                const scrollPosition = window.innerHeight + window.scrollY;
+                const documentHeight = document.documentElement.offsetHeight;
+                
+                if (scrollPosition >= documentHeight - 100) {
+                    setTimeout(() => {
+                        markTutorialAsCompleted();
+                    }, 1000);
+                }
+            });
+        }
+
+        function markTutorialAsCompleted() {
+            // Guardar progreso en localStorage
+            let progress = JSON.parse(localStorage.getItem('learningProgress') || '{}');
+            if (progress.javascript !== 'completed') {
+                progress.javascript = 'completed';
+                
+                // Desbloquear siguiente tutorial
+                if (!progress.xml) {
+                    progress.xml = 'unlocked';
+                }
+                
+                localStorage.setItem('learningProgress', JSON.stringify(progress));
+                
+                // Mostrar mensaje de finalización
+                showCompletionMessage();
+                updateNextButtonState();
+                
+                // Notificar éxito
+                showToast('🎉 ¡Tutorial completado! Siguiente tutorial desbloqueado', 'success');
+            }
+        }
+
+        function showCompletionMessage() {
+            const completionMessage = document.getElementById('completionMessage');
+            if (completionMessage) {
+                completionMessage.classList.add('show');
+                
+                // Scroll suave hacia el mensaje
+                setTimeout(() => {
+                    completionMessage.scrollIntoView({ 
+                        behavior: 'smooth', 
+                        block: 'center' 
+                    });
+                }, 500);
+            }
+        }
+
+        function updateNextButtonState() {
+            const nextBtn = document.getElementById('nextTutorialBtn');
+            const progress = JSON.parse(localStorage.getItem('learningProgress') || '{}');
+            
+            if (nextBtn) {
+                if (progress.javascript === 'completed') {
+                    nextBtn.classList.remove('disabled');
+                    nextBtn.style.opacity = '1';
+                    nextBtn.style.pointerEvents = 'auto';
+                    
+                    // Añadir efecto de pulso
+                    nextBtn.classList.add('pulse-animation');
+                } else {
+                    nextBtn.classList.add('disabled');
+                    nextBtn.style.opacity = '0.5';
+                    nextBtn.style.pointerEvents = 'none';
+                    nextBtn.title = 'Completa todas las lecciones para desbloquear';
+                }
+            }
+        }
+
+        function goToNextTutorial() {
+            const progress = JSON.parse(localStorage.getItem('learningProgress') || '{}');
+            
+            if (progress.javascript === 'completed') {
+                window.location.href = 'xml.html';
+            } else {
+                showToast('⚠️ Completa todas las lecciones primero', 'warning');
+            }
+        }
+
+        // Manejar clic en botón de siguiente tutorial
+        document.addEventListener('click', function(e) {
+            if (e.target.closest('#nextTutorialBtn')) {
+                e.preventDefault();
+                const progress = JSON.parse(localStorage.getItem('learningProgress') || '{}');
+                
+                if (progress.javascript === 'completed') {
+                    window.location.href = 'xml.html';
+                } else {
+                    showToast('⚠️ Completa todas las lecciones para continuar', 'warning');
+                    
+                    // Scroll hacia la lección actual
+                    const currentLessonElement = document.querySelector('.lesson-card:not([style*="display: none"])');
+                    if (currentLessonElement) {
+                        currentLessonElement.scrollIntoView({ 
+                            behavior: 'smooth', 
+                            block: 'start' 
+                        });
+                    }
+                }
+            }
+        });
+
+        // Función para mostrar notificaciones toast
+        function showToast(message, type = 'success') {
+            // Crear elemento toast
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.textContent = message;
+            
+            // Agregar al DOM
+            document.body.appendChild(toast);
+            
+            // Mostrar con animación
+            setTimeout(() => {
+                toast.classList.add('show');
+            }, 100);
+            
+            // Ocultar después de 3 segundos
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => {
+                    document.body.removeChild(toast);
+                }, 300);
+            }, 3000);
+        }
+    </script>
+
+    <div class="bottom-navigation">
+        <h3>🧭 Navegar por el Manual</h3>
+        <div class="bottom-nav-links">
+            <a href="index.html" class="nav-link">🏠 Inicio</a>
+            <a href="html.html" class="nav-link">📄 HTML</a>
+            <a href="php.html" class="nav-link">🐘 PHP</a>
+            <a href="php_poo.html" class="nav-link">� POO con PHP</a>
+            <a href="javascript.html" class="nav-link active">⚡ JavaScript</a>
+            <a href="xml.html" class="nav-link">📋 XML</a>
+            <a href="ajax.html" class="nav-link">🔄 AJAX</a>
+            <a href="servicios.html" class="nav-link">🌐 Servicios Web</a>
+        </div>
+    </div>
+</body>
+</html>

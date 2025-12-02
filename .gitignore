@@ -1,0 +1,183 @@
+local-docs/build-app.bat
+local-docs/COMO-EXPORTAR.txt
+local-docs/create-app.bat
+local-docs/create-portable.bat
+local-docs/EXPORTAR.md
+local-docs/INSTRUCCIONES-DE-USO.md
+local-docs/LEEME.txt
+local-docs/README.md
+local-docs/setup.bat
+local-docs/setup.sh
+dist/builder-debug.yml
+dist/builder-effective-config.yaml
+dist/.icon-ico/icon.ico
+dist/Tutorial de Programación en Internet-win32-x64/chrome_100_percent.pak
+dist/Tutorial de Programación en Internet-win32-x64/chrome_200_percent.pak
+dist/Tutorial de Programación en Internet-win32-x64/d3dcompiler_47.dll
+dist/Tutorial de Programación en Internet-win32-x64/ffmpeg.dll
+dist/Tutorial de Programación en Internet-win32-x64/icudtl.dat
+dist/Tutorial de Programación en Internet-win32-x64/libEGL.dll
+dist/Tutorial de Programación en Internet-win32-x64/libGLESv2.dll
+dist/Tutorial de Programación en Internet-win32-x64/LICENSE
+dist/Tutorial de Programación en Internet-win32-x64/LICENSES.chromium.html
+dist/Tutorial de Programación en Internet-win32-x64/resources.pak
+dist/Tutorial de Programación en Internet-win32-x64/snapshot_blob.bin
+dist/Tutorial de Programación en Internet-win32-x64/Tutorial de Programación en Internet.exe
+dist/Tutorial de Programación en Internet-win32-x64/v8_context_snapshot.bin
+dist/Tutorial de Programación en Internet-win32-x64/version
+dist/Tutorial de Programación en Internet-win32-x64/vk_swiftshader_icd.json
+dist/Tutorial de Programación en Internet-win32-x64/vk_swiftshader.dll
+dist/Tutorial de Programación en Internet-win32-x64/vulkan-1.dll
+dist/Tutorial de Programación en Internet-win32-x64/locales/af.pak
+dist/Tutorial de Programación en Internet-win32-x64/locales/am.pak
+dist/Tutorial de Programación en Internet-win32-x64/locales/ar.pak
+dist/Tutorial de Programación en Internet-win32-x64/locales/bg.pak
+dist/Tutorial de Programación en Internet-win32-x64/locales/bn.pak
+dist/Tutorial de Programación en Internet-win32-x64/locales/ca.pak
+dist/Tutorial de Programación en Internet-win32-x64/locales/cs.pak
+dist/Tutorial de Programación en Internet-win32-x64/locales/da.pak
+dist/Tutorial de Programación en Internet-win32-x64/locales/de.pak
+dist/Tutorial de Programación en Internet-win32-x64/locales/el.pak
+dist/Tutorial de Programación en Internet-win32-x64/locales/en-GB.pak
+dist/Tutorial de Programación en Internet-win32-x64/locales/en-US.pak
+dist/Tutorial de Programación en Internet-win32-x64/locales/es-419.pak
+dist/Tutorial de Programación en Internet-win32-x64/locales/es.pak
+dist/Tutorial de Programación en Internet-win32-x64/locales/et.pak
+dist/Tutorial de Programación en Internet-win32-x64/locales/fa.pak
+dist/Tutorial de Programación en Internet-win32-x64/locales/fi.pak
+dist/Tutorial de Programación en Internet-win32-x64/locales/fil.pak
+dist/Tutorial de Programación en Internet-win32-x64/locales/fr.pak
+dist/Tutorial de Programación en Internet-win32-x64/locales/gu.pak
+dist/Tutorial de Programación en Internet-win32-x64/locales/he.pak
+dist/Tutorial de Programación en Internet-win32-x64/locales/hi.pak
+dist/Tutorial de Programación en Internet-win32-x64/locales/hr.pak
+dist/Tutorial de Programación en Internet-win32-x64/locales/hu.pak
+dist/Tutorial de Programación en Internet-win32-x64/locales/id.pak
+dist/Tutorial de Programación en Internet-win32-x64/locales/it.pak
+dist/Tutorial de Programación en Internet-win32-x64/locales/ja.pak
+dist/Tutorial de Programación en Internet-win32-x64/locales/kn.pak
+dist/Tutorial de Programación en Internet-win32-x64/locales/ko.pak
+dist/Tutorial de Programación en Internet-win32-x64/locales/lt.pak
+dist/Tutorial de Programación en Internet-win32-x64/locales/lv.pak
+dist/Tutorial de Programación en Internet-win32-x64/locales/ml.pak
+dist/Tutorial de Programación en Internet-win32-x64/locales/mr.pak
+dist/Tutorial de Programación en Internet-win32-x64/locales/ms.pak
+dist/Tutorial de Programación en Internet-win32-x64/locales/nb.pak
+dist/Tutorial de Programación en Internet-win32-x64/locales/nl.pak
+dist/Tutorial de Programación en Internet-win32-x64/locales/pl.pak
+dist/Tutorial de Programación en Internet-win32-x64/locales/pt-BR.pak
+dist/Tutorial de Programación en Internet-win32-x64/locales/pt-PT.pak
+dist/Tutorial de Programación en Internet-win32-x64/locales/ro.pak
+dist/Tutorial de Programación en Internet-win32-x64/locales/ru.pak
+dist/Tutorial de Programación en Internet-win32-x64/locales/sk.pak
+dist/Tutorial de Programación en Internet-win32-x64/locales/sl.pak
+dist/Tutorial de Programación en Internet-win32-x64/locales/sr.pak
+dist/Tutorial de Programación en Internet-win32-x64/locales/sv.pak
+dist/Tutorial de Programación en Internet-win32-x64/locales/sw.pak
+dist/Tutorial de Programación en Internet-win32-x64/locales/ta.pak
+dist/Tutorial de Programación en Internet-win32-x64/locales/te.pak
+dist/Tutorial de Programación en Internet-win32-x64/locales/th.pak
+dist/Tutorial de Programación en Internet-win32-x64/locales/tr.pak
+dist/Tutorial de Programación en Internet-win32-x64/locales/uk.pak
+dist/Tutorial de Programación en Internet-win32-x64/locales/ur.pak
+dist/Tutorial de Programación en Internet-win32-x64/locales/vi.pak
+dist/Tutorial de Programación en Internet-win32-x64/locales/zh-CN.pak
+dist/Tutorial de Programación en Internet-win32-x64/locales/zh-TW.pak
+dist/Tutorial de Programación en Internet-win32-x64/resources/app/ajax.html
+dist/Tutorial de Programación en Internet-win32-x64/resources/app/COMO-EXPORTAR.txt
+dist/Tutorial de Programación en Internet-win32-x64/resources/app/create-app.bat
+dist/Tutorial de Programación en Internet-win32-x64/resources/app/EXPORTAR.md
+dist/Tutorial de Programación en Internet-win32-x64/resources/app/html.html
+dist/Tutorial de Programación en Internet-win32-x64/resources/app/index.html
+dist/Tutorial de Programación en Internet-win32-x64/resources/app/javascript.html
+dist/Tutorial de Programación en Internet-win32-x64/resources/app/main.js
+dist/Tutorial de Programación en Internet-win32-x64/resources/app/manifest.json
+dist/Tutorial de Programación en Internet-win32-x64/resources/app/package.json
+dist/Tutorial de Programación en Internet-win32-x64/resources/app/php_poo.html
+dist/Tutorial de Programación en Internet-win32-x64/resources/app/php.html
+dist/Tutorial de Programación en Internet-win32-x64/resources/app/README.md
+dist/Tutorial de Programación en Internet-win32-x64/resources/app/servicios.html
+dist/Tutorial de Programación en Internet-win32-x64/resources/app/setup.bat
+dist/Tutorial de Programación en Internet-win32-x64/resources/app/setup.sh
+dist/Tutorial de Programación en Internet-win32-x64/resources/app/sw.js
+dist/Tutorial de Programación en Internet-win32-x64/resources/app/xml.html
+dist/Tutorial de Programación en Internet-win32-x64/resources/app/images/logo_e.png
+dist/Tutorial de Programación en Internet-win32-x64/resources/app/images/logo.png
+dist/Tutorial de Programación en Internet-win32-x64/resources/app/node_modules/.package-lock.json
+dist/win-unpacked/chrome_100_percent.pak
+dist/win-unpacked/chrome_200_percent.pak
+dist/win-unpacked/d3dcompiler_47.dll
+dist/win-unpacked/ffmpeg.dll
+dist/win-unpacked/icudtl.dat
+dist/win-unpacked/libEGL.dll
+dist/win-unpacked/libGLESv2.dll
+dist/win-unpacked/LICENSE.electron.txt
+dist/win-unpacked/LICENSES.chromium.html
+dist/win-unpacked/resources.pak
+dist/win-unpacked/snapshot_blob.bin
+dist/win-unpacked/Tutorial de Programación en Internet.exe
+dist/win-unpacked/v8_context_snapshot.bin
+dist/win-unpacked/vk_swiftshader_icd.json
+dist/win-unpacked/vk_swiftshader.dll
+dist/win-unpacked/vulkan-1.dll
+dist/win-unpacked/locales/af.pak
+dist/win-unpacked/locales/am.pak
+dist/win-unpacked/locales/ar.pak
+dist/win-unpacked/locales/bg.pak
+dist/win-unpacked/locales/bn.pak
+dist/win-unpacked/locales/ca.pak
+dist/win-unpacked/locales/cs.pak
+dist/win-unpacked/locales/da.pak
+dist/win-unpacked/locales/de.pak
+dist/win-unpacked/locales/el.pak
+dist/win-unpacked/locales/en-GB.pak
+dist/win-unpacked/locales/en-US.pak
+dist/win-unpacked/locales/es-419.pak
+dist/win-unpacked/locales/es.pak
+dist/win-unpacked/locales/et.pak
+dist/win-unpacked/locales/fa.pak
+dist/win-unpacked/locales/fi.pak
+dist/win-unpacked/locales/fil.pak
+dist/win-unpacked/locales/fr.pak
+dist/win-unpacked/locales/gu.pak
+dist/win-unpacked/locales/he.pak
+dist/win-unpacked/locales/hi.pak
+dist/win-unpacked/locales/hr.pak
+dist/win-unpacked/locales/hu.pak
+dist/win-unpacked/locales/id.pak
+dist/win-unpacked/locales/it.pak
+dist/win-unpacked/locales/ja.pak
+dist/win-unpacked/locales/kn.pak
+dist/win-unpacked/locales/ko.pak
+dist/win-unpacked/locales/lt.pak
+dist/win-unpacked/locales/lv.pak
+dist/win-unpacked/locales/ml.pak
+dist/win-unpacked/locales/mr.pak
+dist/win-unpacked/locales/ms.pak
+dist/win-unpacked/locales/nb.pak
+dist/win-unpacked/locales/nl.pak
+dist/win-unpacked/locales/pl.pak
+dist/win-unpacked/locales/pt-BR.pak
+dist/win-unpacked/locales/pt-PT.pak
+dist/win-unpacked/locales/ro.pak
+dist/win-unpacked/locales/ru.pak
+dist/win-unpacked/locales/sk.pak
+dist/win-unpacked/locales/sl.pak
+dist/win-unpacked/locales/sr.pak
+dist/win-unpacked/locales/sv.pak
+dist/win-unpacked/locales/sw.pak
+dist/win-unpacked/locales/ta.pak
+dist/win-unpacked/locales/te.pak
+dist/win-unpacked/locales/th.pak
+dist/win-unpacked/locales/tr.pak
+dist/win-unpacked/locales/uk.pak
+dist/win-unpacked/locales/ur.pak
+dist/win-unpacked/locales/vi.pak
+dist/win-unpacked/locales/zh-CN.pak
+dist/win-unpacked/locales/zh-TW.pak
+dist/win-unpacked/resources/app.asar
+dist/*
+local-docs/*
+dist/win-unpacked/*
+dist/Tutorial de Programación en Internet-win32-x64/*
+node_modules/*

@@ -1,0 +1,1829 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutorial Interactivo de XML</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 5px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #4CAF50, #45a049);
+            width: 0%;
+            transition: width 0.5s ease;
+            border-radius: 5px;
+        }
+
+        .section {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transform: translateY(20px);
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        .section.hidden {
+            display: none;
+        }
+
+        .section h2 {
+            color: #4a5568;
+            margin-bottom: 20px;
+            font-size: 2rem;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .definition-box {
+            background: linear-gradient(135deg, #e3f2fd, #f3e5f5);
+            border-left: 5px solid #2196F3;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        .code-editor {
+            background: #1e1e1e;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            color: #d4d4d4;
+            font-family: 'Courier New', monospace;
+            position: relative;
+            overflow-x: auto;
+        }
+
+        .code-editor textarea {
+            background: transparent;
+            border: none;
+            color: #d4d4d4;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            width: 100%;
+            min-height: 200px;
+            resize: vertical;
+            outline: none;
+            line-height: 1.5;
+        }
+
+        .code-output {
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            line-height: 1.5;
+            white-space: pre-wrap;
+            min-height: 100px;
+        }
+
+        .exercise-box {
+            background: linear-gradient(135deg, #fff3e0, #fce4ec);
+            border: 2px solid #ff9800;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 25px 0;
+        }
+
+        .exercise-box h3 {
+            color: #e65100;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1rem;
+            margin: 10px 5px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+        }
+
+        .btn-warning {
+            background: linear-gradient(135deg, #ff9800, #f57c00);
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 30px;
+        }
+
+        .tabs {
+            display: flex;
+            background: rgba(255,255,255,0.1);
+            border-radius: 25px;
+            padding: 5px;
+            margin: 20px 0;
+        }
+
+        .tab {
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: white;
+            font-weight: 500;
+        }
+
+        .tab.active {
+            background: white;
+            color: #667eea;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .success-message {
+            background: linear-gradient(135deg, #c8e6c9, #a5d6a7);
+            border: 2px solid #4CAF50;
+            color: #2e7d32;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            display: none;
+        }
+
+        .error-message {
+            background: linear-gradient(135deg, #ffcdd2, #ef9a9a);
+            border: 2px solid #f44336;
+            color: #c62828;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            display: none;
+        }
+
+        .xml-tag {
+            color: #569cd6;
+        }
+
+        .xml-attribute {
+            color: #92c5f8;
+        }
+
+        .xml-value {
+            color: #ce9178;
+        }
+
+        .xml-content {
+            color: #d4d4d4;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .highlight {
+            background: linear-gradient(135deg, #fff59d, #ffeb3b);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
+        .example-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        @media (max-width: 768px) {
+            .example-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .navigation {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+
+        /* Clases adicionales para reemplazar estilos inline */
+        .characteristics-list {
+            margin: 20px 0;
+            padding-left: 30px;
+            line-height: 2;
+        }
+
+        .use-cases-list {
+            line-height: 2;
+        }
+
+        .rules-container {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .rules-list {
+            line-height: 2.5;
+        }
+
+        .hint-details {
+            margin-top: 20px;
+        }
+
+        .hint-summary {
+            cursor: pointer;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .hint-content {
+            margin-top: 10px;
+            padding: 15px;
+            background: #f0f8ff;
+            border-radius: 8px;
+        }
+
+        .when-to-use-list {
+            margin: 20px 0;
+            padding-left: 30px;
+            line-height: 2;
+        }
+
+        .congratulations-box {
+            background: linear-gradient(135deg, #e8f5e8, #f0f8ff);
+            padding: 25px;
+            border-radius: 15px;
+            margin: 30px 0;
+            text-align: center;
+        }
+
+        .congratulations-title {
+            color: #2e7d32;
+            margin-bottom: 15px;
+        }
+
+        .congratulations-text {
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        /* Tutorial Navigation Styles */
+        .tutorial-nav-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding: 15px 0;
+        }
+
+        .back-to-home-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 0.9em;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .back-to-home-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+            background: linear-gradient(135deg, #5a67d8 0%, #6b46c1 100%);
+        }
+
+        .tutorial-info {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .tutorial-badge {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.8em;
+            font-weight: 600;
+        }
+
+        .tutorial-level {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.8em;
+            font-weight: 600;
+        }
+
+        /* Tutorial Navigation Bottom */
+        .tutorial-nav-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 40px;
+            padding: 25px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .nav-left, .nav-right {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .tutorial-nav-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .tutorial-nav-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            border-color: rgba(255, 255, 255, 0.6);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 255, 255, 0.2);
+        }
+
+        .tutorial-nav-btn.btn-next {
+            background: linear-gradient(135deg, #4ecdc4 0%, #44a08d 100%);
+            border-color: #4ecdc4;
+        }
+
+        .tutorial-nav-btn.btn-next:hover {
+            background: linear-gradient(135deg, #3bb3af 0%, #3a8d7a 100%);
+            box-shadow: 0 6px 20px rgba(78, 205, 196, 0.4);
+        }
+
+        .tutorial-nav-btn.disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+
+        .completion-message {
+            display: none;
+            text-align: center;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 20px;
+            margin: 30px 0;
+            box-shadow: 0 8px 25px rgba(79, 172, 254, 0.3);
+        }
+
+        .completion-message.show {
+            display: block;
+            animation: slideDown 0.5s ease;
+        }
+
+        .completion-content {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .completion-icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .completion-message h3 {
+            margin-bottom: 15px;
+            font-size: 1.8em;
+        }
+
+        .completion-message p {
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .completion-btn {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+
+        .completion-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            border-color: rgba(255, 255, 255, 0.6);
+            transform: translateY(-2px);
+        }
+
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        /* Toast notifications */
+        .toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            z-index: 1001;
+            opacity: 0;
+            transform: translateX(100%);
+            transition: all 0.3s ease;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .toast.success {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        .toast.warning {
+            background: linear-gradient(135deg, #ffc107 0%, #ff8f00 100%);
+        }
+
+        .toast.error {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .tutorial-nav-bottom {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .nav-left, .nav-right {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .tutorial-nav-top {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+
+        /* Navegación */
+        .top-nav-links {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            margin: 0 5px;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            display: inline-block;
+            font-weight: 600;
+        }
+
+        .nav-link:hover {
+            background: rgba(255,255,255,0.2);
+            transform: translateY(-2px);
+        }
+
+        .nav-link.active {
+            background: rgba(255,255,255,0.3);
+            box-shadow: 0 4px 15px rgba(255,255,255,0.2);
+        }
+
+        /* Navegación inferior */
+        .bottom-navigation {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            padding: 20px;
+            text-align: center;
+            margin-top: 40px;
+            border-radius: 15px;
+        }
+
+        .bottom-navigation h3 {
+            color: white;
+            margin-bottom: 15px;
+        }
+
+        .bottom-nav-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .bottom-nav-links .nav-link {
+            background: rgba(255,255,255,0.1);
+            border: 2px solid rgba(255,255,255,0.2);
+        }
+
+        .bottom-nav-links .nav-link:hover {
+            background: rgba(255,255,255,0.2);
+            border-color: rgba(255,255,255,0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="tutorial-nav-top">
+                <a href="index.html" class="back-to-home-btn" title="Volver al menú principal">
+                    <span>🏠</span>
+                    <span>Menú Principal</span>
+                </a>
+                <div class="tutorial-info">
+                    <span class="tutorial-badge">Tutorial 6/7</span>
+                    <span class="tutorial-level">Básico</span>
+                </div>
+            </div>
+            
+            <!-- Navegación completa -->
+            <div class="top-nav-links">
+                <a href="index.html" class="nav-link">🏠 Inicio</a>
+                <a href="html.html" class="nav-link">📄 HTML</a>
+                <a href="javascript.html" class="nav-link">⚡ JavaScript</a>
+                <a href="php_poo.html" class="nav-link">🐘 PHP POO</a>
+                <a href="ajax.html" class="nav-link">🔄 AJAX</a>
+                <a href="servicios.html" class="nav-link">🌐 Servicios Web</a>
+                <a href="xml.html" class="nav-link active">📋 XML</a>
+            </div>
+            
+            <h1>🚀 Tutorial Interactivo de XML</h1>
+            <p>Aprende XML de forma práctica y divertida</p>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <div class="tabs">
+            <div class="tab active" onclick="showSection('intro')">Introducción</div>
+            <div class="tab" onclick="showSection('basics')">Conceptos Básicos</div>
+            <div class="tab" onclick="showSection('structure')">Estructura</div>
+            <div class="tab" onclick="showSection('attributes')">Atributos</div>
+            <div class="tab" onclick="showSection('exercises')">Ejercicios</div>
+            <div class="tab" onclick="showSection('advanced')">Nivel Avanzado</div>
+        </div>
+
+        <!-- Introducción -->
+        <div id="intro" class="section active">
+            <h2>🌟 ¿Qué es XML?</h2>
+            <div class="definition-box">
+                <strong>XML (eXtensible Markup Language)</strong> es un lenguaje de marcado que define un conjunto de reglas para codificar documentos de manera que sean legibles tanto para humanos como para máquinas. XML se utiliza para almacenar y transportar datos de forma estructurada.
+            </div>
+            
+            <h3>📋 Características principales:</h3>
+            <ul class="characteristics-list">
+                <li><span class="highlight">Autodescriptivo</span>: Los datos se describen a sí mismos</li>
+                <li><span class="highlight">Extensible</span>: Puedes crear tus propias etiquetas</li>
+                <li><span class="highlight">Portable</span>: Funciona en cualquier plataforma</li>
+                <li><span class="highlight">Estándar</span>: Respaldado por el W3C</li>
+            </ul>
+
+            <div class="example-grid">
+                <div>
+                    <h4>🎯 ¿Para qué se usa XML?</h4>
+                    <ul class="use-cases-list">
+                        <li>Intercambio de datos entre sistemas</li>
+                        <li>Archivos de configuración</li>
+                        <li>Servicios web (SOAP, REST)</li>
+                        <li>Almacenamiento de datos estructurados</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>📱 Ejemplos en la vida real:</h4>
+                    <ul class="use-cases-list">
+                        <li>RSS feeds de noticias</li>
+                        <li>Documentos de Microsoft Office</li>
+                        <li>Configuraciones de Android</li>
+                        <li>Sitemap de sitios web</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Conceptos Básicos -->
+        <div id="basics" class="section hidden">
+            <h2>🔧 Conceptos Básicos</h2>
+            
+            <div class="definition-box">
+                Un documento XML está compuesto por <strong>elementos</strong> que contienen datos. Cada elemento tiene una etiqueta de apertura y una de cierre.
+            </div>
+
+            <h3>🏗️ Estructura básica:</h3>
+            <div class="code-editor">
+                <pre><code><span class="xml-tag">&lt;?xml version="1.0" encoding="UTF-8"?&gt;</span>
+<span class="xml-tag">&lt;raiz&gt;</span>
+    <span class="xml-tag">&lt;elemento&gt;</span><span class="xml-content">Contenido del elemento</span><span class="xml-tag">&lt;/elemento&gt;</span>
+<span class="xml-tag">&lt;/raiz&gt;</span></code></pre>
+            </div>
+
+            <h3>📝 Reglas fundamentales:</h3>
+            <div class="rules-container">
+                <ol class="rules-list">
+                    <li><strong>Debe tener un elemento raíz</strong> que contenga todos los demás</li>
+                    <li><strong>Las etiquetas deben cerrarse</strong> en el orden correcto</li>
+                    <li><strong>XML es sensible a mayúsculas y minúsculas</strong></li>
+                    <li><strong>Los valores de atributos deben ir entre comillas</strong></li>
+                </ol>
+            </div>
+
+            <div class="exercise-box">
+                <h3>🎮 Ejercicio Interactivo</h3>
+                <p>Intenta crear tu primer documento XML sobre tu película favorita:</p>
+                <div class="code-editor">
+                    <textarea id="basicExercise" placeholder="Escribe aquí tu XML...">
+&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;pelicula&gt;
+    &lt;titulo&gt;Escribe aquí el título&lt;/titulo&gt;
+    &lt;director&gt;Nombre del director&lt;/director&gt;
+    &lt;año&gt;2024&lt;/año&gt;
+&lt;/pelicula&gt;</textarea>
+                </div>
+                <button class="btn btn-success" onclick="validateBasicXML()">✅ Validar XML</button>
+                <div id="basicResult" class="code-output"></div>
+            </div>
+        </div>
+
+        <!-- Estructura -->
+        <div id="structure" class="section hidden">
+            <h2>🏗️ Estructura Avanzada</h2>
+            
+            <div class="definition-box">
+                XML permite crear estructuras complejas con elementos anidados, listas y jerarquías que representen datos del mundo real.
+            </div>
+
+            <h3>🌳 Ejemplo de estructura compleja:</h3>
+            <div class="code-editor">
+                <pre><code><span class="xml-tag">&lt;?xml version="1.0" encoding="UTF-8"?&gt;</span>
+<span class="xml-tag">&lt;biblioteca&gt;</span>
+    <span class="xml-tag">&lt;libro</span> <span class="xml-attribute">id</span>=<span class="xml-value">"001"</span><span class="xml-tag">&gt;</span>
+        <span class="xml-tag">&lt;titulo&gt;</span><span class="xml-content">El Quijote</span><span class="xml-tag">&lt;/titulo&gt;</span>
+        <span class="xml-tag">&lt;autor&gt;</span>
+            <span class="xml-tag">&lt;nombre&gt;</span><span class="xml-content">Miguel</span><span class="xml-tag">&lt;/nombre&gt;</span>
+            <span class="xml-tag">&lt;apellido&gt;</span><span class="xml-content">de Cervantes</span><span class="xml-tag">&lt;/apellido&gt;</span>
+        <span class="xml-tag">&lt;/autor&gt;</span>
+        <span class="xml-tag">&lt;categorias&gt;</span>
+            <span class="xml-tag">&lt;categoria&gt;</span><span class="xml-content">Ficción</span><span class="xml-tag">&lt;/categoria&gt;</span>
+            <span class="xml-tag">&lt;categoria&gt;</span><span class="xml-content">Clásico</span><span class="xml-tag">&lt;/categoria&gt;</span>
+        <span class="xml-tag">&lt;/categorias&gt;</span>
+    <span class="xml-tag">&lt;/libro&gt;</span>
+<span class="xml-tag">&lt;/biblioteca&gt;</span></code></pre>
+            </div>
+
+            <div class="exercise-box">
+                <h3>🎯 Desafío de Estructura</h3>
+                <p>Crea un XML que represente un restaurante con su menú:</p>
+                <div class="code-editor">
+                    <textarea id="structureExercise" placeholder="Crea tu XML del restaurante aquí...">&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;restaurante nombre="El Buen Sabor"&gt;
+    &lt;informacion&gt;
+        &lt;direccion&gt;Calle Principal 123&lt;/direccion&gt;
+        &lt;telefono&gt;555-0123&lt;/telefono&gt;
+    &lt;/informacion&gt;
+    &lt;menu&gt;
+        &lt;categoria nombre="Entradas"&gt;
+            &lt;plato id="001"&gt;
+                &lt;nombre&gt;Ensalada César&lt;/nombre&gt;
+                &lt;precio&gt;12.99&lt;/precio&gt;
+                &lt;ingredientes&gt;
+                    &lt;ingrediente&gt;Lechuga romana&lt;/ingrediente&gt;
+                    &lt;ingrediente&gt;Pollo a la parrilla&lt;/ingrediente&gt;
+                    &lt;ingrediente&gt;Crutones&lt;/ingrediente&gt;
+                &lt;/ingredientes&gt;
+            &lt;/plato&gt;
+        &lt;/categoria&gt;
+    &lt;/menu&gt;
+&lt;/restaurante&gt;</textarea>
+                </div>
+                <button class="btn btn-warning" onclick="validateStructureXML()">🔍 Analizar Estructura</button>
+                <div id="structureResult" class="code-output"></div>
+                
+                <details class="hint-details">
+                    <summary class="hint-summary">💡 Ver pista</summary>
+                    <div class="hint-content">
+                        Incluye: nombre del restaurante, platos (con nombre, precio, ingredientes), categorías del menú
+                    </div>
+                </details>
+            </div>
+        </div>
+
+        <!-- Atributos -->
+        <div id="attributes" class="section hidden">
+            <h2>🏷️ Atributos en XML</h2>
+            
+            <div class="definition-box">
+                Los <strong>atributos</strong> proporcionan información adicional sobre los elementos. Se escriben dentro de la etiqueta de apertura y sus valores siempre van entre comillas.
+            </div>
+
+            <h3>⚖️ Atributos vs Elementos:</h3>
+            <div class="example-grid">
+                <div>
+                    <h4>✅ Usando Atributos:</h4>
+                    <div class="code-editor">
+                        <pre><code><span class="xml-tag">&lt;producto</span> <span class="xml-attribute">id</span>=<span class="xml-value">"123"</span> <span class="xml-attribute">precio</span>=<span class="xml-value">"29.99"</span><span class="xml-tag">&gt;</span>
+    <span class="xml-tag">&lt;nombre&gt;</span><span class="xml-content">Camiseta</span><span class="xml-tag">&lt;/nombre&gt;</span>
+<span class="xml-tag">&lt;/producto&gt;</span></code></pre>
+                    </div>
+                </div>
+                <div>
+                    <h4>✅ Usando Elementos:</h4>
+                    <div class="code-editor">
+                        <pre><code><span class="xml-tag">&lt;producto&gt;</span>
+    <span class="xml-tag">&lt;id&gt;</span><span class="xml-content">123</span><span class="xml-tag">&lt;/id&gt;</span>
+    <span class="xml-tag">&lt;precio&gt;</span><span class="xml-content">29.99</span><span class="xml-tag">&lt;/precio&gt;</span>
+    <span class="xml-tag">&lt;nombre&gt;</span><span class="xml-content">Camiseta</span><span class="xml-tag">&lt;/nombre&gt;</span>
+<span class="xml-tag">&lt;/producto&gt;</span></code></pre>
+                    </div>
+                </div>
+            </div>
+
+            <h3>🎯 Cuándo usar atributos:</h3>
+            <ul class="when-to-use-list">
+                <li><strong>Metadatos</strong>: ID, versión, tipo</li>
+                <li><strong>Datos simples</strong>: que no se repiten</li>
+                <li><strong>Información de control</strong>: estado, configuración</li>
+            </ul>
+
+            <div class="exercise-box">
+                <h3>🎪 Ejercicio de Atributos</h3>
+                <p>Crea un XML de una tienda online con productos que tengan atributos:</p>
+                <div class="code-editor">
+                    <textarea id="attributesExercise" placeholder="Diseña tu tienda XML con atributos...">&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;tienda nombre="TechStore" fundada="2020"&gt;
+    &lt;productos&gt;
+        &lt;producto id="P001" categoria="electronica" disponible="true"&gt;
+            &lt;nombre&gt;Laptop Gaming&lt;/nombre&gt;
+            &lt;precio moneda="USD"&gt;1299.99&lt;/precio&gt;
+            &lt;stock cantidad="15" minimo="5"/&gt;
+        &lt;/producto&gt;
+        &lt;producto id="P002" categoria="accesorios" disponible="true"&gt;
+            &lt;nombre&gt;Mouse Inalámbrico&lt;/nombre&gt;
+            &lt;precio moneda="USD"&gt;29.99&lt;/precio&gt;
+            &lt;stock cantidad="50" minimo="10"/&gt;
+        &lt;/producto&gt;
+    &lt;/productos&gt;
+&lt;/tienda&gt;</textarea>
+                </div>
+                <button class="btn btn-success" onclick="validateAttributesXML()">🛍️ Validar Tienda</button>
+                <div id="attributesResult" class="code-output"></div>
+            </div>
+        </div>
+
+        <!-- Ejercicios -->
+        <div id="exercises" class="section hidden">
+            <h2>🎮 Centro de Ejercicios</h2>
+            
+            <div class="exercise-box">
+                <h3>🎵 Ejercicio 1: Biblioteca Musical</h3>
+                <p>Crea un XML que represente una biblioteca de música con al menos 2 canciones. Incluye: título, artista, álbum, duración y género.</p>
+                <div class="code-editor">
+                    <textarea id="musicExercise" placeholder="Crea tu biblioteca musical...">&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;biblioteca_musical&gt;
+    &lt;cancion id="001"&gt;
+        &lt;titulo&gt;Bohemian Rhapsody&lt;/titulo&gt;
+        &lt;artista&gt;Queen&lt;/artista&gt;
+        &lt;album&gt;A Night at the Opera&lt;/album&gt;
+        &lt;duracion&gt;5:55&lt;/duracion&gt;
+        &lt;genero&gt;Rock&lt;/genero&gt;
+        &lt;año&gt;1975&lt;/año&gt;
+    &lt;/cancion&gt;
+    &lt;cancion id="002"&gt;
+        &lt;titulo&gt;Imagine&lt;/titulo&gt;
+        &lt;artista&gt;John Lennon&lt;/artista&gt;
+        &lt;album&gt;Imagine&lt;/album&gt;
+        &lt;duracion&gt;3:07&lt;/duracion&gt;
+        &lt;genero&gt;Pop Rock&lt;/genero&gt;
+        &lt;año&gt;1971&lt;/año&gt;
+    &lt;/cancion&gt;
+&lt;/biblioteca_musical&gt;</textarea>
+                </div>
+                <button class="btn btn-success" onclick="validateMusicXML()">🎵 Validar Música</button>
+                <div id="musicResult" class="code-output"></div>
+            </div>
+
+            <div class="exercise-box">
+                <h3>🏫 Ejercicio 2: Sistema Escolar</h3>
+                <p>Diseña un XML para un sistema escolar que incluya estudiantes con sus datos personales y calificaciones.</p>
+                <div class="code-editor">
+                    <textarea id="schoolExercise" placeholder="Diseña tu sistema escolar..."></textarea>
+                </div>
+                <button class="btn btn-warning" onclick="validateSchoolXML()">🎓 Analizar Sistema</button>
+                <div id="schoolResult" class="code-output"></div>
+            </div>
+
+            <div class="exercise-box">
+                <h3>🌐 Ejercicio 3: Sitio Web</h3>
+                <p>Crea la estructura XML de un sitio web con páginas, menús y contenido.</p>
+                <div class="code-editor">
+                    <textarea id="websiteExercise" placeholder="Estructura tu sitio web..."></textarea>
+                </div>
+                <button class="btn" onclick="validateWebsiteXML()">🌐 Validar Sitio</button>
+                <div id="websiteResult" class="code-output"></div>
+            </div>
+        </div>
+
+        <!-- Nivel Avanzado -->
+        <div id="advanced" class="section hidden">
+            <h2>🚀 Nivel Avanzado</h2>
+            
+            <div class="definition-box">
+                XML avanzado incluye espacios de nombres, esquemas, y procesamiento de documentos complejos.
+            </div>
+
+            <h3>🔧 Espacios de Nombres (Namespaces):</h3>
+            <div class="code-editor">
+                <pre><code><span class="xml-tag">&lt;?xml version="1.0" encoding="UTF-8"?&gt;</span>
+<span class="xml-tag">&lt;documento</span> <span class="xml-attribute">xmlns:libro</span>=<span class="xml-value">"http://ejemplo.com/libro"</span>
+           <span class="xml-attribute">xmlns:autor</span>=<span class="xml-value">"http://ejemplo.com/autor"</span><span class="xml-tag">&gt;</span>
+    <span class="xml-tag">&lt;libro:titulo&gt;</span><span class="xml-content">XML Avanzado</span><span class="xml-tag">&lt;/libro:titulo&gt;</span>
+    <span class="xml-tag">&lt;autor:nombre&gt;</span><span class="xml-content">Juan Pérez</span><span class="xml-tag">&lt;/autor:nombre&gt;</span>
+<span class="xml-tag">&lt;/documento&gt;</span></code></pre>
+            </div>
+
+            <h3>📊 CDATA para contenido especial:</h3>
+            <div class="code-editor">
+                <pre><code><span class="xml-tag">&lt;codigo&gt;</span>
+    <span class="xml-tag">&lt;![CDATA[</span>
+        <span class="xml-content">function ejemplo() {
+            if (x < y && a > b) {
+                return "Código con símbolos especiales";
+            }
+        }</span>
+    <span class="xml-tag">]]&gt;</span>
+<span class="xml-tag">&lt;/codigo&gt;</span></code></pre>
+            </div>
+
+            <div class="exercise-box">
+                <h3>🎖️ Desafío Final</h3>
+                <p>Crea un XML complejo que represente una empresa con departamentos, empleados, proyectos y use namespaces:</p>
+                <div class="code-editor">
+                    <textarea id="advancedExercise" placeholder="Crea tu empresa XML avanzada...">&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;empresa xmlns:emp="http://empresa.com/empleados" 
+         xmlns:proy="http://empresa.com/proyectos"&gt;
+    &lt;emp:departamentos&gt;
+        &lt;emp:departamento id="IT" nombre="Tecnología"&gt;
+            &lt;emp:empleado id="E001" activo="true"&gt;
+                &lt;emp:nombre&gt;Ana García&lt;/emp:nombre&gt;
+                &lt;emp:cargo&gt;Desarrolladora Senior&lt;/emp:cargo&gt;
+                &lt;emp:salario moneda="USD"&gt;75000&lt;/emp:salario&gt;
+            &lt;/emp:empleado&gt;
+        &lt;/emp:departamento&gt;
+    &lt;/emp:departamentos&gt;
+    &lt;proy:proyectos&gt;
+        &lt;proy:proyecto id="P001" estado="activo"&gt;
+            &lt;proy:nombre&gt;Sistema de Gestión&lt;/proy:nombre&gt;
+            &lt;proy:descripcion&gt;
+                &lt;![CDATA[
+                Desarrollo de un sistema integral que incluye:
+                - Módulo de usuarios
+                - Gestión de inventario  
+                - Reportes avanzados
+                ]]&gt;
+            &lt;/proy:descripcion&gt;
+        &lt;/proy:proyecto&gt;
+    &lt;/proy:proyectos&gt;
+&lt;/empresa&gt;</textarea>
+                </div>
+                <button class="btn btn-success" onclick="validateAdvancedXML()">🏆 Desafío Final</button>
+                <div id="advancedResult" class="code-output"></div>
+            </div>
+
+            <div class="congratulations-box">
+                <h3 class="congratulations-title">🎉 ¡Felicitaciones!</h3>
+                <p class="congratulations-text">Has completado el tutorial interactivo de XML. Ahora tienes las habilidades para crear documentos XML estructurados y trabajar con datos de manera profesional.</p>
+            </div>
+        </div>
+
+        <!-- Navegación inferior -->
+        <div class="tutorial-nav-bottom">
+            <div class="nav-left">
+                <a href="index.html" class="tutorial-nav-btn btn-home">
+                    <span>🏠</span>
+                    <span>Menú Principal</span>
+                </a>
+                <a href="javascript.html" class="tutorial-nav-btn btn-prev">
+                    <span>⬅️</span>
+                    <span>Anterior: JavaScript</span>
+                </a>
+            </div>
+            <div class="nav-right">
+                <a href="ajax.html" class="tutorial-nav-btn btn-next">
+                    <span>Siguiente: AJAX</span>
+                    <span>➡️</span>
+                </a>
+            </div>
+        </div>
+        
+        <!-- Mensaje de finalización -->
+        <div class="completion-message" id="completionMessage">
+            <div class="completion-content">
+                <div class="completion-icon">🎉</div>
+                <h3>¡Felicitaciones!</h3>
+                <p>Has completado el tutorial de <strong>XML</strong></p>
+                <p>Ya puedes continuar con el siguiente tutorial: <strong>AJAX</strong></p>
+                <button onclick="goToNextTutorial()" class="completion-btn">
+                    Ir a AJAX ➡️
+                </button>
+            </div>
+        </div>
+
+        <div class="navigation">
+            <button class="btn" onclick="previousSection()">⬅️ Anterior</button>
+            <button class="btn" onclick="nextSection()">Siguiente ➡️</button>
+        </div>
+    </div>
+
+    <script>
+        let currentSection = 0;
+        const sections = ['intro', 'basics', 'structure', 'attributes', 'exercises', 'advanced'];
+        
+        function showSection(sectionId) {
+            // Ocultar todas las secciones
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.add('hidden');
+                section.classList.remove('active');
+            });
+            
+            // Mostrar la sección seleccionada
+            document.getElementById(sectionId).classList.remove('hidden');
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Actualizar tabs
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Actualizar progreso
+            currentSection = sections.indexOf(sectionId);
+            updateProgress();
+        }
+        
+        function updateProgress() {
+            const progress = ((currentSection + 1) / sections.length) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+        }
+        
+        function nextSection() {
+            if (currentSection < sections.length - 1) {
+                currentSection++;
+                showSectionByIndex(currentSection);
+            }
+        }
+        
+        function previousSection() {
+            if (currentSection > 0) {
+                currentSection--;
+                showSectionByIndex(currentSection);
+            }
+        }
+        
+        function showSectionByIndex(index) {
+            const sectionId = sections[index];
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.add('hidden');
+                section.classList.remove('active');
+            });
+            
+            document.getElementById(sectionId).classList.remove('hidden');
+            document.getElementById(sectionId).classList.add('active');
+            
+            document.querySelectorAll('.tab').forEach((tab, i) => {
+                tab.classList.remove('active');
+                if (i === index) {
+                    tab.classList.add('active');
+                }
+            });
+            
+            updateProgress();
+        }
+        
+        // Funciones de validación
+        function validateBasicXML() {
+            const xml = document.getElementById('basicExercise').value;
+            const result = document.getElementById('basicResult');
+            
+            try {
+                const parser = new DOMParser();
+                const doc = parser.parseFromString(xml, 'text/xml');
+                
+                if (doc.documentElement.nodeName === 'parsererror') {
+                    result.textContent = '❌ Error en XML: Revisa la sintaxis';
+                    result.style.background = '#ffebee';
+                    result.style.border = '2px solid #f44336';
+                } else {
+                    result.textContent = '✅ ¡Excelente! Tu XML es válido.\n\nElementos encontrados:\n' + 
+                                       getElementsInfo(doc.documentElement);
+                    result.style.background = '#e8f5e8';
+                    result.style.border = '2px solid #4CAF50';
+                }
+            } catch (e) {
+                result.textContent = '❌ Error: ' + e.message;
+                result.style.background = '#ffebee';
+                result.style.border = '2px solid #f44336';
+            }
+        }
+        
+        function validateStructureXML() {
+            const xml = document.getElementById('structureExercise').value;
+            const result = document.getElementById('structureResult');
+            
+            if (!xml.trim()) {
+                result.textContent = '⚠️ Escribe tu XML primero';
+                return;
+            }
+            
+            try {
+                const parser = new DOMParser();
+                const doc = parser.parseFromString(xml, 'text/xml');
+                
+                if (doc.documentElement.nodeName === 'parsererror') {
+                    result.textContent = '❌ Error en XML: Revisa la sintaxis y estructura';
+                    result.style.background = '#ffebee';
+                    result.style.border = '2px solid #f44336';
+                } else {
+                    const analysis = analyzeXMLStructure(doc.documentElement);
+                    result.textContent = '✅ XML estructurado correctamente!\n\n' + analysis;
+                    result.style.background = '#e8f5e8';
+                    result.style.border = '2px solid #4CAF50';
+                }
+            } catch (e) {
+                result.textContent = '❌ Error: ' + e.message;
+                result.style.background = '#ffebee';
+                result.style.border = '2px solid #f44336';
+            }
+        }
+
+        function validateAttributesXML() {
+            const xml = document.getElementById('attributesExercise').value;
+            const result = document.getElementById('attributesResult');
+            
+            if (!xml.trim()) {
+                result.textContent = '⚠️ Escribe tu XML primero';
+                return;
+            }
+            
+            try {
+                const parser = new DOMParser();
+                const doc = parser.parseFromString(xml, 'text/xml');
+                
+                if (doc.documentElement.nodeName === 'parsererror') {
+                    result.textContent = '❌ Error en XML: Revisa la sintaxis';
+                    result.style.background = '#ffebee';
+                    result.style.border = '2px solid #f44336';
+                } else {
+                    const attributeAnalysis = analyzeAttributes(doc.documentElement);
+                    result.textContent = '✅ Tienda XML creada!\n\n' + attributeAnalysis;
+                    result.style.background = '#e8f5e8';
+                    result.style.border = '2px solid #4CAF50';
+                }
+            } catch (e) {
+                result.textContent = '❌ Error: ' + e.message;
+                result.style.background = '#ffebee';
+                result.style.border = '2px solid #f44336';
+            }
+        }
+
+        function validateMusicXML() {
+            const xml = document.getElementById('musicExercise').value;
+            const result = document.getElementById('musicResult');
+            
+            if (!xml.trim()) {
+                result.textContent = '⚠️ Crea tu biblioteca musical primero';
+                return;
+            }
+            
+            try {
+                const parser = new DOMParser();
+                const doc = parser.parseFromString(xml, 'text/xml');
+                
+                if (doc.documentElement.nodeName === 'parsererror') {
+                    result.textContent = '❌ Error en XML: Revisa la sintaxis';
+                    result.style.background = '#ffebee';
+                    result.style.border = '2px solid #f44336';
+                } else {
+                    const musicAnalysis = analyzeMusicLibrary(doc.documentElement);
+                    result.textContent = '🎵 Biblioteca musical validada!\n\n' + musicAnalysis;
+                    result.style.background = '#e8f5e8';
+                    result.style.border = '2px solid #4CAF50';
+                }
+            } catch (e) {
+                result.textContent = '❌ Error: ' + e.message;
+                result.style.background = '#ffebee';
+                result.style.border = '2px solid #f44336';
+            }
+        }
+
+        function validateSchoolXML() {
+            const xml = document.getElementById('schoolExercise').value;
+            const result = document.getElementById('schoolResult');
+            
+            if (!xml.trim()) {
+                result.textContent = '⚠️ Diseña tu sistema escolar primero';
+                return;
+            }
+            
+            try {
+                const parser = new DOMParser();
+                const doc = parser.parseFromString(xml, 'text/xml');
+                
+                if (doc.documentElement.nodeName === 'parsererror') {
+                    result.textContent = '❌ Error en XML: Revisa la sintaxis';
+                    result.style.background = '#ffebee';
+                    result.style.border = '2px solid #f44336';
+                } else {
+                    const schoolAnalysis = analyzeSchoolSystem(doc.documentElement);
+                    result.textContent = '🎓 Sistema escolar analizado!\n\n' + schoolAnalysis;
+                    result.style.background = '#e8f5e8';
+                    result.style.border = '2px solid #4CAF50';
+                }
+            } catch (e) {
+                result.textContent = '❌ Error: ' + e.message;
+                result.style.background = '#ffebee';
+                result.style.border = '2px solid #f44336';
+            }
+        }
+
+        function validateWebsiteXML() {
+            const xml = document.getElementById('websiteExercise').value;
+            const result = document.getElementById('websiteResult');
+            
+            if (!xml.trim()) {
+                result.textContent = '⚠️ Estructura tu sitio web primero';
+                return;
+            }
+            
+            try {
+                const parser = new DOMParser();
+                const doc = parser.parseFromString(xml, 'text/xml');
+                
+                if (doc.documentElement.nodeName === 'parsererror') {
+                    result.textContent = '❌ Error en XML: Revisa la sintaxis';
+                    result.style.background = '#ffebee';
+                    result.style.border = '2px solid #f44336';
+                } else {
+                    const websiteAnalysis = analyzeWebsiteStructure(doc.documentElement);
+                    result.textContent = '🌐 Estructura web validada!\n\n' + websiteAnalysis;
+                    result.style.background = '#e8f5e8';
+                    result.style.border = '2px solid #4CAF50';
+                }
+            } catch (e) {
+                result.textContent = '❌ Error: ' + e.message;
+                result.style.background = '#ffebee';
+                result.style.border = '2px solid #f44336';
+            }
+        }
+
+        function validateAdvancedXML() {
+            const xml = document.getElementById('advancedExercise').value;
+            const result = document.getElementById('advancedResult');
+            
+            if (!xml.trim()) {
+                result.textContent = '⚠️ Crea tu empresa XML avanzada primero';
+                return;
+            }
+            
+            try {
+                const parser = new DOMParser();
+                const doc = parser.parseFromString(xml, 'text/xml');
+                
+                if (doc.documentElement.nodeName === 'parsererror') {
+                    result.textContent = '❌ Error en XML: Revisa la sintaxis';
+                    result.style.background = '#ffebee';
+                    result.style.border = '2px solid #f44336';
+                } else {
+                    const advancedAnalysis = analyzeAdvancedXML(doc.documentElement);
+                    result.textContent = '🏆 ¡Desafío completado!\n\n' + advancedAnalysis;
+                    result.style.background = '#e8f5e8';
+                    result.style.border = '2px solid #4CAF50';
+                }
+            } catch (e) {
+                result.textContent = '❌ Error: ' + e.message;
+                result.style.background = '#ffebee';
+                result.style.border = '2px solid #f44336';
+            }
+        }
+
+        // Funciones auxiliares de análisis
+        function getElementsInfo(element) {
+            let info = `📂 Elemento raíz: ${element.nodeName}\n`;
+            const children = element.children;
+            info += `📊 Elementos hijos: ${children.length}\n\n`;
+            
+            for (let i = 0; i < children.length; i++) {
+                const child = children[i];
+                info += `   • ${child.nodeName}`;
+                if (child.textContent.trim()) {
+                    info += `: "${child.textContent.trim()}"`;
+                }
+                info += '\n';
+            }
+            return info;
+        }
+
+        function analyzeXMLStructure(element) {
+            let analysis = `📊 Análisis estructural:\n`;
+            analysis += `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n`;
+            analysis += `🏗️ Elemento raíz: ${element.nodeName}\n`;
+            analysis += `📦 Profundidad máxima: ${getMaxDepth(element)}\n`;
+            analysis += `🔢 Total de elementos: ${countElements(element)}\n`;
+            analysis += `📝 Elementos con texto: ${countTextElements(element)}\n`;
+            analysis += `🏷️ Elementos con atributos: ${countAttributeElements(element)}\n\n`;
+            
+            analysis += `🌳 Estructura jerárquica:\n`;
+            analysis += getStructureTree(element, 0);
+            
+            return analysis;
+        }
+
+        function analyzeAttributes(element) {
+            let analysis = `🛍️ Análisis de atributos:\n`;
+            analysis += `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n`;
+            
+            const totalAttributes = countTotalAttributes(element);
+            const elementsWithAttributes = countAttributeElements(element);
+            
+            analysis += `🏷️ Total de atributos: ${totalAttributes}\n`;
+            analysis += `📦 Elementos con atributos: ${elementsWithAttributes}\n\n`;
+            
+            analysis += `📋 Detalle de atributos:\n`;
+            analysis += getAttributeDetails(element, 0);
+            
+            return analysis;
+        }
+
+        function analyzeMusicLibrary(element) {
+            let analysis = `🎵 Análisis de biblioteca musical:\n`;
+            analysis += `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n`;
+            
+            const songs = element.querySelectorAll('cancion, song, tema');
+            analysis += `🎶 Canciones encontradas: ${songs.length}\n\n`;
+            
+            songs.forEach((song, index) => {
+                analysis += `📀 Canción ${index + 1}:\n`;
+                const titulo = song.querySelector('titulo, title, nombre')?.textContent || 'No especificado';
+                const artista = song.querySelector('artista, artist, autor')?.textContent || 'No especificado';
+                const album = song.querySelector('album, disco')?.textContent || 'No especificado';
+                const genero = song.querySelector('genero, genre, estilo')?.textContent || 'No especificado';
+                
+                analysis += `   🎤 Título: ${titulo}\n`;
+                analysis += `   👨‍🎤 Artista: ${artista}\n`;
+                analysis += `   💿 Álbum: ${album}\n`;
+                analysis += `   🎭 Género: ${genero}\n\n`;
+            });
+            
+            return analysis;
+        }
+
+        function analyzeSchoolSystem(element) {
+            let analysis = `🎓 Análisis del sistema escolar:\n`;
+            analysis += `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n`;
+            
+            const students = element.querySelectorAll('estudiante, student, alumno');
+            const teachers = element.querySelectorAll('profesor, teacher, maestro');
+            const classes = element.querySelectorAll('clase, class, materia, subject');
+            
+            analysis += `👨‍🎓 Estudiantes: ${students.length}\n`;
+            analysis += `👩‍🏫 Profesores: ${teachers.length}\n`;
+            analysis += `📚 Clases/Materias: ${classes.length}\n\n`;
+            
+            if (students.length > 0) {
+                analysis += `📊 Estudiantes registrados:\n`;
+                students.forEach((student, index) => {
+                    const nombre = student.querySelector('nombre, name')?.textContent || 'No especificado';
+                    const edad = student.querySelector('edad, age')?.textContent || 'No especificada';
+                    analysis += `   ${index + 1}. ${nombre} (${edad} años)\n`;
+                });
+            }
+            
+            return analysis;
+        }
+
+        function analyzeWebsiteStructure(element) {
+            let analysis = `🌐 Análisis de estructura web:\n`;
+            analysis += `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n`;
+            
+            const pages = element.querySelectorAll('pagina, page');
+            const menus = element.querySelectorAll('menu, navigation, nav');
+            const sections = element.querySelectorAll('seccion, section');
+            
+            analysis += `📄 Páginas: ${pages.length}\n`;
+            analysis += `🧭 Menús de navegación: ${menus.length}\n`;
+            analysis += `📑 Secciones: ${sections.length}\n\n`;
+            
+            if (pages.length > 0) {
+                analysis += `📋 Páginas del sitio:\n`;
+                pages.forEach((page, index) => {
+                    const titulo = page.querySelector('titulo, title')?.textContent || page.getAttribute('nombre') || 'Sin título';
+                    analysis += `   📄 ${index + 1}. ${titulo}\n`;
+                });
+            }
+            
+            return analysis;
+        }
+
+        function analyzeAdvancedXML(element) {
+            let analysis = `🏆 Análisis XML avanzado:\n`;
+            analysis += `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n`;
+            
+            // Detectar namespaces
+            const namespaces = detectNamespaces(element);
+            analysis += `🔧 Namespaces detectados: ${namespaces.length}\n`;
+            
+            if (namespaces.length > 0) {
+                analysis += `📋 Espacios de nombres:\n`;
+                namespaces.forEach(ns => {
+                    analysis += `   • ${ns.prefix}: ${ns.uri}\n`;
+                });
+                analysis += '\n';
+            }
+            
+            // Detectar CDATA
+            const hasCDATA = detectCDATA(element);
+            analysis += `📊 Contiene CDATA: ${hasCDATA ? 'Sí' : 'No'}\n`;
+            
+            // Análisis general
+            analysis += `🏗️ Complejidad estructural: ${getComplexityScore(element)}/10\n`;
+            analysis += `📦 Elementos totales: ${countElements(element)}\n`;
+            analysis += `🏷️ Atributos totales: ${countTotalAttributes(element)}\n`;
+            
+            return analysis;
+        }
+
+        // Funciones auxiliares adicionales
+        function getMaxDepth(element, depth = 0) {
+            let maxDepth = depth;
+            for (const child of element.children) {
+                const childDepth = getMaxDepth(child, depth + 1);
+                maxDepth = Math.max(maxDepth, childDepth);
+            }
+            return maxDepth;
+        }
+
+        function countElements(element) {
+            let count = 1;
+            for (const child of element.children) {
+                count += countElements(child);
+            }
+            return count;
+        }
+
+        function countTextElements(element) {
+            let count = 0;
+            if (element.textContent.trim() && element.children.length === 0) {
+                count = 1;
+            }
+            for (const child of element.children) {
+                count += countTextElements(child);
+            }
+            return count;
+        }
+
+        function countAttributeElements(element) {
+            let count = element.attributes.length > 0 ? 1 : 0;
+            for (const child of element.children) {
+                count += countAttributeElements(child);
+            }
+            return count;
+        }
+
+        function countTotalAttributes(element) {
+            let count = element.attributes.length;
+            for (const child of element.children) {
+                count += countTotalAttributes(child);
+            }
+            return count;
+        }
+
+        function getStructureTree(element, level) {
+            let tree = '';
+            const indent = '  '.repeat(level);
+            const prefix = level === 0 ? '🌳 ' : '├─ ';
+            
+            tree += `${indent}${prefix}${element.nodeName}`;
+            if (element.attributes.length > 0) {
+                tree += ` [${element.attributes.length} atributos]`;
+            }
+            if (element.textContent.trim() && element.children.length === 0) {
+                tree += ` = "${element.textContent.trim()}"`;
+            }
+            tree += '\n';
+            
+            for (const child of element.children) {
+                tree += getStructureTree(child, level + 1);
+            }
+            return tree;
+        }
+
+        function getAttributeDetails(element, level) {
+            let details = '';
+            const indent = '  '.repeat(level);
+            
+            if (element.attributes.length > 0) {
+                details += `${indent}📦 ${element.nodeName}:\n`;
+                for (const attr of element.attributes) {
+                    details += `${indent}   🏷️ ${attr.name} = "${attr.value}"\n`;
+                }
+            }
+            
+            for (const child of element.children) {
+                details += getAttributeDetails(child, level + 1);
+            }
+            return details;
+        }
+
+        function detectNamespaces(element) {
+            const namespaces = [];
+            const seen = new Set();
+            
+            function checkElement(el) {
+                for (const attr of el.attributes) {
+                    if (attr.name.startsWith('xmlns:')) {
+                        const prefix = attr.name.substring(6);
+                        if (!seen.has(prefix)) {
+                            namespaces.push({ prefix, uri: attr.value });
+                            seen.add(prefix);
+                        }
+                    }
+                }
+                for (const child of el.children) {
+                    checkElement(child);
+                }
+            }
+            
+            checkElement(element);
+            return namespaces;
+        }
+
+        function detectCDATA(element) {
+            const xmlString = new XMLSerializer().serializeToString(element);
+            return xmlString.includes('<![CDATA[');
+        }
+
+        function getComplexityScore(element) {
+            const elementCount = countElements(element);
+            const attributeCount = countTotalAttributes(element);
+            const depth = getMaxDepth(element);
+            const namespaceCount = detectNamespaces(element).length;
+            
+            // Fórmula de complejidad simple
+            let score = Math.min(10, Math.floor(
+                (elementCount * 0.1) +
+                (attributeCount * 0.2) +
+                (depth * 0.5) +
+                (namespaceCount * 1)
+            ));
+            
+            return Math.max(1, score);
+        }
+
+        // Inicialización
+        document.addEventListener('DOMContentLoaded', function() {
+            // Inicializar sistema de finalización
+            initializeCompletionSystem();
+            
+            updateProgress();
+            
+            // Auto-resize para textareas
+            document.querySelectorAll('textarea').forEach(textarea => {
+                textarea.addEventListener('input', function() {
+                    this.style.height = 'auto';
+                    this.style.height = Math.max(200, this.scrollHeight) + 'px';
+                });
+            });
+            
+            // Efectos de animación al hacer scroll
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.animationDelay = '0s';
+                        entry.target.style.animationPlayState = 'running';
+                    }
+                });
+            }, observerOptions);
+            
+            document.querySelectorAll('.exercise-box').forEach(box => {
+                observer.observe(box);
+            });
+        });
+
+        // Sistema de finalización del tutorial
+        function initializeCompletionSystem() {
+            // Verificar si el tutorial ya fue completado
+            checkTutorialCompletion();
+            
+            // Observar progreso del tutorial
+            observeTutorialProgress();
+            
+            // Actualizar estado del botón siguiente
+            // updateNextButtonState(); // COMENTADO: navegación libre
+        }
+
+        function checkTutorialCompletion() {
+            const progress = JSON.parse(localStorage.getItem('learningProgress') || '{}');
+            if (progress.xml === 'completed') {
+                showCompletionMessage();
+                // updateNextButtonState(); // COMENTADO: navegación libre
+            }
+        }
+
+        function observeTutorialProgress() {
+            // Detectar cuando el usuario completa el desafío final
+            const advancedSection = document.getElementById('advanced');
+            if (advancedSection) {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            setTimeout(() => {
+                                markTutorialAsCompleted();
+                            }, 3000);
+                        }
+                    });
+                }, { threshold: 0.8 });
+
+                observer.observe(advancedSection);
+            }
+
+            // También marcar como completado cuando se valida el XML avanzado
+            const validateBtn = document.querySelector('button[onclick="validateAdvancedXML()"]');
+            if (validateBtn) {
+                validateBtn.addEventListener('click', function() {
+                    setTimeout(() => {
+                        markTutorialAsCompleted();
+                    }, 2000);
+                });
+            }
+        }
+
+        function markTutorialAsCompleted() {
+            // Guardar progreso en localStorage
+            let progress = JSON.parse(localStorage.getItem('learningProgress') || '{}');
+            if (progress.xml !== 'completed') {
+                progress.xml = 'completed';
+                
+                // Desbloquear siguiente tutorial
+                if (!progress.ajax) {
+                    progress.ajax = 'unlocked';
+                }
+                
+                localStorage.setItem('learningProgress', JSON.stringify(progress));
+                
+                // Mostrar mensaje de finalización
+                showCompletionMessage();
+                // updateNextButtonState(); // COMENTADO: navegación libre
+                
+                // Notificar éxito
+                showToast('🎉 ¡Tutorial completado! Siguiente tutorial desbloqueado', 'success');
+            }
+        }
+
+        function showCompletionMessage() {
+            const completionMessage = document.getElementById('completionMessage');
+            if (completionMessage) {
+                completionMessage.classList.add('show');
+                
+                // Scroll suave hacia el mensaje
+                setTimeout(() => {
+                    completionMessage.scrollIntoView({ 
+                        behavior: 'smooth', 
+                        block: 'center' 
+                    });
+                }, 500);
+            }
+        }
+
+        function updateNextButtonState() {
+            // COMENTADO: Se eliminó el bloqueo para permitir navegación libre
+            /*
+            const nextBtn = document.getElementById('nextTutorialBtn');
+            const progress = JSON.parse(localStorage.getItem('learningProgress') || '{}');
+            
+            if (nextBtn) {
+                if (progress.xml === 'completed') {
+                    nextBtn.classList.remove('disabled');
+                    nextBtn.style.opacity = '1';
+                    nextBtn.style.pointerEvents = 'auto';
+                    
+                    // Añadir efecto de pulso
+                    nextBtn.classList.add('pulse-animation');
+                } else {
+                    nextBtn.classList.add('disabled');
+                    nextBtn.style.opacity = '0.5';
+                    nextBtn.style.pointerEvents = 'none';
+                    nextBtn.title = 'Completa el desafío final para desbloquear';
+                }
+            }
+            */
+        }
+
+        function goToNextTutorial() {
+            const progress = JSON.parse(localStorage.getItem('learningProgress') || '{}');
+            
+            if (progress.xml === 'completed') {
+                window.location.href = 'ajax.html';
+            } else {
+                showToast('⚠️ Completa el desafío final primero', 'warning');
+            }
+        }
+
+        // Manejar clic en botón de siguiente tutorial
+        // COMENTADO: Se eliminó el bloqueo para permitir navegación libre
+        /*
+        document.addEventListener('click', function(e) {
+            if (e.target.closest('#nextTutorialBtn')) {
+                e.preventDefault();
+                const progress = JSON.parse(localStorage.getItem('learningProgress') || '{}');
+                
+                if (progress.xml === 'completed') {
+                    window.location.href = 'ajax.html';
+                } else {
+                    showToast('⚠️ Completa el desafío final para continuar', 'warning');
+                    
+                    // Scroll hacia la sección avanzada
+                    const advancedSection = document.getElementById('advanced');
+                    if (advancedSection) {
+                        advancedSection.scrollIntoView({ 
+                            behavior: 'smooth', 
+                            block: 'start' 
+                        });
+                    }
+                }
+            }
+        });
+        */
+
+        // Función para mostrar notificaciones toast
+        function showToast(message, type = 'success') {
+            // Crear elemento toast
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.textContent = message;
+            
+            // Agregar al DOM
+            document.body.appendChild(toast);
+            
+            // Mostrar con animación
+            setTimeout(() => {
+                toast.classList.add('show');
+            }, 100);
+            
+            // Ocultar después de 3 segundos
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => {
+                    document.body.removeChild(toast);
+                }, 300);
+            }, 3000);
+        }
+    </script>
+
+    <!-- Navegación Inferior -->
+    <div class="bottom-navigation">
+        <h3>🧭 Navegar por el Manual</h3>
+        <div class="bottom-nav-links">
+            <a href="index.html" class="nav-link">🏠 Inicio</a>
+            <a href="html.html" class="nav-link">📄 HTML</a>
+            <a href="php.html" class="nav-link">🐘 PHP</a>
+            <a href="php_poo.html" class="nav-link">� POO con PHP</a>
+            <a href="javascript.html" class="nav-link">⚡ JavaScript</a>
+            <a href="xml.html" class="nav-link active">📋 XML</a>
+            <a href="ajax.html" class="nav-link">🔄 AJAX</a>
+            <a href="servicios.html" class="nav-link">🌐 Servicios Web</a>
+        </div>
+    </div>
+</body>
+</html>

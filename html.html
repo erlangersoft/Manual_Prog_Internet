@@ -1,0 +1,1816 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manual Interactivo de HTML</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            color: white;
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .navigation {
+            background: rgba(255,255,255,0.15);
+            -webkit-backdrop-filter: blur(15px);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 35px;
+            border: 1px solid rgba(255,255,255,0.3);
+            box-shadow: 
+                0 8px 32px rgba(0,0,0,0.1),
+                inset 0 1px 0 rgba(255,255,255,0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .navigation::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(78, 205, 196, 0.05), transparent);
+            animation: shimmer 3s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+
+        .nav-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .nav-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 28px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 
+                0 4px 15px rgba(102, 126, 234, 0.4),
+                0 0 0 0 rgba(78, 205, 196, 0);
+            position: relative;
+            overflow: hidden;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            z-index: 1;
+        }
+
+        .nav-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s ease;
+            z-index: -1;
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 
+                0 8px 25px rgba(102, 126, 234, 0.6),
+                0 0 0 3px rgba(78, 205, 196, 0.3);
+            background: linear-gradient(135deg, #4ecdc4 0%, #44a08d 100%);
+        }
+
+        .nav-btn:hover::before {
+            left: 100%;
+        }
+
+        .nav-btn.active {
+            background: linear-gradient(135deg, #4ecdc4 0%, #44a08d 100%);
+            transform: scale(1.05);
+            box-shadow: 
+                0 6px 20px rgba(78, 205, 196, 0.5),
+                0 0 0 2px rgba(255,255,255,0.3),
+                inset 0 1px 0 rgba(255,255,255,0.2);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { 
+                box-shadow: 
+                    0 6px 20px rgba(78, 205, 196, 0.5),
+                    0 0 0 2px rgba(255,255,255,0.3),
+                    inset 0 1px 0 rgba(255,255,255,0.2);
+            }
+            50% { 
+                box-shadow: 
+                    0 8px 25px rgba(78, 205, 196, 0.7),
+                    0 0 0 4px rgba(255,255,255,0.2),
+                    inset 0 1px 0 rgba(255,255,255,0.3);
+            }
+        }
+
+        .lesson {
+            display: none;
+            background: rgba(255,255,255,0.95);
+            -webkit-backdrop-filter: blur(20px);
+            backdrop-filter: blur(20px);
+            border-radius: 25px;
+            padding: 40px;
+            margin-bottom: 35px;
+            box-shadow: 
+                0 20px 40px rgba(0,0,0,0.1),
+                0 0 0 1px rgba(255,255,255,0.5),
+                inset 0 1px 0 rgba(255,255,255,0.8);
+            border: 1px solid rgba(255,255,255,0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .lesson::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #4ecdc4 0%, #44a08d 50%, #667eea 100%);
+            border-radius: 25px 25px 0 0;
+        }
+
+        .lesson.active {
+            display: block;
+            animation: slideInUp 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @keyframes slideInUp {
+            from { 
+                opacity: 0; 
+                transform: translateY(30px) scale(0.95);
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .lesson h2 {
+            background: linear-gradient(135deg, #667eea 0%, #4ecdc4 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 25px;
+            font-size: 2.2rem;
+            font-weight: 700;
+            padding-bottom: 15px;
+            position: relative;
+            text-align: left;
+        }
+
+        .lesson h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, #4ecdc4 0%, #667eea 100%);
+            border-radius: 2px;
+            animation: expandLine 1s ease-out 0.3s both;
+        }
+
+        @keyframes expandLine {
+            from { width: 0; }
+            to { width: 60px; }
+        }
+
+        .lesson h3 {
+            color: #2d3748;
+            margin: 30px 0 20px;
+            font-size: 1.5rem;
+            font-weight: 600;
+            position: relative;
+            padding-left: 20px;
+        }
+
+        .lesson h3::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: #4ecdc4;
+            font-weight: bold;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(3px); }
+        }
+
+        .code-example {
+            background: linear-gradient(135deg, #1a202c 0%, #2d3748 100%);
+            color: #e2e8f0;
+            padding: 25px 20px;
+            border-radius: 15px;
+            margin: 25px 0;
+            font-family: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
+            overflow-x: auto;
+            border: 1px solid #4a5568;
+            position: relative;
+            box-shadow: 
+                0 10px 25px rgba(0,0,0,0.3),
+                0 0 0 1px rgba(78, 205, 196, 0.1),
+                inset 0 1px 0 rgba(255,255,255,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .code-example::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 30px;
+            background: linear-gradient(90deg, #4ecdc4 0%, #44a08d 100%);
+            border-radius: 15px 15px 0 0;
+            display: flex;
+            align-items: center;
+            padding: 0 15px;
+        }
+
+        .code-example::after {
+            content: '●●●';
+            position: absolute;
+            top: 8px;
+            left: 15px;
+            color: rgba(255,255,255,0.8);
+            font-size: 12px;
+            letter-spacing: 3px;
+            z-index: 2;
+        }
+
+        .code-example:hover {
+            transform: translateY(-2px);
+            box-shadow: 
+                0 15px 35px rgba(0,0,0,0.4),
+                0 0 0 1px rgba(78, 205, 196, 0.2),
+                inset 0 1px 0 rgba(255,255,255,0.15);
+        }
+
+        .code-example code {
+            color: #e2e8f0;
+            white-space: pre-wrap;
+            overflow-wrap: break-word;
+            counter-reset: line-number;
+            position: relative;
+            display: block;
+            margin-top: 30px;
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        .code-example .line {
+            display: block;
+            counter-increment: line-number;
+            position: relative;
+            padding-left: 4em;
+            padding-right: 1em;
+            margin: 0;
+            transition: background-color 0.2s ease;
+        }
+
+        .code-example .line:hover {
+            background-color: rgba(78, 205, 196, 0.1);
+            border-radius: 4px;
+        }
+
+        .code-example .line::before {
+            content: counter(line-number);
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 3.5em;
+            padding-right: 0.8em;
+            text-align: right;
+            color: #6b7280;
+            font-size: 0.85em;
+            border-right: 2px solid #4a5568;
+            background: linear-gradient(135deg, #1a202c 0%, #2a3441 100%);
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+            font-weight: 500;
+        }
+
+        /* Syntax highlighting básico */
+        .code-example .line[data-content*="<"]:not([data-content*="<!--"]) {
+            color: #81c784;
+        }
+        
+        .code-example .line[data-content*="&lt;"]:not([data-content*="&lt;!--"]) {
+            color: #81c784;
+        }
+
+        .code-example .copy-btn {
+            position: absolute;
+            top: 8px;
+            right: 15px;
+            background: linear-gradient(135deg, #4a5568 0%, #2d3748 100%);
+            color: white;
+            border: 1px solid rgba(78, 205, 196, 0.3);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            opacity: 0.8;
+            transition: all 0.3s ease;
+            z-index: 10;
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .code-example .copy-btn:hover {
+            opacity: 1;
+            background: linear-gradient(135deg, #4ecdc4 0%, #44a08d 100%);
+            border-color: rgba(255,255,255,0.5);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(78, 205, 196, 0.4);
+        }
+
+        .code-example .copy-btn:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 6px rgba(78, 205, 196, 0.3);
+        }
+
+        .preview {
+            border: 2px solid #e2e8f0;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 25px 0;
+            background: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%);
+            min-height: 120px;
+            box-shadow: 
+                0 4px 12px rgba(0,0,0,0.05),
+                inset 0 1px 0 rgba(255,255,255,0.8);
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .preview::before {
+            content: '👁️ Vista previa';
+            position: absolute;
+            top: -12px;
+            left: 20px;
+            background: linear-gradient(135deg, #4ecdc4 0%, #44a08d 100%);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .preview:hover {
+            transform: translateY(-2px);
+            box-shadow: 
+                0 8px 20px rgba(0,0,0,0.1),
+                inset 0 1px 0 rgba(255,255,255,0.9);
+        }
+
+        .exercise {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            border-radius: 15px;
+            padding: 25px;
+            margin: 30px 0;
+            border-left: 5px solid #ff6b6b;
+        }
+
+        .exercise h4 {
+            color: #c53030;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+
+        .exercise-input {
+            width: 100%;
+            min-height: 120px;
+            padding: 15px;
+            border: 2px solid #cbd5e0;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            resize: vertical;
+            margin-bottom: 15px;
+        }
+
+        .exercise-input:focus {
+            outline: none;
+            border-color: #4ecdc4;
+            box-shadow: 0 0 0 3px rgba(78, 205, 196, 0.1);
+        }
+
+        .btn {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            margin-right: 10px;
+        }
+
+        .btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .success {
+            color: green;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        .tip {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 4px solid #4ecdc4;
+        }
+
+        .tip h4 {
+            color: #2d3748;
+            margin-bottom: 10px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 12px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 20px;
+            margin: 25px 0;
+            overflow: hidden;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        .progress-bar::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 100%;
+            background: linear-gradient(90deg, 
+                rgba(255,255,255,0.1) 0%, 
+                rgba(255,255,255,0.05) 50%, 
+                rgba(255,255,255,0.1) 100%);
+            animation: shimmerProgress 2s ease-in-out infinite;
+        }
+
+        @keyframes shimmerProgress {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(135deg, #4ecdc4 0%, #44a08d 50%, #667eea 100%);
+            transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 100%;
+            background: linear-gradient(90deg, 
+                rgba(255,255,255,0) 0%, 
+                rgba(255,255,255,0.3) 50%, 
+                rgba(255,255,255,0) 100%);
+            animation: progressShine 1.5s ease-in-out infinite;
+        }
+
+        @keyframes progressShine {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .nav-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .nav-btn {
+                width: 80%;
+            }
+            
+            .lesson {
+                padding: 20px;
+            }
+        }
+
+        /* Tutorial Navigation Styles */
+        .tutorial-nav-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding: 15px 0;
+        }
+
+        .back-to-home-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 0.9em;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .back-to-home-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+            background: linear-gradient(135deg, #5a67d8 0%, #6b46c1 100%);
+        }
+
+        .tutorial-info {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .tutorial-badge {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.8em;
+            font-weight: 600;
+        }
+
+        .tutorial-level {
+            background: linear-gradient(135deg, #4ecdc4 0%, #44a08d 100%);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.8em;
+            font-weight: 600;
+        }
+
+        /* Tutorial Navigation Bottom */
+        .tutorial-nav-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 40px;
+            padding: 25px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+
+        .nav-btn-group {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .tutorial-nav-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .tutorial-nav-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            border-color: rgba(255, 255, 255, 0.6);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 255, 255, 0.2);
+        }
+
+        .tutorial-nav-btn.primary {
+            background: linear-gradient(135deg, #4ecdc4 0%, #44a08d 100%);
+            border-color: #4ecdc4;
+        }
+
+        .tutorial-nav-btn.primary:hover {
+            background: linear-gradient(135deg, #3bb3af 0%, #3a8d7a 100%);
+            box-shadow: 0 6px 20px rgba(78, 205, 196, 0.4);
+        }
+
+        .tutorial-nav-btn.disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+
+        .completion-message {
+            text-align: center;
+            color: white;
+            font-size: 1.1em;
+        }
+
+        .completion-icon {
+            font-size: 2em;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        /* Clases adicionales para evitar estilos inline */
+        .progress-fill-initial {
+            width: 0%;
+        }
+
+        .example-image {
+            max-width: 100%;
+        }
+
+        .example-table {
+            border: 1px solid #ccc;
+            border-collapse: collapse;
+            width: 100%;
+        }
+
+        .example-table thead tr {
+            background-color: #f0f0f0;
+        }
+
+        .example-table th,
+        .example-table td {
+            padding: 8px;
+            border: 1px solid #ddd;
+        }
+
+        .exercise-input-large {
+            min-height: 300px;
+        }
+        .bottom-navigation {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            padding: 20px;
+            text-align: center;
+            margin-top: 40px;
+            border-radius: 15px;
+        }
+
+        .bottom-navigation h3 {
+            color: white;
+            margin-bottom: 15px;
+        }
+
+        .bottom-nav-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .bottom-nav-links .nav-link {
+            background: rgba(255,255,255,0.1);
+            border: 2px solid rgba(255,255,255,0.2);
+            color: white;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .bottom-nav-links .nav-link:hover {
+            background: rgba(255,255,255,0.2);
+            border-color: rgba(255,255,255,0.4);
+            transform: translateY(-2px);
+        }
+
+        .bottom-nav-links .nav-link.active {
+            background: rgba(255,255,255,0.3);
+            border-color: rgba(255,255,255,0.5);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="tutorial-nav-top">
+                <a href="index.html" class="back-to-home-btn" title="Volver al menú principal">
+                    <span>🏠</span>
+                    <span>Menú Principal</span>
+                </a>
+                <div class="tutorial-info">
+                    <span class="tutorial-badge">Tutorial 1/7</span>
+                    <span class="tutorial-level">Principiante</span>
+                </div>
+            </div>
+            
+            <h1>🎯 Manual Interactivo de HTML</h1>
+            <p>Aprende HTML paso a paso con ejemplos prácticos y ejercicios interactivos</p>
+            <div class="progress-bar">
+                <div class="progress-fill progress-fill-initial" id="progressBar"></div>
+            </div>
+        </div>
+
+        <nav class="navigation">
+            <div class="nav-buttons">
+                <button class="nav-btn active" onclick="showLesson(0)">1. Introducción</button>
+                <button class="nav-btn" onclick="showLesson(1)">2. Estructura Básica</button>
+                <button class="nav-btn" onclick="showLesson(2)">3. Texto y Párrafos</button>
+                <button class="nav-btn" onclick="showLesson(3)">4. Enlaces y Listas</button>
+                <button class="nav-btn" onclick="showLesson(4)">5. Imágenes y Media</button>
+                <button class="nav-btn" onclick="showLesson(5)">6. Tablas</button>
+                <button class="nav-btn" onclick="showLesson(6)">7. Formularios</button>
+                <button class="nav-btn" onclick="showLesson(7)">8. Proyecto Final</button>
+            </div>
+        </nav>
+
+        <!-- Lección 1: Introducción -->
+        <div class="lesson active" id="lesson0">
+            <h2>📚 Introducción a HTML</h2>
+            <p><strong>HTML (HyperText Markup Language)</strong> es el lenguaje estándar para crear páginas web. Define la estructura y el contenido de una página web mediante etiquetas.</p>
+            
+            <h3>¿Qué son las etiquetas HTML?</h3>
+            <p>Las etiquetas HTML son códigos que indican cómo debe mostrarse el contenido. Se escriben entre signos de menor y mayor (&lt; &gt;).</p>
+            
+            <div class="code-example">
+<code>&lt;etiqueta&gt;contenido&lt;/etiqueta&gt;</code>
+            </div>
+            
+            <div class="tip">
+                <h4>💡 Consejo</h4>
+                <p>La mayoría de etiquetas HTML tienen una etiqueta de apertura y una de cierre. La etiqueta de cierre incluye una barra diagonal (/).</p>
+            </div>
+
+            <div class="exercise">
+                <h4>🎯 Ejercicio 1: Tu primera etiqueta</h4>
+                <p>Escribe una etiqueta de párrafo con el texto "¡Hola mundo!"</p>
+                <textarea class="exercise-input" id="exercise1" placeholder="Escribe tu código HTML aquí..."></textarea>
+                <button class="btn" onclick="checkExercise(1, '<p>¡Hola mundo!</p>')">Verificar</button>
+                <button class="btn" onclick="showHint(1)">Pista</button>
+                <div id="result1"></div>
+            </div>
+        </div>
+
+        <!-- Lección 2: Estructura Básica -->
+        <div class="lesson" id="lesson1">
+            <h2>🏗️ Estructura Básica de HTML</h2>
+            <p>Todo documento HTML tiene una estructura básica que incluye las etiquetas principales:</p>
+            
+            <div class="code-example">
+<code>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Título de la página&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Mi primera página&lt;/h1&gt;
+    &lt;p&gt;Este es el contenido visible.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code>
+            </div>
+
+            <div class="preview" id="preview1">
+                <h1>Mi primera página</h1>
+                <p>Este es el contenido visible.</p>
+            </div>
+
+            <h3>Explicación de las etiquetas:</h3>
+            <ul>
+                <li><strong>&lt;!DOCTYPE html&gt;</strong>: Declara que es un documento HTML5</li>
+                <li><strong>&lt;html&gt;</strong>: Elemento raíz del documento</li>
+                <li><strong>&lt;head&gt;</strong>: Contiene metadatos (no visible)</li>
+                <li><strong>&lt;body&gt;</strong>: Contiene el contenido visible</li>
+            </ul>
+
+            <div class="exercise">
+                <h4>🎯 Ejercicio 2: Estructura completa</h4>
+                <p>Crea un documento HTML básico con el título "Mi sitio web" y un párrafo que diga "Bienvenido a mi sitio"</p>
+                <textarea class="exercise-input" id="exercise2" placeholder="Escribe la estructura HTML completa..."></textarea>
+                <button class="btn" onclick="checkExercise(2, 'estructura')">Verificar</button>
+                <button class="btn" onclick="previewCode(2)">Vista previa</button>
+                <button class="btn" onclick="enhancedCheckExercise(2)">Validar HTML</button>
+                <div id="result2"></div>
+            </div>
+        </div>
+
+        <!-- Lección 3: Texto y Párrafos -->
+        <div class="lesson" id="lesson2">
+            <h2>📝 Encabezados y Párrafos</h2>
+            <p>HTML ofrece diferentes etiquetas para organizar el texto:</p>
+
+            <h3>Encabezados (h1 - h6)</h3>
+            <div class="code-example">
+<code>&lt;h1&gt;Encabezado principal&lt;/h1&gt;
+&lt;h2&gt;Encabezado secundario&lt;/h2&gt;
+&lt;h3&gt;Encabezado de tercer nivel&lt;/h3&gt;
+&lt;h4&gt;Encabezado de cuarto nivel&lt;/h4&gt;
+&lt;h5&gt;Encabezado de quinto nivel&lt;/h5&gt;
+&lt;h6&gt;Encabezado de sexto nivel&lt;/h6&gt;</code>
+            </div>
+
+            <div class="preview">
+                <h1>Encabezado principal</h1>
+                <h2>Encabezado secundario</h2>
+                <h3>Encabezado de tercer nivel</h3>
+                <h4>Encabezado de cuarto nivel</h4>
+                <h5>Encabezado de quinto nivel</h5>
+                <h6>Encabezado de sexto nivel</h6>
+            </div>
+
+            <h3>Formato de texto</h3>
+            <div class="code-example">
+<code>&lt;p&gt;Párrafo normal&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Texto en negrita&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;Texto en cursiva&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;&lt;u&gt;Texto subrayado&lt;/u&gt;&lt;/p&gt;
+&lt;p&gt;&lt;mark&gt;Texto resaltado&lt;/mark&gt;&lt;/p&gt;</code>
+            </div>
+
+            <div class="preview">
+                <p>Párrafo normal</p>
+                <p><strong>Texto en negrita</strong></p>
+                <p><em>Texto en cursiva</em></p>
+                <p><u>Texto subrayado</u></p>
+                <p><mark>Texto resaltado</mark></p>
+            </div>
+
+            <div class="exercise">
+                <h4>🎯 Ejercicio 3: Crear un artículo</h4>
+                <p>Crea un artículo con un título h1, un subtítulo h2, y un párrafo con texto en negrita y cursiva</p>
+                <textarea class="exercise-input" id="exercise3" placeholder="Crea tu artículo aquí..."></textarea>
+                <button class="btn" onclick="previewCode(3)">Vista previa</button>
+                <div id="result3"></div>
+            </div>
+        </div>
+
+        <!-- Lección 4: Enlaces y Listas -->
+        <div class="lesson" id="lesson3">
+            <h2>🔗 Enlaces y Listas</h2>
+            
+            <h3>Enlaces (Links)</h3>
+            <p>Los enlaces se crean con la etiqueta &lt;a&gt; y el atributo href:</p>
+            
+            <div class="code-example">
+<code>&lt;a href="https://www.google.com"&gt;Ir a Google&lt;/a&gt;
+&lt;a href="mailto:correo@ejemplo.com"&gt;Enviar email&lt;/a&gt;
+&lt;a href="#seccion1"&gt;Ir a sección 1&lt;/a&gt;</code>
+            </div>
+
+            <div class="preview">
+                <a href="https://www.google.com" target="_blank" rel="noopener">Ir a Google</a><br>
+                <a href="mailto:correo@ejemplo.com">Enviar email</a><br>
+                <a href="#seccion1">Ir a sección 1</a>
+            </div>
+
+            <h3>Listas</h3>
+            <p>HTML ofrece dos tipos principales de listas:</p>
+
+            <h4>Lista desordenada (ul)</h4>
+            <div class="code-example">
+<code>&lt;ul&gt;
+    &lt;li&gt;Elemento 1&lt;/li&gt;
+    &lt;li&gt;Elemento 2&lt;/li&gt;
+    &lt;li&gt;Elemento 3&lt;/li&gt;
+&lt;/ul&gt;</code>
+            </div>
+
+            <div class="preview">
+                <ul>
+                    <li>Elemento 1</li>
+                    <li>Elemento 2</li>
+                    <li>Elemento 3</li>
+                </ul>
+            </div>
+
+            <h4>Lista ordenada (ol)</h4>
+            <div class="code-example">
+<code>&lt;ol&gt;
+    &lt;li&gt;Primer paso&lt;/li&gt;
+    &lt;li&gt;Segundo paso&lt;/li&gt;
+    &lt;li&gt;Tercer paso&lt;/li&gt;
+&lt;/ol&gt;</code>
+            </div>
+
+            <div class="preview">
+                <ol>
+                    <li>Primer paso</li>
+                    <li>Segundo paso</li>
+                    <li>Tercer paso</li>
+                </ol>
+            </div>
+
+            <div class="exercise">
+                <h4>🎯 Ejercicio 4: Menú de navegación</h4>
+                <p>Crea una lista desordenada con 3 enlaces: Inicio, Acerca de, y Contacto</p>
+                <textarea class="exercise-input" id="exercise4" placeholder="Crea tu menú aquí..."></textarea>
+                <button class="btn" onclick="previewCode(4)">Vista previa</button>
+                <div id="result4"></div>
+            </div>
+        </div>
+
+        <!-- Lección 5: Imágenes y Media -->
+        <div class="lesson" id="lesson4">
+            <h2>🖼️ Imágenes y Multimedia</h2>
+            
+            <h3>Imágenes</h3>
+            <p>La etiqueta &lt;img&gt; se usa para insertar imágenes:</p>
+            
+            <div class="code-example">
+<code>&lt;img src="imagen.jpg" alt="Descripción de la imagen" width="300"&gt;
+&lt;img src="https://via.placeholder.com/200" alt="Imagen de ejemplo"&gt;</code>
+            </div>
+
+            <div class="preview">
+                <img src="https://via.placeholder.com/200x150/4ecdc4/ffffff?text=Ejemplo" alt="Imagen de ejemplo" class="example-image">
+            </div>
+
+            <div class="tip">
+                <h4>💡 Atributos importantes</h4>
+                <ul>
+                    <li><strong>src</strong>: Ruta de la imagen</li>
+                    <li><strong>alt</strong>: Texto alternativo (accesibilidad)</li>
+                    <li><strong>width/height</strong>: Dimensiones</li>
+                </ul>
+            </div>
+
+            <h3>Videos</h3>
+            <div class="code-example">
+<code>&lt;video controls width="400"&gt;
+    &lt;source src="video.mp4" type="video/mp4"&gt;
+    Tu navegador no soporta video HTML5.
+&lt;/video&gt;</code>
+            </div>
+
+            <h3>Audio</h3>
+            <div class="code-example">
+<code>&lt;audio controls&gt;
+    &lt;source src="audio.mp3" type="audio/mpeg"&gt;
+    Tu navegador no soporta audio HTML5.
+&lt;/audio&gt;</code>
+            </div>
+
+            <div class="exercise">
+                <h4>🎯 Ejercicio 5: Galería simple</h4>
+                <p>Crea una galería con 2 imágenes de placeholder (usa https://via.placeholder.com/200)</p>
+                <textarea class="exercise-input" id="exercise5" placeholder="Crea tu galería aquí..."></textarea>
+                <button class="btn" onclick="previewCode(5)">Vista previa</button>
+                <div id="result5"></div>
+            </div>
+        </div>
+
+        <!-- Lección 6: Tablas -->
+        <div class="lesson" id="lesson5">
+            <h2>📊 Tablas</h2>
+            <p>Las tablas se usan para mostrar datos estructurados:</p>
+            
+            <div class="code-example">
+<code>&lt;table border="1"&gt;
+    &lt;thead&gt;
+        &lt;tr&gt;
+            &lt;th&gt;Nombre&lt;/th&gt;
+            &lt;th&gt;Edad&lt;/th&gt;
+            &lt;th&gt;Ciudad&lt;/th&gt;
+        &lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+        &lt;tr&gt;
+            &lt;td&gt;Juan&lt;/td&gt;
+            &lt;td&gt;25&lt;/td&gt;
+            &lt;td&gt;Madrid&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+            &lt;td&gt;María&lt;/td&gt;
+            &lt;td&gt;30&lt;/td&gt;
+            &lt;td&gt;Barcelona&lt;/td&gt;
+        &lt;/tr&gt;
+    &lt;/tbody&gt;
+&lt;/table&gt;</code>
+            </div>
+
+            <div class="preview">
+                <table class="example-table">
+                    <thead>
+                        <tr>
+                            <th>Nombre</th>
+                            <th>Edad</th>
+                            <th>Ciudad</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Juan</td>
+                            <td>25</td>
+                            <td>Madrid</td>
+                        </tr>
+                        <tr>
+                            <td>María</td>
+                            <td>30</td>
+                            <td>Barcelona</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>Elementos de tabla:</h3>
+            <ul>
+                <li><strong>&lt;table&gt;</strong>: Contenedor principal</li>
+                <li><strong>&lt;thead&gt;</strong>: Encabezado de la tabla</li>
+                <li><strong>&lt;tbody&gt;</strong>: Cuerpo de la tabla</li>
+                <li><strong>&lt;tr&gt;</strong>: Fila</li>
+                <li><strong>&lt;th&gt;</strong>: Celda de encabezado</li>
+                <li><strong>&lt;td&gt;</strong>: Celda de datos</li>
+            </ul>
+
+            <div class="exercise">
+                <h4>🎯 Ejercicio 6: Tabla de productos</h4>
+                <p>Crea una tabla con columnas: Producto, Precio, Disponible. Añade 3 filas de datos.</p>
+                <textarea class="exercise-input" id="exercise6" placeholder="Crea tu tabla aquí..."></textarea>
+                <button class="btn" onclick="previewCode(6)">Vista previa</button>
+                <div id="result6"></div>
+            </div>
+        </div>
+
+        <!-- Lección 7: Formularios -->
+        <div class="lesson" id="lesson6">
+            <h2>📝 Formularios</h2>
+            <p>Los formularios permiten recoger información del usuario:</p>
+            
+            <div class="code-example">
+<code>&lt;form&gt;
+    &lt;label for="nombre"&gt;Nombre:&lt;/label&gt;
+    &lt;input type="text" id="nombre" name="nombre"&gt;&lt;br&gt;&lt;br&gt;
+    
+    &lt;label for="email"&gt;Email:&lt;/label&gt;
+    &lt;input type="email" id="email" name="email"&gt;&lt;br&gt;&lt;br&gt;
+    
+    &lt;label for="mensaje"&gt;Mensaje:&lt;/label&gt;&lt;br&gt;
+    &lt;textarea id="mensaje" name="mensaje" rows="4" cols="50"&gt;&lt;/textarea&gt;&lt;br&gt;&lt;br&gt;
+    
+    &lt;input type="submit" value="Enviar"&gt;
+&lt;/form&gt;</code>
+            </div>
+
+            <div class="preview">
+                <form>
+                    <label for="nombre">Nombre:</label>
+                    <input type="text" id="nombre" name="nombre"><br><br>
+                    
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" name="email"><br><br>
+                    
+                    <label for="mensaje">Mensaje:</label><br>
+                    <textarea id="mensaje" name="mensaje" rows="4" cols="30"></textarea><br><br>
+                    
+                    <input type="submit" value="Enviar">
+                </form>
+            </div>
+
+            <h3>Tipos de input:</h3>
+            <div class="code-example">
+<code>&lt;input type="text"&gt;        &lt;!-- Texto --&gt;
+&lt;input type="email"&gt;       &lt;!-- Email --&gt;
+&lt;input type="password"&gt;    &lt;!-- Contraseña --&gt;
+&lt;input type="number"&gt;      &lt;!-- Número --&gt;
+&lt;input type="date"&gt;        &lt;!-- Fecha --&gt;
+&lt;input type="checkbox"&gt;    &lt;!-- Casilla --&gt;
+&lt;input type="radio"&gt;       &lt;!-- Opción --&gt;
+&lt;input type="file"&gt;        &lt;!-- Archivo --&gt;</code>
+            </div>
+
+            <div class="exercise">
+                <h4>🎯 Ejercicio 7: Formulario de registro</h4>
+                <p>Crea un formulario con campos para: nombre, email, contraseña y un botón de enviar</p>
+                <textarea class="exercise-input" id="exercise7" placeholder="Crea tu formulario aquí..."></textarea>
+                <button class="btn" onclick="previewCode(7)">Vista previa</button>
+                <div id="result7"></div>
+            </div>
+        </div>
+
+        <!-- Lección 8: Proyecto Final -->
+        <div class="lesson" id="lesson7">
+            <h2>🎓 Proyecto Final</h2>
+            <p>¡Es hora de crear tu primera página web completa! Combina todo lo que has aprendido.</p>
+            
+            <h3>Requisitos del proyecto:</h3>
+            <ul>
+                <li>✅ Estructura HTML completa</li>
+                <li>✅ Encabezado principal (h1) y subtítulos</li>
+                <li>✅ Al menos 2 párrafos con texto formateado</li>
+                <li>✅ Una lista (ordenada o desordenada)</li>
+                <li>✅ Al menos un enlace</li>
+                <li>✅ Una imagen</li>
+                <li>✅ Una tabla con mínimo 3 columnas y 2 filas</li>
+                <li>✅ Un formulario básico</li>
+            </ul>
+
+            <div class="tip">
+                <h4>💡 Idea de proyecto</h4>
+                <p>Crea una página personal que incluya: información sobre ti, tus hobbies (en lista), enlaces a redes sociales, una tabla con tus habilidades, y un formulario de contacto.</p>
+            </div>
+
+            <div class="exercise">
+                <h4>🎯 Proyecto Final: Tu página web</h4>
+                <p>Crea una página web completa que cumpla todos los requisitos mencionados arriba</p>
+                <textarea class="exercise-input exercise-input-large" id="exercise8" placeholder="Crea tu página web completa aquí..."></textarea>
+                <button class="btn" onclick="previewCode(8)">Vista previa</button>
+                <button class="btn" onclick="validateProject()">Validar proyecto</button>
+                <button class="btn" onclick="enhancedCheckExercise(8)">Validar HTML</button>
+                <div id="result8"></div>
+            </div>
+
+            <div class="tip">
+                <h4>🎉 ¡Felicitaciones!</h4>
+                <p>Has completado el manual interactivo de HTML. Ahora tienes las bases para crear páginas web. ¡Sigue practicando y aplicando lo aprendido!</p>
+            </div>
+        </div>
+
+        <!-- Navegación inferior del tutorial -->
+        <div class="tutorial-nav-bottom">
+            <div class="nav-btn-group">
+                <a href="index.html" class="tutorial-nav-btn">
+                    <span>🏠</span>
+                    <span>Menú Principal</span>
+                </a>
+            </div>
+            
+            <div class="completion-message">
+                <span class="completion-icon">🎯</span>
+                <strong>¡Tutorial HTML Completado!</strong>
+                <p>Ahora puedes continuar con PHP</p>
+            </div>
+            
+            <div class="nav-btn-group">
+                <a href="php.html" class="tutorial-nav-btn primary" id="nextTutorialBtn">
+                    <span>Siguiente: PHP</span>
+                    <span>🐘</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentLesson = 0;
+        const totalLessons = 8;
+
+        // Función para mostrar una lección específica con animaciones mejoradas
+        function showLesson(lessonIndex) {
+            const currentActiveLesson = document.querySelector('.lesson.active');
+            const targetLesson = document.getElementById(`lesson${lessonIndex}`);
+            
+            // Animar salida de la lección actual
+            if (currentActiveLesson && currentActiveLesson !== targetLesson) {
+                currentActiveLesson.style.animation = 'slideOutDown 0.4s cubic-bezier(0.4, 0, 0.2, 1)';
+                
+                setTimeout(() => {
+                    currentActiveLesson.classList.remove('active');
+                    currentActiveLesson.style.animation = '';
+                }, 400);
+            }
+            
+            // Animar entrada de la nueva lección
+            setTimeout(() => {
+                // Mostrar la lección seleccionada
+                targetLesson.classList.add('active');
+                targetLesson.style.animation = 'slideInUp 0.6s cubic-bezier(0.4, 0, 0.2, 1)';
+                
+                // Scroll suave hacia la parte superior
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            }, currentActiveLesson && currentActiveLesson !== targetLesson ? 200 : 0);
+            
+            // Actualizar botones de navegación con animación
+            const navButtons = document.querySelectorAll('.nav-btn');
+            navButtons.forEach((btn, index) => {
+                btn.classList.remove('active');
+                if (index === lessonIndex) {
+                    setTimeout(() => {
+                        btn.classList.add('active');
+                    }, 300);
+                }
+            });
+            
+            // Actualizar lección actual
+            currentLesson = lessonIndex;
+            
+            // Actualizar barra de progreso con animación
+            setTimeout(() => {
+                updateProgressBar();
+            }, 400);
+        }
+
+        // Agregar animación de salida al CSS
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideOutDown {
+                from { 
+                    opacity: 1; 
+                    transform: translateY(0) scale(1);
+                }
+                to { 
+                    opacity: 0; 
+                    transform: translateY(20px) scale(0.95);
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Función para actualizar la barra de progreso
+        function updateProgressBar() {
+            const progress = ((currentLesson + 1) / totalLessons) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+        }
+
+        // Función para verificar ejercicios
+        function checkExercise(exerciseNumber, expectedAnswer) {
+            const userCode = document.getElementById(`exercise${exerciseNumber}`).value.trim();
+            const resultDiv = document.getElementById(`result${exerciseNumber}`);
+            
+            if (exerciseNumber === 1) {
+                // Ejercicio 1: Verificar etiqueta de párrafo
+                if (userCode.toLowerCase().includes('<p>') && userCode.toLowerCase().includes('hola mundo') && userCode.toLowerCase().includes('</p>')) {
+                    resultDiv.innerHTML = '<div class="success">¡Correcto! Has creado tu primera etiqueta HTML.</div>';
+                } else {
+                    resultDiv.innerHTML = '<div style="color: red;">Intenta de nuevo. Recuerda usar las etiquetas &lt;p&gt; y &lt;/p&gt;</div>';
+                }
+            } else if (exerciseNumber === 2) {
+                // Ejercicio 2: Verificar estructura HTML
+                const hasDoctype = userCode.toLowerCase().includes('<!doctype html>');
+                const hasHtml = userCode.toLowerCase().includes('<html>') && userCode.toLowerCase().includes('</html>');
+                const hasHead = userCode.toLowerCase().includes('<head>') && userCode.toLowerCase().includes('</head>');
+                const hasBody = userCode.toLowerCase().includes('<body>') && userCode.toLowerCase().includes('</body>');
+                const hasTitle = userCode.toLowerCase().includes('<title>') && userCode.toLowerCase().includes('mi sitio web');
+                const hasContent = userCode.toLowerCase().includes('bienvenido a mi sitio');
+                
+                if (hasDoctype && hasHtml && hasHead && hasBody && hasTitle && hasContent) {
+                    resultDiv.innerHTML = '<div class="success">¡Excelente! Has creado una estructura HTML completa.</div>';
+                } else {
+                    resultDiv.innerHTML = '<div style="color: red;">Verifica que incluyas todas las etiquetas: DOCTYPE, html, head, title, body y el contenido solicitado.</div>';
+                }
+            }
+        }
+
+        // Función para mostrar pistas
+        function showHint(exerciseNumber) {
+            const resultDiv = document.getElementById(`result${exerciseNumber}`);
+            
+            if (exerciseNumber === 1) {
+                resultDiv.innerHTML = '<div style="color: #667eea; font-weight: bold;">💡 Pista: Usa &lt;p&gt;¡Hola mundo!&lt;/p&gt;</div>';
+            } else if (exerciseNumber === 2) {
+                resultDiv.innerHTML = '<div style="color: #667eea; font-weight: bold;">💡 Pista: Comienza con &lt;!DOCTYPE html&gt; y sigue la estructura mostrada en el ejemplo.</div>';
+            }
+        }
+
+        // Función para mostrar vista previa del código
+        function previewCode(exerciseNumber) {
+            const userCode = document.getElementById(`exercise${exerciseNumber}`).value;
+            const resultDiv = document.getElementById(`result${exerciseNumber}`);
+            
+            if (userCode.trim() === '') {
+                resultDiv.innerHTML = '<div style="color: red;">Por favor, escribe algo de código antes de ver la vista previa.</div>';
+                return;
+            }
+            
+            // Sanitizar el código para evitar XSS
+            const sanitizedCode = userCode
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#x27;');
+            
+            // Crear vista previa segura
+            const previewHtml = `
+                <div style="border: 2px solid #4ecdc4; border-radius: 10px; padding: 20px; margin-top: 15px; background: #f7fafc;">
+                    <h4 style="color: #4ecdc4; margin-bottom: 10px;">Vista previa del código:</h4>
+                    <div style="border: 1px solid #e2e8f0; padding: 15px; background: white; border-radius: 5px; font-family: monospace; white-space: pre-wrap;">
+                        ${sanitizedCode}
+                    </div>
+                    <h4 style="color: #4ecdc4; margin: 15px 0 10px 0;">Resultado renderizado:</h4>
+                    <div style="border: 1px solid #e2e8f0; padding: 15px; background: white; border-radius: 5px;">
+                        ${userCode}
+                    </div>
+                </div>
+            `;
+            
+            resultDiv.innerHTML = previewHtml;
+        }
+
+        // Función para validar el proyecto final
+        function validateProject() {
+            const userCode = document.getElementById('exercise8').value.toLowerCase();
+            const resultDiv = document.getElementById('result8');
+            
+            const requirements = [
+                { check: userCode.includes('<!doctype html>'), name: 'Estructura HTML completa (DOCTYPE)' },
+                { check: userCode.includes('<h1>'), name: 'Encabezado principal (h1)' },
+                { check: userCode.includes('<h2>') || userCode.includes('<h3>'), name: 'Subtítulos (h2 o h3)' },
+                { check: userCode.includes('<p>') && (userCode.includes('<strong>') || userCode.includes('<em>')), name: 'Párrafos con formato' },
+                { check: (userCode.includes('<ul>') || userCode.includes('<ol>')) && userCode.includes('<li>'), name: 'Lista' },
+                { check: userCode.includes('<a href='), name: 'Enlaces' },
+                { check: userCode.includes('<img'), name: 'Imagen' },
+                { check: userCode.includes('<table>') && userCode.includes('<tr>') && userCode.includes('<td>'), name: 'Tabla' },
+                { check: userCode.includes('<form>') && userCode.includes('<input'), name: 'Formulario' }
+            ];
+            
+            const passedRequirements = requirements.filter(req => req.check);
+            const failedRequirements = requirements.filter(req => !req.check);
+            
+            let resultHtml = '<div style="margin-top: 15px;">';
+            
+            if (passedRequirements.length === requirements.length) {
+                resultHtml += '<div class="success">🎉 ¡Felicitaciones! Tu proyecto cumple con todos los requisitos.</div>';
+            } else {
+                resultHtml += '<div style="color: #ff6b6b; font-weight: bold;">Requisitos cumplidos: ' + passedRequirements.length + '/' + requirements.length + '</div>';
+                
+                if (passedRequirements.length > 0) {
+                    resultHtml += '<div style="color: green; margin: 10px 0;"><strong>✅ Completados:</strong><ul>';
+                    passedRequirements.forEach(req => {
+                        resultHtml += '<li>' + req.name + '</li>';
+                    });
+                    resultHtml += '</ul></div>';
+                }
+                
+                if (failedRequirements.length > 0) {
+                    resultHtml += '<div style="color: red; margin: 10px 0;"><strong>❌ Faltantes:</strong><ul>';
+                    failedRequirements.forEach(req => {
+                        resultHtml += '<li>' + req.name + '</li>';
+                    });
+                    resultHtml += '</ul></div>';
+                }
+            }
+            
+            resultHtml += '</div>';
+            resultDiv.innerHTML = resultHtml;
+        }
+
+        // Función para agregar numeración de líneas a los bloques de código
+        function addLineNumbers() {
+            const codeBlocks = document.querySelectorAll('.code-example code');
+            codeBlocks.forEach(block => {
+                if (block.querySelector('.line')) return; // Ya procesado
+                
+                const content = block.textContent;
+                const lines = content.split('\n');
+                
+                // Limpiar el contenido actual
+                block.innerHTML = '';
+                
+                // Agregar cada línea con numeración
+                lines.forEach((line, index) => {
+                    const lineElement = document.createElement('span');
+                    lineElement.className = 'line';
+                    lineElement.textContent = line || ' '; // Línea vacía si es necesario
+                    block.appendChild(lineElement);
+                    
+                    // No agregar salto de línea después de la última línea
+                    if (index < lines.length - 1) {
+                        block.appendChild(document.createTextNode('\n'));
+                    }
+                });
+            });
+        }
+
+        // Función para agregar botones de copiar a los bloques de código
+        function addCopyButtons() {
+            const codeExamples = document.querySelectorAll('.code-example');
+            codeExamples.forEach(example => {
+                if (example.querySelector('.copy-btn')) return; // Ya tiene botón
+                
+                const copyBtn = document.createElement('button');
+                copyBtn.className = 'copy-btn';
+                copyBtn.textContent = 'Copiar';
+                copyBtn.onclick = () => copyCode(copyBtn);
+                
+                example.style.position = 'relative';
+                example.appendChild(copyBtn);
+            });
+        }
+
+        // Mejorar visualización de código en los bloques de ejemplo
+        function improveCodeDisplay() {
+            const codeBlocks = document.querySelectorAll('.code-example');
+            codeBlocks.forEach(block => {
+                block.style.whiteSpace = 'pre-wrap';
+                block.style.wordWrap = 'break-word';
+            });
+        }
+
+        // Funciones adicionales para mejorar la interactividad
+        function copyCode(button) {
+            const codeBlock = button.parentElement.querySelector('code');
+            const text = codeBlock.textContent;
+            
+            navigator.clipboard.writeText(text).then(() => {
+                const originalText = button.textContent;
+                button.textContent = '¡Copiado!';
+                button.style.background = '#22c55e';
+                setTimeout(() => {
+                    button.textContent = originalText;
+                    button.style.background = '#4a5568';
+                }, 2000);
+            }).catch(() => {
+                // Fallback para navegadores que no soportan clipboard API
+                const textArea = document.createElement('textarea');
+                textArea.value = text;
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textArea);
+                
+                button.textContent = '¡Copiado!';
+                setTimeout(() => {
+                    button.textContent = 'Copiar';
+                }, 2000);
+            });
+        }
+
+        // Función para navegar entre lecciones con teclado
+        function handleKeyNavigation(event) {
+            if (event.ctrlKey) {
+                if (event.key === 'ArrowLeft' && currentLesson > 0) {
+                    showLesson(currentLesson - 1);
+                    event.preventDefault();
+                } else if (event.key === 'ArrowRight' && currentLesson < totalLessons - 1) {
+                    showLesson(currentLesson + 1);
+                    event.preventDefault();
+                }
+            }
+        }
+
+        // Función para guardar progreso en localStorage
+        function saveProgress() {
+            const completedExercises = [];
+            for (let i = 1; i <= 8; i++) {
+                const exerciseInput = document.getElementById(`exercise${i}`);
+                if (exerciseInput && exerciseInput.value.trim() !== '') {
+                    completedExercises.push({
+                        exercise: i,
+                        code: exerciseInput.value
+                    });
+                }
+            }
+            localStorage.setItem('htmlTutorialProgress', JSON.stringify({
+                currentLesson: currentLesson,
+                completedExercises: completedExercises
+            }));
+        }
+
+        // Función para cargar progreso desde localStorage
+        function loadProgress() {
+            const saved = localStorage.getItem('htmlTutorialProgress');
+            if (saved) {
+                try {
+                    const progress = JSON.parse(saved);
+                    if (progress.currentLesson !== undefined) {
+                        showLesson(progress.currentLesson);
+                    }
+                    if (progress.completedExercises) {
+                        progress.completedExercises.forEach(ex => {
+                            const input = document.getElementById(`exercise${ex.exercise}`);
+                            if (input) {
+                                input.value = ex.code;
+                            }
+                        });
+                    }
+                } catch (e) {
+                    console.log('Error loading progress:', e);
+                }
+            }
+        }
+
+        // Event listeners y inicialización
+        document.addEventListener('DOMContentLoaded', function() {
+            // Mostrar efecto de carga con animación
+            showLoadingEffect();
+            
+            // Cargar progreso guardado después de un breve delay
+            setTimeout(() => {
+                loadProgress();
+                
+                // Mejorar visualización de código
+                improveCodeDisplay();
+                
+                // Agregar numeración de líneas a los bloques de código
+                addLineNumbers();
+                
+                // Agregar botones de copiar
+                addCopyButtons();
+                
+                // Agregar navegación con teclado
+                document.addEventListener('keydown', handleKeyNavigation);
+                
+                // Guardar progreso automáticamente
+                const exerciseInputs = document.querySelectorAll('.exercise-input');
+                exerciseInputs.forEach(input => {
+                    input.addEventListener('input', saveProgress);
+                });
+                
+                // Actualizar barra de progreso inicial
+                updateProgressBar();
+                
+                // Agregar efectos hover a elementos interactivos
+                addInteractiveEffects();
+                
+                // Mostrar mensaje de bienvenida
+                console.log('🎯 Manual Interactivo de HTML cargado correctamente!');
+                console.log('💡 Usa Ctrl + ← → para navegar entre lecciones');
+                console.log('📋 Haz clic en "Copiar" para copiar cualquier ejemplo de código');
+                console.log('✨ Diseño mejorado cargado con efectos visuales avanzados');
+            }, 500);
+        });
+
+        // Función para mostrar efecto de carga
+        function showLoadingEffect() {
+            const header = document.querySelector('.header h1');
+            if (header) {
+                header.style.opacity = '0';
+                header.style.transform = 'translateY(-20px)';
+                
+                setTimeout(() => {
+                    header.style.transition = 'all 1s cubic-bezier(0.4, 0, 0.2, 1)';
+                    header.style.opacity = '1';
+                    header.style.transform = 'translateY(0)';
+                }, 100);
+            }
+        }
+
+        // Función para agregar efectos interactivos adicionales
+        function addInteractiveEffects() {
+            // Efecto parallax sutil en el scroll
+            window.addEventListener('scroll', () => {
+                const scrolled = window.pageYOffset;
+                const rate = scrolled * -0.5;
+                
+                const header = document.querySelector('.header');
+                if (header) {
+                    header.style.transform = `translateY(${rate}px)`;
+                }
+            });
+
+            // Efecto de hover en las tarjetas de lección
+            const lessons = document.querySelectorAll('.lesson');
+            lessons.forEach(lesson => {
+                lesson.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-5px) scale(1.02)';
+                    this.style.transition = 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)';
+                });
+                
+                lesson.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0) scale(1)';
+                });
+            });
+        }
+
+        // Función para marcar el tutorial como completado
+        function completeTutorial() {
+            // Marcar HTML como completado en localStorage
+            let progress = parseInt(localStorage.getItem('learningProgress') || '0');
+            if (progress === 0) {
+                localStorage.setItem('learningProgress', '1');
+                
+                // Mostrar mensaje de éxito
+                showCompletionMessage();
+                
+                // Habilitar el botón del siguiente tutorial
+                const nextBtn = document.getElementById('nextTutorialBtn');
+                if (nextBtn) {
+                    nextBtn.style.animation = 'pulse 2s infinite';
+                }
+            }
+        }
+
+        function showCompletionMessage() {
+            const message = document.createElement('div');
+            message.innerHTML = `
+                <div style="
+                    position: fixed;
+                    top: 50%;
+                    left: 50%;
+                    transform: translate(-50%, -50%);
+                    background: linear-gradient(135deg, #28a745, #20c997);
+                    color: white;
+                    padding: 30px;
+                    border-radius: 15px;
+                    box-shadow: 0 10px 30px rgba(40, 167, 69, 0.3);
+                    z-index: 10000;
+                    text-align: center;
+                    max-width: 400px;
+                    animation: scaleIn 0.5s ease;
+                ">
+                    <div style="font-size: 3em; margin-bottom: 15px;">🎉</div>
+                    <h3 style="margin-bottom: 10px;">¡Felicitaciones!</h3>
+                    <p style="margin-bottom: 20px;">Has completado el tutorial de HTML. El siguiente tutorial (PHP) ya está desbloqueado.</p>
+                    <button onclick="this.parentElement.parentElement.remove()" style="
+                        background: rgba(255,255,255,0.2);
+                        color: white;
+                        border: none;
+                        padding: 10px 20px;
+                        border-radius: 25px;
+                        cursor: pointer;
+                        font-weight: 600;
+                    ">Continuar</button>
+                </div>
+            `;
+
+            document.body.appendChild(message);
+
+            // Agregar estilos de animación
+            if (!document.getElementById('completion-animations')) {
+                const style = document.createElement('style');
+                style.id = 'completion-animations';
+                style.textContent = `
+                    @keyframes scaleIn {
+                        from { transform: translate(-50%, -50%) scale(0.5); opacity: 0; }
+                        to { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+                    }
+                `;
+                document.head.appendChild(style);
+            }
+        }
+
+        // Detectar cuando se completa el último ejercicio
+        let originalValidateProject = window.validateProject;
+        window.validateProject = function() {
+            originalValidateProject();
+            
+            // Verificar si el proyecto fue completado exitosamente
+            setTimeout(() => {
+                const result = document.getElementById('result8');
+                if (result && result.innerHTML.includes('¡Excelente!')) {
+                    completeTutorial();
+                }
+            }, 500);
+        };
+
+        // Auto-completar si ya hay progreso guardado
+        document.addEventListener('DOMContentLoaded', function() {
+            const progress = parseInt(localStorage.getItem('learningProgress') || '0');
+            if (progress > 0) {
+                const nextBtn = document.getElementById('nextTutorialBtn');
+                if (nextBtn) {
+                    nextBtn.style.animation = 'pulse 2s infinite';
+                }
+            }
+        });
+
+        // Función adicional para mostrar ejemplos interactivos
+        function runExample(exampleId) {
+            // Esta función se puede usar para ejemplos más avanzados en el futuro
+            console.log('Ejecutando ejemplo:', exampleId);
+        }
+
+        // Función para validar HTML básico
+        function validateHtml(code) {
+            const issues = [];
+            
+            // Verificar estructura básica
+            if (!code.toLowerCase().includes('<!doctype html>')) {
+                issues.push('Falta la declaración DOCTYPE');
+            }
+            
+            // Verificar etiquetas balanceadas básicas
+            const openTags = code.match(/<(\w+)(?:\s[^>]*)?>/g) || [];
+            const closeTags = code.match(/<\/(\w+)>/g) || [];
+            
+            const openTagNames = openTags.map(tag => {
+                const match = tag.match(/<(\w+)/);
+                return match ? match[1].toLowerCase() : '';
+            }).filter(name => name && !['img', 'br', 'hr', 'input', 'meta', 'link'].includes(name));
+            
+            const closeTagNames = closeTags.map(tag => {
+                const match = tag.match(/<\/(\w+)>/);
+                return match ? match[1].toLowerCase() : '';
+            });
+            
+            // Verificar que todas las etiquetas estén cerradas
+            openTagNames.forEach(tagName => {
+                const openCount = openTagNames.filter(name => name === tagName).length;
+                const closeCount = closeTagNames.filter(name => name === tagName).length;
+                
+                if (openCount !== closeCount) {
+                    issues.push(`Etiqueta <${tagName}> no está balanceada`);
+                }
+            });
+            
+            return issues;
+        }
+
+        // Mejorar la función de validación de ejercicios
+        function enhancedCheckExercise(exerciseNumber) {
+            const userCode = document.getElementById(`exercise${exerciseNumber}`).value.trim();
+            const resultDiv = document.getElementById(`result${exerciseNumber}`);
+            
+            if (userCode === '') {
+                resultDiv.innerHTML = '<div style="color: red;">Por favor, escribe algo de código antes de verificar.</div>';
+                return;
+            }
+            
+            // Validar HTML básico
+            const issues = validateHtml(userCode);
+            
+            if (issues.length > 0) {
+                resultDiv.innerHTML = `
+                    <div style="color: orange; margin-top: 10px;">
+                        <strong>⚠️ Advertencias de HTML:</strong>
+                        <ul style="margin-left: 20px;">
+                            ${issues.map(issue => `<li>${issue}</li>`).join('')}
+                        </ul>
+                        <p style="margin-top: 10px;"><em>El código puede funcionar, pero considera corregir estos problemas.</em></p>
+                    </div>
+                `;
+            } else {
+                resultDiv.innerHTML = '<div class="success">✅ Tu código HTML tiene una estructura válida.</div>';
+            }
+        }
+    </script>
+
+    <div class="bottom-navigation">
+        <h3>🧭 Navegar por el Manual</h3>
+        <div class="bottom-nav-links">
+            <a href="index.html" class="nav-link">🏠 Inicio</a>
+            <a href="html.html" class="nav-link active">📄 HTML</a>
+            <a href="php.html" class="nav-link">🐘 PHP</a>
+            <a href="php_poo.html" class="nav-link">� POO con PHP</a>
+            <a href="javascript.html" class="nav-link">⚡ JavaScript</a>
+            <a href="xml.html" class="nav-link">📋 XML</a>
+            <a href="ajax.html" class="nav-link">🔄 AJAX</a>
+            <a href="servicios.html" class="nav-link">🌐 Servicios Web</a>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,2343 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manual Interactivo de POO en PHP</title>
+    <style>
+        /* Variables CSS para consistencia */
+        :root {
+            --primary-color: #4A90E2;
+            --secondary-color: #7B68EE;
+            --success-color: #28a745;
+            --warning-color: #ffc107;
+            --danger-color: #dc3545;
+            --dark-color: #2c3e50;
+            --light-color: #f8f9fa;
+            --gradient-primary: linear-gradient(175deg, #667eea 0%, #4f2b74 100%);
+            --gradient-secondary: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --gradient-success: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --shadow-soft: 0 4px 15px rgba(0, 0, 0, 0.1);
+            --shadow-medium: 0 8px 25px rgba(0, 0, 0, 0.15);
+            --border-radius: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.7;
+            margin: 0;
+            display: flex;
+            color: #2c3e50;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+        }
+
+        #sidebar {
+            width: 280px;
+            background: linear-gradient(180deg, #2c3e50 0%, #34495e 100%);
+            padding: 25px;
+            height: 100vh;
+            position: fixed;
+            overflow-y: auto;
+            box-shadow: var(--shadow-medium);
+            border-right: none;
+        }
+
+        #sidebar::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        #sidebar::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+        }
+
+        #sidebar::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 3px;
+        }
+
+        #sidebar h2 {
+            margin-top: 0;
+            color: #fff;
+            font-size: 1.4em;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        #sidebar ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        #sidebar ul li {
+            margin-bottom: 8px;
+        }
+
+        #sidebar ul li a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            display: block;
+            padding: 12px 18px;
+            border-radius: var(--border-radius);
+            transition: var(--transition);
+            font-weight: 500;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #sidebar ul li a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        #sidebar ul li a:hover::before {
+            left: 100%;
+        }
+
+        #sidebar ul li a:hover, #sidebar ul li a.active {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            transform: translateX(5px);
+            box-shadow: var(--shadow-soft);
+        }
+
+        #content {
+            margin-left: 300px;
+            padding: 30px;
+            width: calc(100% - 300px);
+            min-height: 100vh;
+        }
+
+        header {
+            background: var(--gradient-primary);
+            color: white;
+            padding: 40px;
+            border-radius: var(--border-radius);
+            margin-bottom: 40px;
+            box-shadow: var(--shadow-medium);
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.5em;
+            font-weight: 800;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        section {
+            background: white;
+            margin-bottom: 40px;
+            padding: 40px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-soft);
+            transition: var(--transition);
+        }
+
+        section:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-medium);
+        }
+
+        h1, h2, h3 {
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: #7B68EE;
+            background-clip: text;
+            font-weight: 700;
+        }
+
+        h2 {
+            font-size: 2.2em;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: var(--gradient-primary);
+            border-radius: 2px;
+        }
+
+        h3 {
+            font-size: 1.5em;
+            margin: 25px 0 15px 0;
+        }
+       
+        code {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-family: 'Fira Code', 'Courier New', Courier, monospace;
+            font-size: 0.9em;
+            border: 1px solid #dee2e6;
+            color: #ce22bf;
+            font-weight: 600;
+        }        
+
+        pre {
+            background: linear-gradient(135deg, #383636 0%, #2d2d2d 100%);
+            color: #4A90E2;
+            padding: 25px;
+            border-radius: var(--border-radius);
+            overflow-x: auto;
+            font-family: 'Fira Code', 'Courier New', Courier, monospace;
+            box-shadow: var(--shadow-soft);
+            border-left: 4px solid var(--primary-color);
+            position: relative;
+        }
+
+        pre::before {
+            content: 'PHP';
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            background: var(--primary-color);
+            color: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.7em;
+            font-weight: 600;
+        }
+
+        pre code {
+            background: none;
+            padding: 0;
+            border: none;
+            color: inherit;
+        }
+
+        .note {
+            background: linear-gradient(135deg, #fff3cd, #ffeaa7);
+            border-left: 5px solid var(--warning-color);
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-soft);
+            position: relative;
+        }
+
+        .note::before {
+            content: '💡';
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 1.5em;
+        }
+
+        .exercise {
+            background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+            border: none;
+            padding: 30px;
+            margin: 40px 0;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-medium);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .exercise::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: var(--gradient-primary);
+        }
+
+        .exercise h4 {
+            color: var(--primary-color);
+            margin-top: 0;
+            font-size: 1.3em;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .exercise textarea {
+            width: 100%;
+            height: 140px;
+            font-family: 'Fira Code', 'Courier New', Courier, monospace;
+            padding: 15px;
+            border: 2px solid #dee2e6;
+            border-radius: var(--border-radius);
+            margin: 15px 0;
+            resize: vertical;
+            background: #f8f9fa;
+            transition: var(--transition);
+            font-size: 0.9em;
+        }
+
+        .exercise textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.1);
+            background: white;
+        }
+
+        .exercise textarea.large {
+            height: 300px;
+        }
+
+        .exercise button {
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            margin-right: 12px;
+            margin-bottom: 10px;
+            font-weight: 600;
+            transition: var(--transition);
+            box-shadow: var(--shadow-soft);
+            font-size: 0.9em;
+        }
+
+        .exercise button:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-medium);
+        }
+
+        .exercise button:active {
+            transform: translateY(0);
+        }
+
+        .exercise .solution {
+            background: linear-gradient(135deg, #d4edda, #c3e6cb);
+            border: 2px solid var(--success-color);
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: var(--border-radius);
+            display: none;
+            animation: slideDown 0.3s ease;
+        }
+
+        .exercise .hint {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            border: 2px solid #6c757d;
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: var(--border-radius);
+            font-size: 0.9em;
+            display: none;
+            animation: slideDown 0.3s ease;
+        }
+
+        .quiz {
+            background: linear-gradient(135deg, #f8f9fa, #e8f5e8);
+            border: none;
+            padding: 30px;
+            margin: 40px 0;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-medium);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .quiz::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: var(--gradient-success);
+        }
+
+        .quiz h4 {
+            color: var(--success-color);
+            margin-top: 0;
+            font-size: 1.3em;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .quiz .option {
+            margin: 15px 0;
+            padding: 15px 20px;
+            border: 2px solid #dee2e6;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: var(--transition);
+            background: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .quiz .option::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(74, 144, 226, 0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .quiz .option:hover::before {
+            left: 100%;
+        }
+
+        .quiz .option:hover {
+            border-color: var(--primary-color);
+            transform: translateX(5px);
+        }
+
+        .quiz .option.selected {
+            background: var(--gradient-primary);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        .quiz .option.correct {
+            background: var(--gradient-success);
+            color: white;
+            border-color: var(--success-color);
+        }
+
+        .quiz .option.incorrect {
+            background: var(--gradient-secondary);
+            color: white;
+            border-color: var(--danger-color);
+        }
+
+        .quiz .feedback {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: var(--border-radius);
+            display: none;
+            animation: slideDown 0.3s ease;
+        }
+
+        .quiz .feedback.correct {
+            background: linear-gradient(135deg, #d4edda, #c3e6cb);
+            border: 2px solid var(--success-color);
+            color: #155724;
+        }
+
+        .quiz .feedback.incorrect {
+            background: linear-gradient(135deg, #f8d7da, #f5c6cb);
+            border: 2px solid var(--danger-color);
+            color: #721c24;
+        }
+
+        /* Animaciones */
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Scroll suave */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Clases auxiliares */
+        .white-text {
+            -webkit-text-fill-color: #ffffff !important;
+            color: #ffffff !important;
+        }
+
+        /* Media queries para responsividad */
+        @media (max-width: 1024px) {
+            #sidebar {
+                width: 250px;
+            }
+            
+            #content {
+                margin-left: 270px;
+                width: calc(100% - 270px);
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                flex-direction: column;
+            }
+            
+            #sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+                order: 2;
+            }
+            
+            #content {
+                margin-left: 0;
+                width: 100%;
+                padding: 20px;
+                order: 1;
+            }
+            
+            header h1 {
+                font-size: 2em;
+            }
+            
+            .exercise, .quiz {
+                padding: 20px;
+            }
+        }
+
+        /* Efectos adicionales */
+        .exercise button:nth-child(1) { background: var(--gradient-primary); }
+        .exercise button:nth-child(2) { background: var(--gradient-success); }
+        .exercise button:nth-child(3) { background: var(--gradient-secondary); }
+
+        /* Mejoras en tipografía */
+        p {
+            text-align: justify;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        ul, ol {
+            padding-left: 25px;
+        }
+
+        li {
+            margin-bottom: 8px;
+            line-height: 1.6;
+        }
+
+        strong {
+            color: var(--primary-color);
+            font-weight: 700;
+        }
+
+        /* Indicador de progreso */
+        .progress-indicator {
+            position: fixed;
+            top: 0;
+            left: 280px;
+            right: 0;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.2);
+            z-index: 1000;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: var(--gradient-primary);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        /* Botón flotante para volver arriba */
+        .scroll-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 55px;
+            height: 55px;
+            background: var(--gradient-primary);
+            border: none;
+            border-radius: 50%;
+            color: white;
+            font-size: 1.2em;
+            cursor: pointer;
+            box-shadow: var(--shadow-medium);
+            transition: var(--transition);
+            opacity: 0;
+            visibility: hidden;
+            z-index: 1000;
+        }
+
+        .scroll-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .scroll-to-top:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(74, 144, 226, 0.4);
+        }
+
+        /* Efectos de entrada para secciones */
+        section {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Delay escalonado para las secciones */
+        section:nth-child(1) { animation-delay: 0.1s; }
+        section:nth-child(2) { animation-delay: 0.2s; }
+        section:nth-child(3) { animation-delay: 0.3s; }
+        section:nth-child(4) { animation-delay: 0.4s; }
+
+        /* Mejoras en feedback visual */
+        .exercise .solution.show {
+            display: block;
+            animation: slideDown 0.5s ease, pulse 1s ease;
+        }
+
+        .quiz .feedback.show {
+            display: block;
+            animation: slideDown 0.5s ease, pulse 1s ease;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        /* Destacado de sintaxis en código */
+        .highlight-keyword { color: #ff79c6; font-weight: bold; }
+        .highlight-string { color: #f1fa8c; }
+        .highlight-comment { color: #6272a4; font-style: italic; }
+        .highlight-variable { color: #8be9fd; }
+
+        /* Toast notifications */
+        .toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: var(--gradient-success);
+            color: white;
+            padding: 15px 20px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-medium);
+            z-index: 1001;
+            opacity: 0;
+            transform: translateX(100%);
+            transition: var(--transition);
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .toast.success {
+            background: var(--gradient-success);
+        }
+
+        .toast.error {
+            background: var(--gradient-secondary);
+        }
+
+        .toast.warning {
+            background: linear-gradient(135deg, var(--warning-color), #ff9800);
+        }
+
+        .toast.info {
+            background: linear-gradient(135deg, #17a2b8, #20c997);
+        }
+
+        /* Esquemas de colores para diferentes tipos de contenido */
+        .concept {
+            border-left: 5px solid #9b59b6;
+            background: linear-gradient(135deg, #f4f1f8, #e8e0f0);
+        }
+
+        .example {
+            border-left: 5px solid #3498db;
+            background: linear-gradient(135deg, #ebf3fd, #d1ecf1);
+        }
+
+        .warning {
+            border-left: 5px solid #e74c3c;
+            background: linear-gradient(135deg, #fdf2f2, #f8d7da);
+        }
+
+        .info {
+            border-left: 5px solid #17a2b8;
+            background: linear-gradient(135deg, #e6f7ff, #b3e5fc);
+        }
+
+        /* Tutorial Navigation Styles */
+        .tutorial-nav-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding: 15px 0;
+        }
+
+        .back-to-home-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 0.9em;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .back-to-home-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+            background: linear-gradient(135deg, #5a67d8 0%, #6b46c1 100%);
+        }
+
+        .tutorial-info {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .tutorial-badge {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.8em;
+            font-weight: 600;
+        }
+
+        .tutorial-level {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.8em;
+            font-weight: 600;
+        }
+
+        /* Tutorial Navigation Bottom */
+        .tutorial-nav-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 40px;
+            padding: 25px;
+            background: var(--gradient-primary);
+            border-radius: 20px;
+            box-shadow: var(--shadow-medium);
+            margin-left: -300px;
+            margin-right: 0;
+            width: calc(100% + 300px);
+        }
+
+        .nav-btn-group {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .tutorial-nav-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .tutorial-nav-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            border-color: rgba(255, 255, 255, 0.6);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 255, 255, 0.2);
+        }
+
+        .tutorial-nav-btn.primary {
+            background: linear-gradient(135deg, #4ecdc4 0%, #44a08d 100%);
+            border-color: #4ecdc4;
+        }
+
+        .tutorial-nav-btn.primary:hover {
+            background: linear-gradient(135deg, #3bb3af 0%, #3a8d7a 100%);
+            box-shadow: 0 6px 20px rgba(78, 205, 196, 0.4);
+        }
+
+        .completion-message {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: var(--gradient-primary);
+            color: white;
+            padding: 40px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-medium);
+            z-index: 1000;
+            text-align: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            max-width: 400px;
+            width: 90%;
+        }
+
+        .completion-message.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .completion-content {
+            text-align: center;
+        }
+
+        .completion-icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+            display: block;
+            animation: bounce 1s infinite;
+        }
+
+        .completion-btn {
+            background: white;
+            color: var(--primary-color);
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: var(--transition);
+        }
+
+        .completion-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-soft);
+        }
+
+        /* Animaciones */
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-10px);
+            }
+            60% {
+                transform: translateY(-5px);
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(74, 144, 226, 0.7);
+            }
+            70% {
+                transform: scale(1.05);
+                box-shadow: 0 0 0 10px rgba(74, 144, 226, 0);
+            }
+            100% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(74, 144, 226, 0);
+            }
+        }
+
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+
+        .tutorial-nav-btn.disabled {
+            opacity: 0.5;
+            pointer-events: none;
+            cursor: not-allowed;
+        }
+
+        /* Responsive adjustments for navigation */
+        @media (max-width: 768px) {
+            .tutorial-nav-bottom {
+                margin-left: 0;
+                width: 100%;
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .nav-btn-group {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+        .bottom-navigation {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            padding: 20px;
+            text-align: center;
+            margin-top: 40px;
+            border-radius: 15px;
+        }
+
+        .bottom-navigation h3 {
+            color: white;
+            margin-bottom: 15px;
+        }
+
+        .bottom-nav-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .bottom-nav-links .nav-link {
+            background: rgba(255,255,255,0.1);
+            border: 2px solid rgba(255,255,255,0.2);
+            color: white;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .bottom-nav-links .nav-link:hover {
+            background: rgba(255,255,255,0.2);
+            border-color: rgba(255,255,255,0.4);
+            transform: translateY(-2px);
+        }
+
+        .bottom-nav-links .nav-link.active {
+            background: rgba(255,255,255,0.3);
+            border-color: rgba(255,255,255,0.5);
+        }
+    </style>
+</head>
+<body>
+
+<!-- Indicador de progreso -->
+<div class="progress-indicator">
+    <div class="progress-bar" id="progressBar"></div>
+</div>
+
+<!-- Botón para volver arriba -->
+<button class="scroll-to-top" id="scrollToTop" onclick="scrollToTop()">
+    ↑
+</button>
+
+<div id="sidebar">
+    <h2 class="white-text">Menú</h2>
+    <ul>
+        <li><a href="#intro" class="nav-link">Introducción a la POO</a></li>
+        <li><a href="#clases-objetos" class="nav-link">Clases y Objetos</a></li>
+        <li><a href="#propiedades-metodos" class="nav-link">Propiedades y Métodos</a></li>
+        <li><a href="#constructor-destructor" class="nav-link">Constructor y Destructor</a></li>
+        <li><a href="#herencia" class="nav-link">Herencia</a></li>
+        <li><a href="#visibilidad" class="nav-link">Visibilidad</a></li>
+        <li><a href="#static" class="nav-link">Static</a></li>
+        <li><a href="#abstract" class="nav-link">Clases Abstractas</a></li>
+        <li><a href="#interfaces" class="nav-link">Interfaces</a></li>
+        <li><a href="#traits" class="nav-link">Traits</a></li>
+        <li><a href="#namespaces" class="nav-link">Namespaces</a></li>
+        <li><a href="#autoloading" class="nav-link">Autoloading</a></li>
+        <li><a href="#proyecto-final" class="nav-link">🚀 Proyecto Final</a></li>
+    </ul>
+</div>
+
+<div id="content">
+    <header>
+        <div class="tutorial-nav-top">
+            <a href="index.html" class="back-to-home-btn" title="Volver al menú principal">
+                <span>🏠</span>
+                <span>Menú Principal</span>
+            </a>
+            <div class="tutorial-info">
+                <span class="tutorial-badge">Tutorial 3/7</span>
+                <span class="tutorial-level">Intermedio</span>
+            </div>
+        </div>
+        
+        <h1 class="white-text">Manual Interactivo de Programación Orientada a Objetos (POO) en PHP</h1>
+    </header>
+
+    <section id="intro">
+        <h2>1. Introducción a la POO</h2>
+        <p>La Programación Orientada a Objetos (POO) es un paradigma de programación que utiliza "objetos" para diseñar aplicaciones y programas informáticos. Se basa en varias técnicas, incluyendo herencia, cohesión, abstracción, polimorfismo, acoplamiento y encapsulamiento.</p>
+        <p>Sus principales ventajas son:</p>
+        <ul>
+            <li><strong>Reutilización de código:</strong> La herencia permite crear clases nuevas a partir de otras existentes.</li>
+            <li><strong>Mantenibilidad:</strong> Es más fácil de mantener y modificar, ya que los objetos son entidades independientes.</li>
+            <li><strong>Escalabilidad:</strong> Facilita el crecimiento de proyectos grandes.</li>
+            <li><strong>Organización:</strong> El código se organiza en torno a objetos del mundo real, lo que lo hace más intuitivo.</li>
+        </ul>
+    </section>
+
+    <section id="clases-objetos">
+        <h2>2. Clases y Objetos</h2>
+        <p>Una <strong>clase</strong> es una plantilla para crear objetos. Define un conjunto de propiedades y métodos que tendrán los objetos creados a partir de ella.</p>
+        <p>Un <strong>objeto</strong> es una instancia de una clase. Cuando creas un objeto, estás creando una variable que contiene las propiedades y métodos definidos en la clase.</p>
+        
+        <h3>Definir una Clase</h3>
+        <pre><code>&lt;?php
+class Coche {
+    // Propiedades y métodos
+}
+?&gt;</code></pre>
+
+        <h3>Crear un Objeto (Instanciación)</h3>
+        <p>Para crear un objeto a partir de una clase, se utiliza la palabra clave <code>new</code>.</p>
+        <pre><code>&lt;?php
+class Coche {}
+
+// Creamos dos objetos de la clase Coche
+$renault = new Coche();
+$audi = new Coche();
+
+var_dump($renault); // Muestra: object(Coche)#1 (0) { }
+var_dump($audi);    // Muestra: object(Coche)#2 (0) { }
+?&gt;</code></pre>
+        
+        <div class="exercise">
+            <h4>🏃‍♂️ Ejercicio 1: Crea tu primera clase</h4>
+            <p><strong>Instrucciones:</strong> Crea una clase llamada "Persona" que tenga las propiedades nombre y edad. Luego crea dos objetos de esta clase.</p>
+            <textarea id="exercise1" placeholder="Escribe tu código PHP aquí..."></textarea>
+            <button onclick="showHint('exercise1')">💡 Pista</button>
+            <button onclick="showSolution('exercise1')">✅ Ver Solución</button>
+            <button onclick="checkSyntax('exercise1')">🔍 Verificar Sintaxis</button>
+            
+            <div class="hint" id="hint-exercise1">
+                <strong>Pista:</strong> Recuerda usar la palabra clave "class" para definir la clase y "public" para las propiedades. Luego usa "new" para crear objetos.
+            </div>
+            
+            <div class="solution" id="solution-exercise1">
+                <strong>Solución:</strong>
+                <pre><code>&lt;?php
+class Persona {
+    public $nombre;
+    public $edad;
+}
+
+$persona1 = new Persona();
+$persona2 = new Persona();
+
+var_dump($persona1);
+var_dump($persona2);
+?&gt;</code></pre>
+            </div>
+        </div>
+
+        <div class="quiz">
+            <h4>🧠 Quiz: Conceptos Básicos</h4>
+            <p>¿Cuál es la diferencia principal entre una clase y un objeto?</p>
+            <div class="option" onclick="selectOption(this, false)">a) No hay diferencia, son lo mismo</div>
+            <div class="option" onclick="selectOption(this, true)">b) Una clase es una plantilla, un objeto es una instancia de esa plantilla</div>
+            <div class="option" onclick="selectOption(this, false)">c) Un objeto es más grande que una clase</div>
+            <div class="option" onclick="selectOption(this, false)">d) Una clase solo puede crear un objeto</div>
+            
+            <div class="feedback correct" id="feedback-correct">
+                ¡Correcto! Una clase es efectivamente una plantilla o molde que define las características y comportamientos que tendrán los objetos creados a partir de ella.
+            </div>
+            <div class="feedback incorrect" id="feedback-incorrect">
+                Incorrecto. Una clase es una plantilla o molde, mientras que un objeto es una instancia específica creada a partir de esa clase.
+            </div>
+        </div>
+    </section>
+
+    <section id="propiedades-metodos">
+        <h2>3. Propiedades y Métodos</h2>
+        <p>Las <strong>propiedades</strong> son las características de un objeto. Son como variables dentro de una clase.</p>
+        <p>Los <strong>métodos</strong> son las acciones que un objeto puede realizar. Son como funciones dentro de una clase.</p>
+
+        <h3>Ejemplo con Propiedades y Métodos</h3>
+        <pre><code>&lt;?php
+class Coche {
+    // Propiedades
+    public $marca = 'Toyota';
+    public $color = 'Rojo';
+
+    // Métodos
+    public function arrancar() {
+        return "El coche ha arrancado.";
+    }
+
+    public function getColor() {
+        return $this-&gt;color;
+    }
+}
+
+$miCoche = new Coche();
+
+// Acceder a una propiedad
+echo $miCoche-&gt;marca; // Salida: Toyota
+
+// Llamar a un método
+echo $miCoche-&gt;arrancar(); // Salida: El coche ha arrancado.
+
+// Usar un método para acceder a una propiedad
+echo $miCoche-&gt;getColor(); // Salida: Rojo
+?&gt;</code></pre>
+        <div class="note">
+            <p>La pseudovariable <code>$this</code> se utiliza dentro de un método para referirse al objeto actual (la instancia que está llamando al método).</p>
+        </div>
+
+        <div class="exercise">
+            <h4>🏃‍♂️ Ejercicio 2: Propiedades y Métodos</h4>
+            <p><strong>Instrucciones:</strong> Crea una clase "Calculadora" con dos propiedades (numero1, numero2) y métodos para sumar, restar y multiplicar. Inicializa las propiedades con valores y prueba los métodos.</p>
+            <textarea id="exercise2" placeholder="Escribe tu código PHP aquí..."></textarea>
+            <button onclick="showHint('exercise2')">💡 Pista</button>
+            <button onclick="showSolution('exercise2')">✅ Ver Solución</button>
+            <button onclick="checkSyntax('exercise2')">🔍 Verificar Sintaxis</button>
+            
+            <div class="hint" id="hint-exercise2">
+                <strong>Pista:</strong> Usa $this->propiedad para acceder a las propiedades dentro de los métodos. Los métodos deben retornar el resultado de las operaciones.
+            </div>
+            
+            <div class="solution" id="solution-exercise2">
+                <strong>Solución:</strong>
+                <pre><code>&lt;?php
+class Calculadora {
+    public $numero1 = 10;
+    public $numero2 = 5;
+    
+    public function sumar() {
+        return $this->numero1 + $this->numero2;
+    }
+    
+    public function restar() {
+        return $this->numero1 - $this->numero2;
+    }
+    
+    public function multiplicar() {
+        return $this->numero1 * $this->numero2;
+    }
+}
+
+$calc = new Calculadora();
+echo "Suma: " . $calc->sumar(); // 15
+echo "Resta: " . $calc->restar(); // 5
+echo "Multiplicación: " . $calc->multiplicar(); // 50
+?&gt;</code></pre>
+            </div>
+        </div>
+    </section>
+
+    <section id="constructor-destructor">
+        <h2>4. Constructor y Destructor</h2>
+        <p>El <strong>constructor</strong> es un método especial que se llama automáticamente cuando se crea un objeto. Es útil para inicializar propiedades.</p>
+        <p>El <strong>destructor</strong> es otro método especial que se llama cuando un objeto está a punto de ser eliminado de la memoria.</p>
+
+        <h3>Ejemplo de Constructor</h3>
+        <pre><code>&lt;?php
+class Coche {
+    public $marca;
+
+    // Método constructor
+    public function __construct($marca) {
+        $this-&gt;marca = $marca;
+        echo "Se ha creado un coche de marca " . $this-&gt;marca;
+    }
+
+    // Método destructor
+    public function __destruct() {
+        echo "El coche de marca " . $this-&gt;marca . " ha sido destruido.";
+    }
+}
+
+$miCoche = new Coche('Nissan'); // Salida: Se ha creado un coche de marca Nissan
+// Al final del script, PHP llamará automáticamente al destructor.
+// Salida: El coche de marca Nissan ha sido destruido.
+?&gt;</code></pre>
+
+        <div class="exercise">
+            <h4>🏃‍♂️ Ejercicio 3: Constructor y Métodos</h4>
+            <p><strong>Instrucciones:</strong> Crea una clase "CuentaBancaria" con propiedades titular y saldo. El constructor debe recibir el nombre del titular y el saldo inicial. Agrega métodos para depositar, retirar y consultar saldo.</p>
+            <textarea id="exercise3" placeholder="Escribe tu código PHP aquí..."></textarea>
+            <button onclick="showHint('exercise3')">💡 Pista</button>
+            <button onclick="showSolution('exercise3')">✅ Ver Solución</button>
+            <button onclick="checkSyntax('exercise3')">🔍 Verificar Sintaxis</button>
+            
+            <div class="hint" id="hint-exercise3">
+                <strong>Pista:</strong> El constructor debe usar __construct(). En el método retirar, verifica que haya suficiente saldo antes de realizar la operación.
+            </div>
+            
+            <div class="solution" id="solution-exercise3">
+                <strong>Solución:</strong>
+                <pre><code>&lt;?php
+class CuentaBancaria {
+    public $titular;
+    public $saldo;
+    
+    public function __construct($titular, $saldoInicial) {
+        $this->titular = $titular;
+        $this->saldo = $saldoInicial;
+        echo "Cuenta creada para " . $this->titular . " con saldo inicial: $" . $this->saldo;
+    }
+    
+    public function depositar($cantidad) {
+        $this->saldo += $cantidad;
+        return "Depósito realizado. Nuevo saldo: $" . $this->saldo;
+    }
+    
+    public function retirar($cantidad) {
+        if ($cantidad <= $this->saldo) {
+            $this->saldo -= $cantidad;
+            return "Retiro realizado. Nuevo saldo: $" . $this->saldo;
+        } else {
+            return "Saldo insuficiente";
+        }
+    }
+    
+    public function consultarSaldo() {
+        return "Saldo actual: $" . $this->saldo;
+    }
+}
+
+$cuenta = new CuentaBancaria("Juan Pérez", 1000);
+echo $cuenta->depositar(500);
+echo $cuenta->retirar(200);
+echo $cuenta->consultarSaldo();
+?&gt;</code></pre>
+            </div>
+        </div>
+
+        <div class="quiz">
+            <h4>🧠 Quiz: Constructor</h4>
+            <p>¿Cuándo se ejecuta el método constructor de una clase?</p>
+            <div class="option" onclick="selectOption(this, false)">a) Cuando se define la clase</div>
+            <div class="option" onclick="selectOption(this, true)">b) Cuando se crea un objeto con new</div>
+            <div class="option" onclick="selectOption(this, false)">c) Cuando se llama a un método del objeto</div>
+            <div class="option" onclick="selectOption(this, false)">d) Al final del script</div>
+            
+            <div class="feedback correct">
+                ¡Correcto! El constructor se ejecuta automáticamente cuando se crea una nueva instancia de la clase usando la palabra clave "new".
+            </div>
+            <div class="feedback incorrect">
+                Incorrecto. El constructor se ejecuta automáticamente cuando se crea un objeto usando "new".
+            </div>
+        </div>
+    </section>
+
+    <section id="herencia">
+        <h2>5. Herencia</h2>
+        <p>La herencia permite que una clase (clase hija) herede las propiedades y métodos de otra clase (clase padre). Esto fomenta la reutilización de código.</p>
+        <p>Se utiliza la palabra clave <code>extends</code>.</p>
+
+        <h3>Ejemplo de Herencia</h3>
+        <pre><code>&lt;?php
+// Clase Padre
+class Vehiculo {
+    public function arrancarMotor() {
+        return "Motor arrancado.";
+    }
+}
+
+// Clase Hija
+class Coche extends Vehiculo {
+    public function tocarClaxon() {
+        return "¡Beep beep!";
+    }
+}
+
+$miCoche = new Coche();
+echo $miCoche-&gt;arrancarMotor(); // Salida: Motor arrancado. (Heredado de Vehiculo)
+echo $miCoche-&gt;tocarClaxon();   // Salida: ¡Beep beep! (Propio de Coche)
+?&gt;</code></pre>
+
+        <div class="exercise">
+            <h4>🏃‍♂️ Ejercicio 4: Herencia</h4>
+            <p><strong>Instrucciones:</strong> Crea una clase "Animal" con método "respirar()". Luego crea una clase "Perro" que herede de Animal y añade el método "ladrar()". Finalmente, crea una clase "PerroGuardia" que herede de Perro y añade el método "vigilar()".</p>
+            <textarea id="exercise4" placeholder="Escribe tu código PHP aquí..."></textarea>
+            <button onclick="showHint('exercise4')">💡 Pista</button>
+            <button onclick="showSolution('exercise4')">✅ Ver Solución</button>
+            <button onclick="checkSyntax('exercise4')">🔍 Verificar Sintaxis</button>
+            
+            <div class="hint" id="hint-exercise4">
+                <strong>Pista:</strong> Usa "extends" para heredar de una clase. Las clases hijas tienen acceso a todos los métodos públicos de la clase padre.
+            </div>
+            
+            <div class="solution" id="solution-exercise4">
+                <strong>Solución:</strong>
+                <pre><code>&lt;?php
+class Animal {
+    public function respirar() {
+        return "El animal está respirando";
+    }
+}
+
+class Perro extends Animal {
+    public function ladrar() {
+        return "Guau guau!";
+    }
+}
+
+class PerroGuardia extends Perro {
+    public function vigilar() {
+        return "El perro está vigilando la casa";
+    }
+}
+
+$guardian = new PerroGuardia();
+echo $guardian->respirar();  // Heredado de Animal
+echo $guardian->ladrar();    // Heredado de Perro
+echo $guardian->vigilar();   // Propio de PerroGuardia
+?&gt;</code></pre>
+            </div>
+        </div>
+    </section>
+
+    <section id="visibilidad">
+        <h2>6. Visibilidad (Encapsulamiento)</h2>
+        <p>La visibilidad controla el acceso a las propiedades y métodos de una clase desde fuera de la misma. Es un pilar del encapsulamiento.</p>
+        <ul>
+            <li><code>public</code>: Se puede acceder desde cualquier lugar (dentro, fuera y en clases hijas).</li>
+            <li><code>protected</code>: Se puede acceder desde la propia clase y desde las clases que heredan de ella.</li>
+            <li><code>private</code>: Solo se puede acceder desde la propia clase que lo define.</li>
+        </ul>
+
+        <h3>Ejemplo de Visibilidad</h3>
+        <pre><code>&lt;?php
+class MiClase {
+    public $publica = 'Público';
+    protected $protegida = 'Protegido';
+    private $privada = 'Privado';
+
+    public function imprimirPropiedades() {
+        echo $this-&gt;publica;
+        echo $this-&gt;protegida;
+        echo $this-&gt;privada;
+    }
+}
+
+$obj = new MiClase();
+echo $obj-&gt;publica; // Funciona
+// echo $obj-&gt;protegida; // Error fatal
+// echo $obj-&gt;privada;   // Error fatal
+$obj-&gt;imprimirPropiedades(); // Funciona, imprime las tres
+
+class MiClaseHija extends MiClase {
+    public function mostrarProtegida() {
+        echo $this-&gt;protegida; // Funciona
+        // echo $this-&gt;privada; // Error fatal
+    }
+}
+
+$objHija = new MiClaseHija();
+echo $objHija-&gt;publica; // Funciona
+$objHija-&gt;mostrarProtegida(); // Funciona
+?&gt;</code></pre>
+    </section>
+
+    <section id="static">
+        <h2>7. Propiedades y Métodos Estáticos (<code>static</code>)</h2>
+        <p>Las propiedades y métodos estáticos pertenecen a la clase en sí, no a una instancia (objeto) de la clase. Se pueden llamar sin crear un objeto.</p>
+        <p>Se accede a ellos con el operador de resolución de ámbito <code>::</code>.</p>
+
+        <h3>Ejemplo de <code>static</code></h3>
+        <pre><code>&lt;?php
+class Matematicas {
+    public static $pi = 3.14159;
+
+    public static function sumar($a, $b) {
+        return $a + $b;
+    }
+}
+
+// Acceder a una propiedad estática
+echo Matematicas::$pi; // Salida: 3.14159
+
+// Llamar a un método estático
+echo Matematicas::sumar(5, 3); // Salida: 8
+?&gt;</code></pre>
+    </section>
+
+    <section id="abstract">
+        <h2>8. Clases y Métodos Abstractos</h2>
+        <p>Una <strong>clase abstracta</strong> es una clase que no puede ser instanciada. Sirve como una clase base para otras clases.</p>
+        <p>Un <strong>método abstracto</strong> se declara en una clase abstracta pero no se implementa. Las clases hijas están obligadas a implementar ese método.</p>
+
+        <h3>Ejemplo de Clase Abstracta</h3>
+        <pre><code>&lt;?php
+abstract class Forma {
+    // Método abstracto
+    abstract public function calcularArea();
+
+    // Método concreto
+    public function getNombre() {
+        return "Soy una forma";
+    }
+}
+
+class Circulo extends Forma {
+    private $radio;
+
+    public function __construct($radio) {
+        $this-&gt;radio = $radio;
+    }
+
+    // Implementación obligatoria del método abstracto
+    public function calcularArea() {
+        return pi() * pow($this-&gt;radio, 2);
+    }
+}
+
+// $forma = new Forma(); // Error fatal, no se puede instanciar
+$circulo = new Circulo(10);
+echo $circulo-&gt;calcularArea();
+?&gt;</code></pre>
+    </section>
+
+    <section id="interfaces">
+        <h2>9. Interfaces</h2>
+        <p>Una <strong>interfaz</strong> es un "contrato" que una clase puede firmar. Define un conjunto de métodos que la clase se compromete a implementar.</p>
+        <p>Se utiliza la palabra clave <code>implements</code>.</p>
+
+        <h3>Ejemplo de Interfaz</h3>
+        <pre><code>&lt;?php
+// Definimos un contrato
+interface Animal {
+    public function hacerSonido();
+}
+
+// Clases que firman el contrato
+class Perro implements Animal {
+    public function hacerSonido() {
+        echo "Guau";
+    }
+}
+
+class Gato implements Animal {
+    public function hacerSonido() {
+        echo "Miau";
+    }
+}
+
+$perro = new Perro();
+$gato = new Gato();
+
+$perro-&gt;hacerSonido(); // Salida: Guau
+$gato-&gt;hacerSonido();  // Salida: Miau
+?&gt;</code></pre>
+
+        <div class="exercise">
+            <h4>🏃‍♂️ Ejercicio 5: Interfaces</h4>
+            <p><strong>Instrucciones:</strong> Crea una interfaz "Volador" con método "volar()". Luego crea clases "Ave" y "Avion" que implementen esta interfaz. Cada clase debe implementar el método volar() de manera diferente.</p>
+            <textarea id="exercise5" placeholder="Escribe tu código PHP aquí..."></textarea>
+            <button onclick="showHint('exercise5')">💡 Pista</button>
+            <button onclick="showSolution('exercise5')">✅ Ver Solución</button>
+            <button onclick="checkSyntax('exercise5')">🔍 Verificar Sintaxis</button>
+            
+            <div class="hint" id="hint-exercise5">
+                <strong>Pista:</strong> Define la interfaz con "interface" y úsala con "implements" en las clases. Todas las clases que implementen la interfaz deben tener el método volar().
+            </div>
+            
+            <div class="solution" id="solution-exercise5">
+                <strong>Solución:</strong>
+                <pre><code>&lt;?php
+interface Volador {
+    public function volar();
+}
+
+class Ave implements Volador {
+    public function volar() {
+        return "El ave vuela batiendo sus alas";
+    }
+}
+
+class Avion implements Volador {
+    public function volar() {
+        return "El avión vuela con motores a reacción";
+    }
+}
+
+$pajaro = new Ave();
+$boeing = new Avion();
+
+echo $pajaro->volar();
+echo $boeing->volar();
+?&gt;</code></pre>
+            </div>
+        </div>
+
+        <div class="quiz">
+            <h4>🧠 Quiz: Interfaces</h4>
+            <p>¿Cuál es la principal ventaja de usar interfaces?</p>
+            <div class="option" onclick="selectOption(this, false)">a) Permiten herencia múltiple</div>
+            <div class="option" onclick="selectOption(this, true)">b) Garantizan que las clases implementen métodos específicos</div>
+            <div class="option" onclick="selectOption(this, false)">c) Hacen el código más rápido</div>
+            <div class="option" onclick="selectOption(this, false)">d) Reducen el tamaño del archivo</div>
+            
+            <div class="feedback correct">
+                ¡Correcto! Las interfaces actúan como un contrato que garantiza que las clases implementen métodos específicos, asegurando consistencia en el diseño.
+            </div>
+            <div class="feedback incorrect">
+                Incorrecto. Las interfaces garantizan que las clases implementen métodos específicos, actuando como un contrato.
+            </div>
+        </div>
+    </section>
+
+    <section id="traits">
+        <h2>10. Traits</h2>
+        <p>Los <strong>traits</strong> son un mecanismo para reutilizar código en lenguajes de herencia simple como PHP. Permiten "copiar y pegar" métodos en clases de forma controlada.</p>
+        <p>Se utiliza la palabra clave <code>use</code> dentro de una clase.</p>
+
+        <h3>Ejemplo de Trait</h3>
+        <pre><code>&lt;?php
+trait MensajeLogger {
+    public function log($mensaje) {
+        echo date('Y-m-d H:i:s') . ': ' . $mensaje;
+    }
+}
+
+class Usuario {
+    use MensajeLogger;
+
+    public function registrar() {
+        // ... lógica de registro ...
+        $this-&gt;log("Nuevo usuario registrado.");
+    }
+}
+
+$usuario = new Usuario();
+$usuario-&gt;registrar(); // Salida: [Fecha y hora]: Nuevo usuario registrado.
+?&gt;</code></pre>
+    </section>
+
+    <section id="namespaces">
+        <h2>11. Namespaces (Espacios de Nombres)</h2>
+        <p>Los <strong>namespaces</strong> son una forma de encapsular elementos. Evitan colisiones de nombres entre clases, funciones y constantes que tú creas y las que vienen con PHP o librerías de terceros.</p>
+        
+        <h3>Ejemplo de Namespaces</h3>
+        <pre><code>&lt;?php
+// Archivo: MiProyecto/Modelo/Usuario.php
+namespace MiProyecto\Modelo;
+
+class Usuario {
+    public function __construct() {
+        echo "Usuario del modelo cargado.";
+    }
+}
+
+// Archivo: index.php
+require 'MiProyecto/Modelo/Usuario.php';
+
+use MiProyecto\Modelo\Usuario;
+// O con un alias: use MiProyecto\Modelo\Usuario as UsuarioModelo;
+
+$usuario = new Usuario(); // Instancia la clase del namespace
+// $usuario = new UsuarioModelo(); // Si se usa un alias
+?&gt;</code></pre>
+    </section>
+
+    <section id="autoloading">
+        <h2>12. Autoloading (Carga automática)</h2>
+        <p>PHP permite registrar funciones que se ejecutarán automáticamente cuando intentes usar una clase que aún no ha sido definida. Esto evita tener que hacer <code>require</code> o <code>include</code> para cada archivo de clase.</p>
+        <p>La función <code>spl_autoload_register()</code> es la forma moderna de hacerlo.</p>
+
+        <h3>Ejemplo de Autoloading</h3>
+        <pre><code>&lt;?php
+// Archivo: autoload.php
+spl_autoload_register(function ($nombreClase) {
+    // Convierte el namespace en una ruta de archivo
+    // Ejemplo: MiProyecto\Clases\MiClase -> MiProyecto/Clases/MiClase.php
+    $archivo = str_replace('\\', '/', $nombreClase) . '.php';
+    if (file_exists($archivo)) {
+        require $archivo;
+    }
+});
+
+// Archivo: index.php
+require 'autoload.php';
+
+// PHP llamará automáticamente a la función de autoloading
+// para cargar el archivo Clases/MiClase.php
+$objeto = new Clases\MiClase(); 
+?&gt;</code></pre>
+        <div class="note">
+            <p><strong>Composer:</strong> En proyectos modernos, la carga automática es gestionada por <a href="https://getcomposer.org/" target="_blank" rel="noopener">Composer</a>, el gestor de dependencias de PHP. Define las reglas de autoloading en el archivo <code>composer.json</code> y Composer genera el archivo de autoload optimizado.</p>
+        </div>
+    </section>
+
+    <section id="proyecto-final">
+        <h2>13. 🚀 Proyecto Final: Sistema de Gestión de Biblioteca</h2>
+        <p>Ahora que has aprendido todos los conceptos fundamentales de POO en PHP, es hora de poner en práctica todo lo aprendido con un proyecto completo.</p>
+        
+        <h3>Requisitos del Proyecto</h3>
+        <p>Debes crear un sistema de gestión de biblioteca que incluya:</p>
+        <ul>
+            <li><strong>Clase base "Material"</strong> con propiedades comunes (título, año, disponible)</li>
+            <li><strong>Clases derivadas:</strong> "Libro", "Revista", "DVD" que hereden de Material</li>
+            <li><strong>Clase "Usuario"</strong> para gestionar los usuarios de la biblioteca</li>
+            <li><strong>Clase "Biblioteca"</strong> que gestione el inventario y préstamos</li>
+            <li><strong>Interfaces</strong> para definir contratos de comportamiento</li>
+            <li><strong>Traits</strong> para funcionalidades comunes</li>
+        </ul>
+
+        <div class="exercise">
+            <h4>🎯 Proyecto Final</h4>
+            <p><strong>Instrucciones:</strong> Implementa el sistema completo usando todos los conceptos aprendidos. Incluye métodos para prestar, devolver, buscar materiales y gestionar usuarios.</p>
+            <textarea id="project-final" class="large" placeholder="Escribe tu sistema completo aquí..."></textarea>
+            <button onclick="showHint('project-final')">💡 Pista</button>
+            <button onclick="showSolution('project-final')">✅ Ver Solución</button>
+            <button onclick="checkSyntax('project-final')">🔍 Verificar Estructura</button>
+            
+            <div class="hint" id="hint-project-final">
+                <strong>Pistas para el proyecto:</strong>
+                <ul>
+                    <li>Comienza definiendo la interfaz "Prestable" con métodos prestar() y devolver()</li>
+                    <li>Crea un trait "Timestamps" para manejar fechas de creación</li>
+                    <li>La clase Material debe ser abstracta con método abstracto getInfo()</li>
+                    <li>Usa visibilidad private/protected apropiadamente</li>
+                    <li>Implementa un constructor en cada clase</li>
+                </ul>
+            </div>
+            
+            <div class="solution" id="solution-project-final">
+                <strong>Solución Completa:</strong>
+                <pre><code>&lt;?php
+// Interfaz para materiales prestables
+interface Prestable {
+    public function prestar($usuario);
+    public function devolver();
+}
+
+// Trait para timestamps
+trait Timestamps {
+    private $fechaCreacion;
+    
+    public function setFechaCreacion() {
+        $this->fechaCreacion = date('Y-m-d H:i:s');
+    }
+    
+    public function getFechaCreacion() {
+        return $this->fechaCreacion;
+    }
+}
+
+// Clase abstracta base
+abstract class Material implements Prestable {
+    use Timestamps;
+    
+    protected $titulo;
+    protected $año;
+    private $disponible;
+    private $usuarioPrestamo;
+    
+    public function __construct($titulo, $año) {
+        $this->titulo = $titulo;
+        $this->año = $año;
+        $this->disponible = true;
+        $this->setFechaCreacion();
+    }
+    
+    abstract public function getInfo();
+    
+    public function prestar($usuario) {
+        if ($this->disponible) {
+            $this->disponible = false;
+            $this->usuarioPrestamo = $usuario;
+            return "Material prestado a " . $usuario->getNombre();
+        }
+        return "Material no disponible";
+    }
+    
+    public function devolver() {
+        $this->disponible = true;
+        $usuario = $this->usuarioPrestamo;
+        $this->usuarioPrestamo = null;
+        return "Material devuelto por " . $usuario->getNombre();
+    }
+    
+    public function isDisponible() {
+        return $this->disponible;
+    }
+}
+
+// Clases derivadas
+class Libro extends Material {
+    private $autor;
+    private $isbn;
+    
+    public function __construct($titulo, $año, $autor, $isbn) {
+        parent::__construct($titulo, $año);
+        $this->autor = $autor;
+        $this->isbn = $isbn;
+    }
+    
+    public function getInfo() {
+        return "Libro: {$this->titulo} por {$this->autor} ({$this->año}) - ISBN: {$this->isbn}";
+    }
+}
+
+class Revista extends Material {
+    private $numero;
+    
+    public function __construct($titulo, $año, $numero) {
+        parent::__construct($titulo, $año);
+        $this->numero = $numero;
+    }
+    
+    public function getInfo() {
+        return "Revista: {$this->titulo} #{$this->numero} ({$this->año})";
+    }
+}
+
+class DVD extends Material {
+    private $director;
+    private $duracion;
+    
+    public function __construct($titulo, $año, $director, $duracion) {
+        parent::__construct($titulo, $año);
+        $this->director = $director;
+        $this->duracion = $duracion;
+    }
+    
+    public function getInfo() {
+        return "DVD: {$this->titulo} dirigido por {$this->director} ({$this->año}) - {$this->duracion} min";
+    }
+}
+
+// Clase Usuario
+class Usuario {
+    private $nombre;
+    private $id;
+    private $materialesPrestados;
+    
+    public function __construct($nombre, $id) {
+        $this->nombre = $nombre;
+        $this->id = $id;
+        $this->materialesPrestados = [];
+    }
+    
+    public function getNombre() {
+        return $this->nombre;
+    }
+    
+    public function getId() {
+        return $this->id;
+    }
+    
+    public function agregarPrestamo($material) {
+        $this->materialesPrestados[] = $material;
+    }
+    
+    public function removerPrestamo($material) {
+        $key = array_search($material, $this->materialesPrestados);
+        if ($key !== false) {
+            unset($this->materialesPrestados[$key]);
+        }
+    }
+}
+
+// Clase Biblioteca
+class Biblioteca {
+    private $materiales;
+    private $usuarios;
+    
+    public function __construct() {
+        $this->materiales = [];
+        $this->usuarios = [];
+    }
+    
+    public function agregarMaterial($material) {
+        $this->materiales[] = $material;
+    }
+    
+    public function registrarUsuario($usuario) {
+        $this->usuarios[] = $usuario;
+    }
+    
+    public function buscarMaterial($titulo) {
+        foreach ($this->materiales as $material) {
+            if (strpos(strtolower($material->getInfo()), strtolower($titulo)) !== false) {
+                return $material;
+            }
+        }
+        return null;
+    }
+    
+    public function listarDisponibles() {
+        $disponibles = [];
+        foreach ($this->materiales as $material) {
+            if ($material->isDisponible()) {
+                $disponibles[] = $material->getInfo();
+            }
+        }
+        return $disponibles;
+    }
+}
+
+// Ejemplo de uso
+$biblioteca = new Biblioteca();
+
+// Crear materiales
+$libro1 = new Libro("Cien años de soledad", 1967, "Gabriel García Márquez", "978-84-376-0494-7");
+$revista1 = new Revista("National Geographic", 2023, 245);
+$dvd1 = new DVD("El Padrino", 1972, "Francis Ford Coppola", 175);
+
+// Agregar a biblioteca
+$biblioteca->agregarMaterial($libro1);
+$biblioteca->agregarMaterial($revista1);
+$biblioteca->agregarMaterial($dvd1);
+
+// Crear usuario
+$usuario1 = new Usuario("Ana García", "U001");
+$biblioteca->registrarUsuario($usuario1);
+
+// Prestar material
+echo $libro1->prestar($usuario1);
+$usuario1->agregarPrestamo($libro1);
+
+// Listar disponibles
+$disponibles = $biblioteca->listarDisponibles();
+foreach ($disponibles as $item) {
+    echo $item . "\n";
+}
+?&gt;</code></pre>
+            </div>
+        </div>
+
+        <div class="quiz">
+            <h4>🏆 Quiz Final: Evaluación Completa</h4>
+            <p>¿Cuáles son los cuatro pilares fundamentales de la POO?</p>
+            <div class="option" onclick="selectOption(this, false)">a) Clases, Objetos, Métodos, Propiedades</div>
+            <div class="option" onclick="selectOption(this, true)">b) Encapsulamiento, Herencia, Polimorfismo, Abstracción</div>
+            <div class="option" onclick="selectOption(this, false)">c) Constructor, Destructor, Static, Interfaces</div>
+            <div class="option" onclick="selectOption(this, false)">d) Public, Private, Protected, Abstract</div>
+            
+            <div class="feedback correct">
+                ¡Excelente! Los cuatro pilares de la POO son: Encapsulamiento (ocultar implementación), Herencia (reutilizar código), Polimorfismo (múltiples formas) y Abstracción (simplificar complejidad).
+            </div>
+            <div class="feedback incorrect">
+                Incorrecto. Los cuatro pilares son: Encapsulamiento, Herencia, Polimorfismo y Abstracción.
+            </div>
+        </div>
+        
+        <div class="note">
+            <h3>🎓 ¡Felicitaciones!</h3>
+            <p>Has completado el manual interactivo de POO en PHP. Ahora tienes los conocimientos fundamentales para:</p>
+            <ul>
+                <li>Crear aplicaciones orientadas a objetos robustas</li>
+                <li>Implementar patrones de diseño</li>
+                <li>Trabajar con frameworks como Laravel, Symfony o CodeIgniter</li>
+                <li>Desarrollar APIs RESTful siguiendo buenas prácticas</li>
+            </ul>
+            <p><strong>Próximos pasos sugeridos:</strong> Explora frameworks PHP, aprende sobre patrones de diseño (MVC, Observer, Factory) y practica con proyectos más complejos.</p>
+        </div>
+    </section>
+    
+    <!-- Navegación inferior -->
+    <div class="tutorial-nav-bottom">
+        <div class="nav-left">
+            <a href="index.html" class="tutorial-nav-btn btn-home">
+                <span>🏠</span>
+                <span>Menú Principal</span>
+            </a>
+            <a href="php.html" class="tutorial-nav-btn btn-prev">
+                <span>⬅️</span>
+                <span>Anterior: PHP</span>
+            </a>
+        </div>
+        <div class="nav-right">
+            <a href="javascript.html" class="tutorial-nav-btn btn-next">
+                <span>Siguiente: JavaScript</span>
+                <span>➡️</span>
+            </a>
+        </div>
+    </div>
+    
+    <!-- Mensaje de finalización -->
+    <div class="completion-message" id="completionMessage">
+        <div class="completion-content">
+            <div class="completion-icon">🎉</div>
+            <h3>¡Felicitaciones!</h3>
+            <p>Has completado el tutorial de <strong>Programación Orientada a Objetos en PHP</strong></p>
+            <p>Ya puedes continuar con el siguiente tutorial: <strong>JavaScript</strong></p>
+            <button onclick="goToNextTutorial()" class="completion-btn">
+                Ir a JavaScript ➡️
+            </button>
+        </div>
+    </div>
+
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    // Inicializar sistema de finalización
+    initializeCompletionSystem();
+    
+    // Navegación suave y funcionalidades avanzadas
+    const links = document.querySelectorAll('.nav-link');
+    const sections = document.querySelectorAll('section');
+
+    function changeLinkState() {
+        let index = sections.length;
+
+        while(--index && window.scrollY + 100 < sections[index].offsetTop) {}
+        
+        links.forEach((link) => link.classList.remove('active'));
+        if (links[index]) {
+            links[index].classList.add('active');
+        }
+    }
+
+    changeLinkState();
+    window.addEventListener('scroll', changeLinkState);
+
+    links.forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            let targetId = this.getAttribute('href');
+            let targetElement = document.querySelector(targetId);
+            
+            window.scrollTo({
+                top: targetElement.offsetTop - 50,
+                behavior: 'smooth'
+            });
+        });
+    });
+
+    // Actualizar barra de progreso
+    updateProgressBar();
+    
+    // Mostrar/ocultar botón de scroll to top
+    updateScrollToTopButton();
+
+    // Inicializar tooltips y efectos
+    initializeTooltips();
+
+    // Agregar botones de copia a los bloques de código
+    const codeBlocks = document.querySelectorAll('pre');
+    codeBlocks.forEach((block, index) => {
+        // Crear botón de copia
+        const copyBtn = document.createElement('button');
+        copyBtn.innerHTML = '📋';
+        copyBtn.className = 'copy-btn';
+        copyBtn.style.cssText = `
+            position: absolute;
+            top: 10px;
+            right: 50px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 8px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: var(--transition);
+            opacity: 0.7;
+        `;
+        
+        copyBtn.addEventListener('mouseenter', () => {
+            copyBtn.style.opacity = '1';
+        });
+        
+        copyBtn.addEventListener('mouseleave', () => {
+            copyBtn.style.opacity = '0.7';
+        });
+        
+        copyBtn.addEventListener('click', () => {
+            copyCode(block);
+        });
+        
+        block.style.position = 'relative';
+        block.appendChild(copyBtn);
+    });
+});
+
+// Actualizar barra de progreso
+function updateProgressBar() {
+    window.addEventListener('scroll', () => {
+        const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+        const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        const scrolled = (winScroll / height) * 100;
+        
+        document.getElementById('progressBar').style.width = scrolled + '%';
+    });
+}
+
+// Sistema de finalización del tutorial
+function initializeCompletionSystem() {
+    // Verificar si el tutorial ya fue completado
+    checkTutorialCompletion();
+    
+    // Observar el proyecto final
+    observeProjectCompletion();
+    
+    // Actualizar estado del botón siguiente
+    // updateNextButtonState(); // COMENTADO: navegación libre
+}
+
+function checkTutorialCompletion() {
+    const progress = JSON.parse(localStorage.getItem('learningProgress') || '{}');
+    if (progress.php_poo === 'completed') {
+        showCompletionMessage();
+        // updateNextButtonState(); // COMENTADO: navegación libre
+    }
+}
+
+function observeProjectCompletion() {
+    const projectTextarea = document.getElementById('project-final');
+    if (!projectTextarea) return;
+    
+    // Detectar cuando el usuario completa el proyecto final
+    projectTextarea.addEventListener('input', function() {
+        checkProjectCompletion();
+    });
+    
+    // También verificar al mostrar la solución
+    const showSolutionBtn = projectTextarea.parentElement.querySelector('button[onclick*="showSolution"]');
+    if (showSolutionBtn) {
+        showSolutionBtn.addEventListener('click', function() {
+            setTimeout(() => {
+                markTutorialAsCompleted();
+            }, 1000);
+        });
+    }
+}
+
+function checkProjectCompletion() {
+    const projectCode = document.getElementById('project-final').value.trim();
+    
+    // Criterios básicos para considerar el proyecto completo
+    const hasBasicStructure = projectCode.length > 500;
+    const hasInterface = projectCode.includes('interface') || projectCode.includes('Prestable');
+    const hasTrait = projectCode.includes('trait') || projectCode.includes('Timestamps');
+    const hasAbstractClass = projectCode.includes('abstract') || projectCode.includes('Material');
+    const hasInheritance = projectCode.includes('extends');
+    const hasClasses = (projectCode.match(/class \w+/g) || []).length >= 4;
+    
+    if (hasBasicStructure && hasInterface && hasTrait && hasAbstractClass && hasInheritance && hasClasses) {
+        setTimeout(() => {
+            markTutorialAsCompleted();
+        }, 2000);
+    }
+}
+
+function markTutorialAsCompleted() {
+    // Guardar progreso en localStorage
+    let progress = JSON.parse(localStorage.getItem('learningProgress') || '{}');
+    if (progress.php_poo !== 'completed') {
+        progress.php_poo = 'completed';
+        
+        // Desbloquear siguiente tutorial
+        if (!progress.javascript) {
+            progress.javascript = 'unlocked';
+        }
+        
+        localStorage.setItem('learningProgress', JSON.stringify(progress));
+        
+        // Mostrar mensaje de finalización
+        showCompletionMessage();
+        // updateNextButtonState(); // COMENTADO: navegación libre
+        
+        // Notificar éxito
+        showToast('🎉 ¡Tutorial completado! Siguiente tutorial desbloqueado', 'success');
+    }
+}
+
+function showCompletionMessage() {
+    const completionMessage = document.getElementById('completionMessage');
+    if (completionMessage) {
+        completionMessage.classList.add('show');
+        
+        // Scroll suave hacia el mensaje
+        setTimeout(() => {
+            completionMessage.scrollIntoView({ 
+                behavior: 'smooth', 
+                block: 'center' 
+            });
+        }, 500);
+    }
+}
+
+function updateNextButtonState() {
+    // COMENTADO: Se eliminó el bloqueo para permitir navegación libre
+    /*
+    const nextBtn = document.getElementById('nextTutorialBtn');
+    const progress = JSON.parse(localStorage.getItem('learningProgress') || '{}');
+    
+    if (nextBtn) {
+        if (progress.php_poo === 'completed') {
+            nextBtn.classList.remove('disabled');
+            nextBtn.style.opacity = '1';
+            nextBtn.style.pointerEvents = 'auto';
+            
+            // Añadir efecto de pulso
+            nextBtn.classList.add('pulse-animation');
+        } else {
+            nextBtn.classList.add('disabled');
+            nextBtn.style.opacity = '0.5';
+            nextBtn.style.pointerEvents = 'none';
+            nextBtn.title = 'Completa el proyecto final para desbloquear';
+        }
+    }
+    */
+}
+
+function goToNextTutorial() {
+    const progress = JSON.parse(localStorage.getItem('learningProgress') || '{}');
+    
+    if (progress.php_poo === 'completed') {
+        window.location.href = 'javascript.html';
+    } else {
+        showToast('⚠️ Completa el proyecto final primero', 'warning');
+    }
+}
+
+// Manejar clic en botón de siguiente tutorial
+// COMENTADO: Se eliminó el bloqueo para permitir navegación libre
+/*
+document.addEventListener('click', function(e) {
+    if (e.target.closest('#nextTutorialBtn')) {
+        e.preventDefault();
+        const progress = JSON.parse(localStorage.getItem('learningProgress') || '{}');
+        
+        if (progress.php_poo === 'completed') {
+            window.location.href = 'javascript.html';
+        } else {
+            showToast('⚠️ Completa el proyecto final para continuar', 'warning');
+            
+            // Scroll hacia el proyecto final
+            const projectSection = document.getElementById('proyecto-final');
+            if (projectSection) {
+                projectSection.scrollIntoView({ 
+                    behavior: 'smooth', 
+                    block: 'start' 
+                });
+            }
+        }
+    }
+});
+*/
+
+// Manejar botón de scroll to top
+function updateScrollToTopButton() {
+    const scrollToTopBtn = document.getElementById('scrollToTop');
+    
+    window.addEventListener('scroll', () => {
+        if (window.pageYOffset > 300) {
+            scrollToTopBtn.classList.add('visible');
+        } else {
+            scrollToTopBtn.classList.remove('visible');
+        }
+    });
+}
+
+// Scroll to top function
+function scrollToTop() {
+    window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+    });
+}
+
+// Mostrar toast notification
+function showToast(message, type = 'success') {
+    // Crear elemento toast
+    const toast = document.createElement('div');
+    toast.className = `toast ${type}`;
+    toast.textContent = message;
+    
+    // Agregar al DOM
+    document.body.appendChild(toast);
+    
+    // Mostrar con animación
+    setTimeout(() => {
+        toast.classList.add('show');
+    }, 100);
+    
+    // Ocultar después de 3 segundos
+    setTimeout(() => {
+        toast.classList.remove('show');
+        setTimeout(() => {
+            document.body.removeChild(toast);
+        }, 300);
+    }, 3000);
+}
+
+// Inicializar tooltips
+function initializeTooltips() {
+    const codeElements = document.querySelectorAll('code');
+    codeElements.forEach(el => {
+        el.addEventListener('mouseenter', function() {
+            this.style.transform = 'scale(1.05)';
+        });
+        
+        el.addEventListener('mouseleave', function() {
+            this.style.transform = 'scale(1)';
+        });
+    });
+}
+
+// Funciones para ejercicios interactivos mejoradas
+function showHint(exerciseId) {
+    const hint = document.getElementById('hint-' + exerciseId);
+    if (hint.style.display === 'none' || hint.style.display === '') {
+        hint.style.display = 'block';
+        hint.classList.add('show');
+        showToast('💭 Pista mostrada', 'info');
+    } else {
+        hint.style.display = 'none';
+        hint.classList.remove('show');
+    }
+}
+
+function showSolution(exerciseId) {
+    const solution = document.getElementById('solution-' + exerciseId);
+    if (solution.style.display === 'none' || solution.style.display === '') {
+        solution.style.display = 'block';
+        solution.classList.add('show');
+        showToast('💡 Solución mostrada', 'success');
+    } else {
+        solution.style.display = 'none';
+        solution.classList.remove('show');
+    }
+}
+
+function checkSyntax(exerciseId) {
+    const textarea = document.getElementById(exerciseId);
+    const code = textarea.value.trim();
+    
+    if (code === '') {
+        showToast('⚠️ Por favor, escribe algún código primero', 'warning');
+        return;
+    }
+    
+    // Verificaciones básicas de sintaxis PHP
+    let errors = [];
+    
+    if (!code.includes('<?php')) {
+        errors.push('• Falta la etiqueta de apertura PHP <?php');
+    }
+    
+    if (!code.includes('class ')) {
+        errors.push('• No se encontró la definición de una clase');
+    }
+    
+    // Contar llaves
+    const openBraces = (code.match(/{/g) || []).length;
+    const closeBraces = (code.match(/}/g) || []).length;
+    
+    if (openBraces !== closeBraces) {
+        errors.push('• Las llaves no están balanceadas');
+    }
+    
+    if (errors.length === 0) {
+        showToast('✅ ¡Código válido!', 'success');
+        textarea.style.borderColor = '#28a745';
+        textarea.style.boxShadow = '0 0 0 3px rgba(40, 167, 69, 0.2)';
+        
+        setTimeout(() => {
+            textarea.style.borderColor = '#dee2e6';
+            textarea.style.boxShadow = 'none';
+        }, 3000);
+    } else {
+        showToast('❌ Errores encontrados', 'error');
+        textarea.style.borderColor = '#dc3545';
+        textarea.style.boxShadow = '0 0 0 3px rgba(220, 53, 69, 0.2)';
+        
+        setTimeout(() => {
+            alert('🔍 Errores encontrados:\n\n' + errors.join('\n'));
+        }, 500);
+        
+        setTimeout(() => {
+            textarea.style.borderColor = '#dee2e6';
+            textarea.style.boxShadow = 'none';
+        }, 3000);
+    }
+}
+
+function selectOption(element, isCorrect) {
+    // Remover selección anterior
+    const options = element.parentNode.querySelectorAll('.option');
+    options.forEach(opt => opt.classList.remove('selected', 'correct', 'incorrect'));
+    
+    // Marcar la opción seleccionada
+    element.classList.add('selected');
+    
+    // Agregar efecto de vibración sutil
+    element.style.animation = 'pulse 0.3s ease';
+    
+    // Mostrar feedback después de un breve delay
+    setTimeout(() => {
+        options.forEach(opt => {
+            const optIsCorrect = opt.onclick.toString().includes('true');
+            opt.classList.add(optIsCorrect ? 'correct' : 'incorrect');
+        });
+        
+        // Mostrar mensaje de feedback
+        const correctFeedback = element.parentNode.querySelector('.feedback.correct');
+        const incorrectFeedback = element.parentNode.querySelector('.feedback.incorrect');
+        
+        if (isCorrect) {
+            correctFeedback.style.display = 'block';
+            correctFeedback.classList.add('show');
+            incorrectFeedback.style.display = 'none';
+            showToast('🎉 ¡Respuesta correcta!', 'success');
+        } else {
+            correctFeedback.style.display = 'none';
+            incorrectFeedback.style.display = 'block';
+            incorrectFeedback.classList.add('show');
+            showToast('❌ Respuesta incorrecta', 'error');
+        }
+    }, 500);
+}
+
+// Función para copiar código al portapapeles
+function copyCode(codeElement) {
+    const code = codeElement.textContent;
+    
+    navigator.clipboard.writeText(code).then(() => {
+        showToast('📋 Código copiado al portapapeles', 'success');
+    }).catch(() => {
+        showToast('❌ Error al copiar código', 'error');
+    });
+}
+</script>
+
+<div class="bottom-navigation">
+    <h3>🧭 Navegar por el Manual</h3>
+    <div class="bottom-nav-links">
+        <a href="index.html" class="nav-link">🏠 Inicio</a>
+        <a href="html.html" class="nav-link">📄 HTML</a>
+        <a href="php.html" class="nav-link">🐘 PHP</a>
+        <a href="php_poo.html" class="nav-link active">� POO con PHP</a>
+        <a href="javascript.html" class="nav-link">⚡ JavaScript</a>
+        <a href="xml.html" class="nav-link">📋 XML</a>
+        <a href="ajax.html" class="nav-link">🔄 AJAX</a>
+        <a href="servicios.html" class="nav-link">🌐 Servicios Web</a>
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,2095 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutorial Interactivo de PHP - Básico a MySQL</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.95);
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .header h1 {
+            color: #4c51bf;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            color: #666;
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .nav-btn {
+            background: linear-gradient(45deg, #4f46e5, #7c3aed);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(79, 70, 229, 0.3);
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(79, 70, 229, 0.4);
+        }
+
+        .nav-btn.active {
+            background: linear-gradient(45deg, #059669, #10b981);
+        }
+
+        .section {
+            display: none;
+            background: rgba(255, 255, 255, 0.95);
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .section.active {
+            display: block;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section h2 {
+            color: #4c51bf;
+            border-bottom: 3px solid #4f46e5;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            font-size: 2rem;
+        }
+
+        .subsection {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: linear-gradient(135deg, #f8fafc, #e2e8f0);
+            border-radius: 15px;
+            border-left: 5px solid #4f46e5;
+        }
+
+        .subsection h3 {
+            color: #2d3748;
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+
+        .code-block {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.3);
+            white-space: pre-wrap;
+            line-height: 1.6;
+            font-size: 14px;
+            border: 1px solid #4a5568;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .code-block::before {
+            content: "PHP";
+            display: block;
+            color: #4f46e5;
+            font-weight: bold;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+            padding: 5px 10px;
+            background: rgba(79, 70, 229, 0.1);
+            border-radius: 4px;
+            width: fit-content;
+        }
+
+        .output {
+            background: #f0fff4;
+            border: 2px solid #68d391;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+            font-family: monospace;
+            line-height: 1.5;
+            white-space: pre-wrap;
+        }
+
+        .output.hidden {
+            display: none;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .output.success {
+            background-color: #f0fff4;
+            border-color: #68d391;
+            color: #1a365d;
+        }
+
+        .output.error {
+            background-color: #fed7d7;
+            border-color: #fc8181;
+            color: #822727;
+        }
+
+        .output.warning {
+            background-color: #fefcbf;
+            border-color: #f6e05e;
+            color: #744210;
+        }
+
+        /* Mejoras adicionales para la legibilidad */
+        .code-block {
+            position: relative;
+        }
+
+        .code-block pre {
+            margin: 0;
+            padding: 0;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        /* Mejorar el foco en los textarea */
+        .textarea-field:focus {
+            outline: none;
+            border-color: #4f46e5;
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+            background: #ffffff;
+        }
+
+        .exercise {
+            background: linear-gradient(135deg, #fef5e7, #fed7aa);
+            border: 2px solid #f59e0b;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+
+        .exercise h4 {
+            color: #92400e;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        .btn {
+            background: linear-gradient(45deg, #10b981, #059669);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin: 5px;
+        }
+
+        .btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(45deg, #6b7280, #4b5563);
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #d1d5db;
+            border-radius: 8px;
+            margin: 10px 0;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: #4f46e5;
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+        }
+
+        .textarea-field {
+            width: 100%;
+            min-height: 120px;
+            padding: 15px;
+            border: 2px solid #d1d5db;
+            border-radius: 8px;
+            margin: 10px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            resize: vertical;
+            line-height: 1.6;
+            background: #f8fafc;
+            color: #2d3748;
+            white-space: pre-wrap;
+            tab-size: 4;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e5e7eb;
+            border-radius: 4px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(45deg, #10b981, #059669);
+            border-radius: 4px;
+            transition: width 0.3s ease;
+            width: 0%;
+        }
+
+        .tooltip {
+            position: relative;
+            display: inline-block;
+            cursor: help;
+            color: #4f46e5;
+            font-weight: bold;
+        }
+
+        .tooltip:hover::after {
+            content: attr(data-tooltip);
+            position: absolute;
+            bottom: 125%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #1f2937;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 6px;
+            white-space: nowrap;
+            z-index: 1000;
+            font-size: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, #a78bfa 0%, #c084fc 100%);
+            color: white;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .navigation {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .nav-btn {
+                width: 200px;
+            }
+        }
+
+        /* Tutorial Navigation Styles */
+        .tutorial-nav-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding: 15px 0;
+        }
+
+        .back-to-home-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 0.9em;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .back-to-home-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+            background: linear-gradient(135deg, #5a67d8 0%, #6b46c1 100%);
+        }
+
+        .tutorial-info {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .tutorial-badge {
+            background: rgba(76, 81, 191, 0.2);
+            color: #4c51bf;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.8em;
+            font-weight: 600;
+        }
+
+        .tutorial-level {
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.8em;
+            font-weight: 600;
+        }
+
+        /* Tutorial Navigation Bottom */
+        .tutorial-nav-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 40px;
+            padding: 25px;
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(79, 70, 229, 0.3);
+        }
+
+        .nav-btn-group {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .tutorial-nav-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .tutorial-nav-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            border-color: rgba(255, 255, 255, 0.6);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 255, 255, 0.2);
+        }
+
+        .tutorial-nav-btn.primary {
+            background: linear-gradient(135deg, #4ecdc4 0%, #44a08d 100%);
+            border-color: #4ecdc4;
+        }
+
+        .tutorial-nav-btn.primary:hover {
+            background: linear-gradient(135deg, #3bb3af 0%, #3a8d7a 100%);
+            box-shadow: 0 6px 20px rgba(78, 205, 196, 0.4);
+        }
+
+        .completion-message {
+            text-align: center;
+            color: white;
+            font-size: 1.1em;
+        }
+
+        .completion-icon {
+            font-size: 2em;
+            margin-bottom: 10px;
+            display: block;
+        }
+        
+        .bottom-navigation {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            padding: 20px;
+            text-align: center;
+            margin-top: 40px;
+            border-radius: 15px;
+        }
+
+        .bottom-navigation h3 {
+            color: white;
+            margin-bottom: 15px;
+        }
+
+        .bottom-nav-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .bottom-nav-links .nav-link {
+            background: rgba(255,255,255,0.1);
+            border: 2px solid rgba(255,255,255,0.2);
+            color: white;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .bottom-nav-links .nav-link:hover {
+            background: rgba(255,255,255,0.2);
+            border-color: rgba(255,255,255,0.4);
+            transform: translateY(-2px);
+        }
+
+        .bottom-nav-links .nav-link.active {
+            background: rgba(255,255,255,0.3);
+            border-color: rgba(255,255,255,0.5);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="tutorial-nav-top">
+                <a href="index.html" class="back-to-home-btn" title="Volver al menú principal">
+                    <span>🏠</span>
+                    <span>Menú Principal</span>
+                </a>
+                <div class="tutorial-info">
+                    <span class="tutorial-badge">Tutorial 2/7</span>
+                    <span class="tutorial-level">Principiante</span>
+                </div>
+            </div>
+            
+            <h1>Tutorial Interactivo de PHP</h1>
+            <p>Desde sintaxis básica hasta conexión con MySQL</p>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressBar"></div>
+            </div>
+        </div>
+
+        <div class="navigation">
+            <button class="nav-btn active" onclick="showSection('intro')">Introducción</button>
+            <button class="nav-btn" onclick="showSection('sintaxis')">Sintaxis Básica</button>
+            <button class="nav-btn" onclick="showSection('variables')">Variables</button>
+            <button class="nav-btn" onclick="showSection('operadores')">Operadores</button>
+            <button class="nav-btn" onclick="showSection('estructuras')">Estructuras de Control</button>
+            <button class="nav-btn" onclick="showSection('funciones')">Funciones</button>
+            <button class="nav-btn" onclick="showSection('arrays')">Arrays</button>
+            <button class="nav-btn" onclick="showSection('oop')">POO</button>
+            <button class="nav-btn" onclick="showSection('mysql')">MySQL</button>
+        </div>
+
+        <!-- Sección Introducción -->
+        <div id="intro" class="section active">
+            <h2>Introducción a PHP</h2>
+            
+            <div class="subsection">
+                <h3>¿Qué es PHP?</h3>
+                <p><span class="highlight">PHP</span> (PHP: Hypertext Preprocessor) es un lenguaje de programación de código abierto especialmente adecuado para desarrollo web y que puede ser incrustado en HTML.</p>
+                <p>PHP es un lenguaje interpretado, lo que significa que el código se ejecuta en el servidor antes de enviar la página al navegador del usuario.</p>
+                <div class="grid">
+                    <div class="card">
+                        <h4>Características principales</h4>
+                        <ul>
+                            <li>Lenguaje interpretado</li>
+                            <li>Multiplataforma</li>
+                            <li>Código abierto</li>
+                            <li>Sintaxis similar a C y Perl</li>
+                            <li>Gran comunidad</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="card">
+                        <h4> Ventajas</h4>
+                        <ul>
+                            <li>Fácil de aprender</li>
+                            <li>Amplia documentación</li>
+                            <li>Soporte para múltiples bases de datos</li>
+                            <li>Hosting económico</li>
+                            <li>Desarrollo rápido</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="subsection">
+                <h3>Tu primer script PHP</h3>
+                <div class="code-block">
+&lt;?php
+echo "Hola, mundo!";
+?&gt;
+                </div>
+                <div class="output">
+                    Salida: Hola, mundo!
+                </div>
+            </div>
+
+            <div class="exercise">
+                <h4>Ejercicio 1: Personaliza tu saludo</h4>
+                <p>Modifica el código para mostrar tu nombre:</p>
+                <textarea class="textarea-field" id="ejercicio1" placeholder="Escribe tu código PHP aquí...">&lt;?php
+echo "Hola, [tu nombre]!";
+?&gt;</textarea>
+                <br>
+                <button class="btn" onclick="ejecutarEjercicio1()">Ejecutar</button>
+                <div id="resultado1" class="output hidden"></div>
+            </div>
+        </div>
+
+        <!-- Sección Sintaxis Básica -->
+        <div id="sintaxis" class="section">
+            <h2>Sintaxis Básica</h2>
+            <div class="subsection">
+                <h3>Archivo PHP</h3>
+                <p>Los archivos PHP tienen la extensión <code>.php</code> y pueden contener código HTML, CSS y JavaScript junto con código PHP.</p>
+                <p>Ejemplo de un archivo PHP:</p>
+                <div class="code-block">
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;Mi página PHP&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;&lt;?php echo "Bienvenido a PHP"; ?&gt;&lt;/h1&gt;
+    &lt;p&gt;Fecha actual: &lt;?= date('Y-m-d') ?&gt;&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+                </div>
+            </div>
+
+            <div class="subsection">
+                <h3>Etiquetas PHP</h3>
+                <p>PHP se ejecuta en el servidor y el código debe estar entre etiquetas especiales:</p>
+
+                <div class="code-block">
+&lt;?php
+// Código PHP aquí
+?&gt;
+
+// Etiqueta corta (no recomendada)
+&lt;? echo "Hola"; ?&gt;
+
+// Para una línea
+&lt;?= "Hola mundo" ?&gt;
+                </div>
+            </div>
+
+            <div class="subsection">
+                <h3>Comentarios</h3>
+                <div class="code-block">
+&lt;?php
+// Comentario de una línea
+
+# También comentario de una línea
+
+/*
+   Comentario
+   de múltiples
+   líneas
+*/
+
+echo "Hola"; // Comentario al final de línea
+?&gt;
+                </div>
+            </div>
+
+            <div class="subsection">
+                <h3>Sensibilidad a mayúsculas y minúsculas</h3>
+                <div class="code-block">
+&lt;?php
+// Las palabras clave NO son sensibles
+ECHO "Hola ";
+echo "mundo ";
+EcHo "PHP";
+
+// Las variables SÍ son sensibles
+$nombre = "Juan";
+$NOMBRE = "Pedro";
+echo $nombre; // Juan
+echo $NOMBRE; // Pedro
+?&gt;
+                </div>
+            </div>
+
+            <div class="exercise">
+                <h4>🏆 Ejercicio 2: Practicando comentarios</h4>
+                <p>Agrega comentarios explicativos al siguiente código:</p>
+                <textarea class="textarea-field" id="ejercicio2">&lt;?php
+$edad = 25;
+$nombre = "María";
+echo "Hola, mi nombre es " . $nombre;
+echo " y tengo " . $edad . " años";
+?&gt;</textarea>
+                <button class="btn" onclick="ejecutarEjercicio2()">Verificar</button>
+                <div id="resultado2" class="output hidden"></div>
+            </div>
+        </div>
+
+        <!-- Sección Variables -->
+        <div id="variables" class="section">
+            <h2>📊 Variables y Tipos de Datos</h2>
+            
+            <div class="subsection">
+                <h3>Declaración de Variables</h3>
+                <p>En PHP, las variables se declaran con el símbolo <span class="tooltip" data-tooltip="Todas las variables en PHP empiezan con $">$</span>:</p>
+                
+                <div class="code-block">
+&lt;?php
+$nombre = "Juan";           // String
+$edad = 25;                 // Integer
+$altura = 1.75;             // Float
+$esEstudiante = true;       // Boolean
+$cursos = array();          // Array
+$objeto = null;             // NULL
+?&gt;
+                </div>
+            </div>
+
+            <div class="subsection">
+                <h3>Tipos de Datos</h3>
+                <div class="grid">
+                    <div class="card">
+                        <h4>Escalares</h4>
+                        <ul>
+                            <li><strong>String:</strong> Cadenas de texto</li>
+                            <li><strong>Integer:</strong> Números enteros</li>
+                            <li><strong>Float:</strong> Números decimales</li>
+                            <li><strong>Boolean:</strong> true/false</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="card">
+                        <h4>Compuestos</h4>
+                        <ul>
+                            <li><strong>Array:</strong> Colección de valores</li>
+                            <li><strong>Object:</strong> Instancia de una clase</li>
+                            <li><strong>Callable:</strong> Función callback</li>
+                            <li><strong>Iterable:</strong> Array u objeto</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="code-block">
+&lt;?php
+// Strings
+$texto1 = "Hola mundo";
+$texto2 = 'Comillas simples';
+$texto3 = "Mi nombre es $nombre"; // Interpolación
+
+// Números
+$entero = 42;
+$decimal = 3.14159;
+$cientifico = 1.2e3; // 1200
+
+// Boolean
+$verdadero = true;
+$falso = false;
+
+// Verificar tipo
+echo gettype($entero); // integer
+var_dump($decimal);    // float(3.14159)
+?&gt;
+                </div>
+            </div>
+
+            <div class="subsection">
+                <h3>Constantes</h3>
+                <div class="code-block">
+&lt;?php
+// Definir constantes
+define("PI", 3.14159);
+define("SITIO_NOMBRE", "Mi Web");
+
+// Constantes mágicas
+echo __FILE__;     // Nombre del archivo
+echo __LINE__;     // Número de línea
+echo __DIR__;      // Directorio del archivo
+
+// Usar constantes
+echo PI * 2;
+echo SITIO_NOMBRE;
+?&gt;
+                </div>
+            </div>
+
+            <div class="exercise">
+                <h4>🏆 Ejercicio 3: Calculadora de IMC</h4>
+                <p>Crea variables para peso y altura, y calcula el IMC:</p>
+                <textarea class="textarea-field" id="ejercicio3" placeholder="Calcula: IMC = peso / (altura * altura)">&lt;?php
+// Tu código aquí
+$peso = 70;
+$altura = 1.75;
+?&gt;</textarea>
+                <button class="btn" onclick="ejecutarEjercicio3()">Calcular IMC</button>
+                <div id="resultado3" class="output hidden"></div>
+            </div>
+        </div>
+
+        <!-- Sección Operadores -->
+        <div id="operadores" class="section">
+            <h2>⚙️ Operadores</h2>
+            
+            <div class="subsection">
+                <h3>Operadores Aritméticos</h3>
+                <div class="code-block">
+&lt;?php
+$a = 10;
+$b = 3;
+
+echo $a + $b;  // 13 (suma)
+echo $a - $b;  // 7  (resta)
+echo $a * $b;  // 30 (multiplicación)
+echo $a / $b;  // 3.33... (división)
+echo $a % $b;  // 1  (módulo)
+echo $a ** $b; // 1000 (exponencial)
+?&gt;
+                </div>
+            </div>
+
+            <div class="subsection">
+                <h3>Operadores de Asignación</h3>
+                <div class="code-block">
+&lt;?php
+$x = 10;
+$x += 5;  // $x = $x + 5  (15)
+$x -= 3;  // $x = $x - 3  (12)
+$x *= 2;  // $x = $x * 2  (24)
+$x /= 4;  // $x = $x / 4  (6)
+$x %= 4;  // $x = $x % 4  (2)
+
+// Concatenación
+$nombre = "Juan";
+$nombre .= " Pérez"; // "Juan Pérez"
+?&gt;
+                </div>
+            </div>
+
+            <div class="subsection">
+                <h3>Operadores de Comparación</h3>
+                <div class="code-block">
+&lt;?php
+$a = 5;
+$b = "5";
+
+var_dump($a == $b);  // true  (igual valor)
+var_dump($a === $b); // false (igual valor y tipo)
+var_dump($a != $b);  // false (diferente valor)
+var_dump($a !== $b); // true  (diferente valor o tipo)
+var_dump($a > 3);    // true  (mayor que)
+var_dump($a < 10);   // true  (menor que)
+var_dump($a >= 5);   // true  (mayor o igual)
+var_dump($a <= 5);   // true  (menor o igual)
+?&gt;
+                </div>
+            </div>
+
+            <div class="subsection">
+                <h3>Operadores Lógicos</h3>
+                <div class="code-block">
+&lt;?php
+$a = true;
+$b = false;
+
+var_dump($a && $b);  // false (AND)
+var_dump($a || $b);  // true  (OR)
+var_dump(!$a);       // false (NOT)
+var_dump($a and $b); // false (AND - menor precedencia)
+var_dump($a or $b);  // true  (OR - menor precedencia)
+var_dump($a xor $b); // true  (XOR)
+?&gt;
+                </div>
+            </div>
+
+            <div class="exercise">
+                <h4>🏆 Ejercicio 4: Sistema de descuentos</h4>
+                <p>Crea un sistema que aplique descuentos según el monto de compra:</p>
+                <textarea class="textarea-field" id="ejercicio4">&lt;?php
+$compra = 150;
+$descuento = 0;
+
+// Si compra >= 100, descuento del 10%
+// Si compra >= 200, descuento del 15%
+// Si compra >= 500, descuento del 20%
+
+// Tu código aquí
+
+echo "Compra: $" . $compra;
+echo "Descuento: " . ($descuento * 100) . "%";
+echo "Total: $" . ($compra * (1 - $descuento));
+?&gt;</textarea>
+                <button class="btn" onclick="ejecutarEjercicio4()">Calcular Descuento</button>
+                <div id="resultado4" class="output hidden"></div>
+            </div>
+        </div>
+
+        <!-- Sección Estructuras de Control -->
+        <div id="estructuras" class="section">
+            <h2>🔧 Estructuras de Control</h2>
+            
+            <div class="subsection">
+                <h3>Condicionales - if/else</h3>
+                <div class="code-block">
+&lt;?php
+$edad = 18;
+
+if ($edad >= 18) {
+    echo "Eres mayor de edad";
+} elseif ($edad >= 13) {
+    echo "Eres adolescente";
+} else {
+    echo "Eres menor de edad";
+}
+
+// Operador ternario
+$mensaje = ($edad >= 18) ? "Mayor" : "Menor";
+echo $mensaje;
+?&gt;
+                </div>
+            </div>
+
+            <div class="subsection">
+                <h3>Switch</h3>
+                <div class="code-block">
+&lt;?php
+$dia = "lunes";
+
+switch ($dia) {
+    case "lunes":
+        echo "Inicio de semana";
+        break;
+    case "martes":
+    case "miércoles":
+    case "jueves":
+        echo "Día laboral";
+        break;
+    case "viernes":
+        echo "¡Ya es viernes!";
+        break;
+    case "sábado":
+    case "domingo":
+        echo "Fin de semana";
+        break;
+    default:
+        echo "Día no válido";
+}
+?&gt;
+                </div>
+            </div>
+
+            <div class="subsection">
+                <h3>Bucles</h3>
+                <div class="code-block">
+&lt;?php
+// For
+for ($i = 1; $i <= 5; $i++) {
+    echo "Número: $i\n";
+}
+
+// While
+$contador = 1;
+while ($contador <= 3) {
+    echo "Iteración: $contador\n";
+    $contador++;
+}
+
+// Do-while
+$numero = 1;
+do {
+    echo "Valor: $numero\n";
+    $numero++;
+} while ($numero <= 2);
+
+// Foreach (para arrays)
+$frutas = ["manzana", "pera", "uva"];
+foreach ($frutas as $fruta) {
+    echo "Fruta: $fruta\n";
+}
+
+// Foreach con índice
+foreach ($frutas as $indice => $fruta) {
+    echo "$indice: $fruta\n";
+}
+?&gt;
+                </div>
+            </div>
+
+            <div class="subsection">
+                <h3>Control de Flujo</h3>
+                <div class="code-block">
+&lt;?php
+// Break y Continue
+for ($i = 1; $i <= 10; $i++) {
+    if ($i == 5) {
+        continue; // Salta esta iteración
+    }
+    if ($i == 8) {
+        break; // Sale del bucle
+    }
+    echo $i . " ";
+}
+
+// Return en funciones
+function verificarEdad($edad) {
+    if ($edad < 0) {
+        return "Edad inválida";
+    }
+    return $edad >= 18 ? "Mayor" : "Menor";
+}
+?&gt;
+                </div>
+            </div>
+
+            <div class="exercise">
+                <h4>🏆 Ejercicio 5: Tabla de multiplicar</h4>
+                <p>Crea una tabla de multiplicar del 1 al 10 para un número dado:</p>
+                <input type="number" id="numeroTabla" class="input-field" placeholder="Ingresa un número" value="7">
+                <textarea class="textarea-field" id="ejercicio5">&lt;?php
+$numero = 7; // Cambiar por el número ingresado
+
+// Tu código aquí para generar la tabla
+?&gt;</textarea>
+                <button class="btn" onclick="ejecutarEjercicio5()">Generar Tabla</button>
+                <div id="resultado5" class="output hidden"></div>
+            </div>
+        </div>
+
+        <!-- Sección Funciones -->
+        <div id="funciones" class="section">
+            <h2>🔧 Funciones</h2>
+            
+            <div class="subsection">
+                <h3>Definición de Funciones</h3>
+                <div class="code-block">
+&lt;?php
+// Función básica
+function saludar() {
+    echo "¡Hola mundo!";
+}
+
+// Función con parámetros
+function saludarPersona($nombre) {
+    echo "¡Hola, $nombre!";
+}
+
+// Función con parámetros por defecto
+function saludarConTitulo($nombre, $titulo = "Sr./Sra.") {
+    echo "¡Hola, $titulo $nombre!";
+}
+
+// Función que retorna valor
+function sumar($a, $b) {
+    return $a + $b;
+}
+
+// Llamar funciones
+saludar();
+saludarPersona("María");
+saludarConTitulo("Juan", "Dr.");
+$resultado = sumar(5, 3);
+echo $resultado; // 8
+?&gt;
+                </div>
+            </div>
+
+            <div class="subsection">
+                <h3>Parámetros Avanzados</h3>
+                <div class="code-block">
+&lt;?php
+// Parámetros por referencia
+function incrementar(&$numero) {
+    $numero++;
+}
+
+$valor = 5;
+incrementar($valor);
+echo $valor; // 6
+
+// Número variable de argumentos
+function sumarTodos(...$numeros) {
+    $suma = 0;
+    foreach ($numeros as $numero) {
+        $suma += $numero;
+    }
+    return $suma;
+}
+
+echo sumarTodos(1, 2, 3, 4, 5); // 15
+
+// Tipos de parámetros (PHP 7+)
+function dividir(float $a, float $b): float {
+    if ($b == 0) {
+        throw new Exception("División por cero");
+    }
+    return $a / $b;
+}
+?&gt;
+                </div>
+            </div>
+
+            <div class="subsection">
+                <h3>Funciones Anónimas (Closures)</h3>
+                <div class="code-block">
+&lt;?php
+// Función anónima
+$multiplicar = function($a, $b) {
+    return $a * $b;
+};
+
+echo $multiplicar(4, 5); // 20
+
+// Closure con variables del ámbito padre
+$factor = 10;
+$multiplicarPorFactor = function($numero) use ($factor) {
+    return $numero * $factor;
+};
+
+echo $multiplicarPorFactor(3); // 30
+
+// Arrow functions (PHP 7.4+)
+$cuadrado = fn($x) => $x * $x;
+echo $cuadrado(4); // 16
+?&gt;
+                </div>
+            </div>
+
+            <div class="subsection">
+                <h3>Funciones Útiles Integradas</h3>
+                <div class="code-block">
+&lt;?php
+// Strings
+$texto = "Hola Mundo";
+echo strtoupper($texto);    // HOLA MUNDO
+echo strtolower($texto);    // hola mundo
+echo strlen($texto);        // 10
+echo substr($texto, 0, 4);  // Hola
+echo str_replace("Mundo", "PHP", $texto); // Hola PHP
+
+// Números
+echo abs(-5);        // 5
+echo round(3.7);     // 4
+echo ceil(3.2);      // 4
+echo floor(3.8);     // 3
+echo max(1, 5, 3);   // 5
+echo min(1, 5, 3);   // 1
+
+// Arrays
+$numeros = [3, 1, 4, 1, 5];
+echo count($numeros);           // 5
+sort($numeros);                 // Ordena el array
+print_r($numeros);              // [1, 1, 3, 4, 5]
+?&gt;
+                </div>
+            </div>
+
+            <div class="exercise">
+                <h4>🏆 Ejercicio 6: Función personalizada</h4>
+                <p>Crea una función que reciba un nombre y una edad, y retorne un mensaje personalizado:</p>
+                <textarea class="textarea-field" id="ejercicio6">&lt;?php
+// Crea una función llamada "crearPerfil" que:
+// - Reciba $nombre y $edad como parámetros
+// - Si edad < 18, retorne "Hola [nombre], eres menor de edad"
+// - Si edad >= 18, retorne "Hola [nombre], eres mayor de edad"
+// - Prueba la función con diferentes valores
+
+// Tu código aquí
+
+?&gt;</textarea>
+                <button class="btn" onclick="ejecutarEjercicio6()">Probar Función</button>
+                <div id="resultado6" class="output hidden"></div>
+            </div>
+        </div>
+
+        <!-- Sección Arrays -->
+        <div id="arrays" class="section">
+            <h2>📊 Arrays</h2>
+            
+            <div class="subsection">
+                <h3>Arrays Indexados</h3>
+                <p>Los arrays indexados usan números como índices:</p>
+                <div class="code-block">
+&lt;?php
+// Crear arrays
+$frutas = array("manzana", "pera", "uva");
+$colores = ["rojo", "verde", "azul"]; // Sintaxis corta (PHP 5.4+)
+
+// Acceder a elementos
+echo $frutas[0]; // manzana
+echo $colores[1]; // verde
+
+// Agregar elementos
+$frutas[] = "naranja";           // Al final
+$frutas[10] = "kiwi";           // En índice específico
+array_push($colores, "amarillo"); // Al final
+
+// Mostrar array completo
+print_r($frutas);
+var_dump($colores);
+?&gt;
+                </div>
+            </div>
+
+            <div class="subsection">
+                <h3>Arrays Asociativos</h3>
+                <p>Los arrays asociativos usan nombres (claves) en lugar de números:</p>
+                <div class="code-block">
+&lt;?php
+// Crear array asociativo
+$persona = array(
+    "nombre" => "Juan",
+    "edad" => 25,
+    "ciudad" => "Madrid"
+);
+
+// Sintaxis alternativa
+$coche = [
+    "marca" => "Toyota",
+    "modelo" => "Corolla",
+    "año" => 2020
+];
+
+// Acceder a elementos
+echo $persona["nombre"]; // Juan
+echo $coche["marca"];    // Toyota
+
+// Agregar/modificar elementos
+$persona["email"] = "juan@email.com";
+$persona["edad"] = 26;
+
+// Recorrer array asociativo
+foreach ($persona as $clave => $valor) {
+    echo "$clave: $valor\n";
+}
+?&gt;
+                </div>
+            </div>
+
+            <div class="subsection">
+                <h3>Arrays Multidimensionales</h3>
+                <div class="code-block">
+&lt;?php
+// Array de arrays
+$estudiantes = [
+    ["nombre" => "Ana", "edad" => 20, "nota" => 8.5],
+    ["nombre" => "Luis", "edad" => 22, "nota" => 9.0],
+    ["nombre" => "María", "edad" => 21, "nota" => 7.5]
+];
+
+// Acceder a elementos
+echo $estudiantes[0]["nombre"]; // Ana
+echo $estudiantes[1]["nota"];   // 9.0
+
+// Recorrer array multidimensional
+foreach ($estudiantes as $estudiante) {
+    echo "Nombre: " . $estudiante["nombre"];
+    echo " - Nota: " . $estudiante["nota"] . "\n";
+}
+?&gt;
+                </div>
+            </div>
+
+            <div class="subsection">
+                <h3>Funciones útiles para Arrays</h3>
+                <div class="code-block">
+&lt;?php
+$numeros = [3, 1, 4, 1, 5, 9, 2, 6];
+
+// Información del array
+echo count($numeros);        // 8 (cantidad de elementos)
+echo sizeof($numeros);       // 8 (alias de count)
+
+// Búsqueda
+echo in_array(4, $numeros);  // true (si existe el valor)
+echo array_search(5, $numeros); // 4 (índice del valor)
+
+// Ordenamiento
+sort($numeros);              // Ordena ascendente
+rsort($numeros);             // Ordena descendente
+asort($numeros);             // Ordena manteniendo índices
+
+// Manipulación
+$primero = array_shift($numeros);   // Quita el primer elemento
+$ultimo = array_pop($numeros);      // Quita el último elemento
+array_unshift($numeros, 0);         // Agrega al inicio
+array_push($numeros, 10);           // Agrega al final
+
+// Dividir y unir
+$texto = "PHP,JavaScript,Python";
+$lenguajes = explode(",", $texto);  // Divide string en array
+$union = implode(" - ", $lenguajes); // Une array en string
+?&gt;
+                </div>
+            </div>
+
+            <div class="exercise">
+                <h4>🏆 Ejercicio 7: Gestión de estudiantes</h4>
+                <p>Crea un sistema para gestionar una lista de estudiantes con sus calificaciones:</p>
+                <textarea class="textarea-field" id="ejercicio7">&lt;?php
+// Crea un array con al menos 3 estudiantes, cada uno con:
+// - nombre, edad, y un array de calificaciones
+// Luego calcula y muestra:
+// - El promedio de cada estudiante
+// - El estudiante con mayor promedio
+// - La calificación más alta de todos
+
+$estudiantes = [
+    // Tu código aquí
+];
+
+// Código para procesar los datos
+
+?&gt;</textarea>
+                <button class="btn" onclick="ejecutarEjercicio7()">Procesar Estudiantes</button>
+                <div id="resultado7" class="output hidden"></div>
+            </div>
+        </div>
+
+        <!-- Sección POO -->
+        <div id="oop" class="section">
+            <h2>🏗️ Programación Orientada a Objetos (POO)</h2>
+            
+            <div class="subsection">
+                <h3>Introducción a la POO</h3>
+                <p>La POO es un paradigma de programación que organiza el código en <span class="highlight">clases</span> y <span class="highlight">objetos</span>.</p>
+                <div class="grid">
+                    <div class="card">
+                        <h4>Conceptos clave</h4>
+                        <ul>
+                            <li><strong>Clase:</strong> Plantilla o molde</li>
+                            <li><strong>Objeto:</strong> Instancia de una clase</li>
+                            <li><strong>Propiedades:</strong> Características</li>
+                            <li><strong>Métodos:</strong> Acciones</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="card">
+                        <h4>Ventajas</h4>
+                        <ul>
+                            <li>Reutilización de código</li>
+                            <li>Organización lógica</li>
+                            <li>Mantenimiento fácil</li>
+                            <li>Escalabilidad</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="subsection">
+                <h3>Clases y Objetos</h3>
+                <div class="code-block">
+&lt;?php
+// Definir una clase
+class Coche {
+    // Propiedades
+    public $marca;
+    public $color;
+    public $velocidad = 0;
+    
+    // Constructor
+    public function __construct($marca, $color) {
+        $this->marca = $marca;
+        $this->color = $color;
+    }
+    
+    // Métodos
+    public function acelerar($incremento) {
+        $this->velocidad += $incremento;
+        return "Velocidad actual: " . $this->velocidad . " km/h";
+    }
+    
+    public function frenar() {
+        $this->velocidad = 0;
+        return "El coche se ha detenido";
+    }
+    
+    public function obtenerInfo() {
+        return "Coche {$this->marca} de color {$this->color}";
+    }
+}
+
+// Crear objetos (instancias)
+$miCoche = new Coche("Toyota", "rojo");
+$tuCoche = new Coche("Honda", "azul");
+
+// Usar métodos
+echo $miCoche->obtenerInfo();     // Coche Toyota de color rojo
+echo $miCoche->acelerar(50);      // Velocidad actual: 50 km/h
+echo $miCoche->frenar();          // El coche se ha detenido
+
+// Acceder a propiedades
+echo $tuCoche->marca;             // Honda
+$tuCoche->color = "verde";        // Cambiar color
+?&gt;
+                </div>
+            </div>
+
+            <div class="subsection">
+                <h3>Herencia</h3>
+                <div class="code-block">
+&lt;?php
+// Clase padre
+class Vehiculo {
+    protected $marca;
+    protected $año;
+    
+    public function __construct($marca, $año) {
+        $this->marca = $marca;
+        $this->año = $año;
+    }
+    
+    public function obtenerInfo() {
+        return "Vehículo {$this->marca} del año {$this->año}";
+    }
+}
+
+// Clase hija
+class Motocicleta extends Vehiculo {
+    private $cilindrada;
+    
+    public function __construct($marca, $año, $cilindrada) {
+        parent::__construct($marca, $año); // Llamar constructor padre
+        $this->cilindrada = $cilindrada;
+    }
+    
+    public function obtenerInfo() {
+        return parent::obtenerInfo() . " con {$this->cilindrada}cc";
+    }
+    
+    public function hacerCaballito() {
+        return "¡Haciendo caballito con la {$this->marca}!";
+    }
+}
+
+$moto = new Motocicleta("Yamaha", 2022, 600);
+echo $moto->obtenerInfo();        // Vehículo Yamaha del año 2022 con 600cc
+echo $moto->hacerCaballito();     // ¡Haciendo caballito con la Yamaha!
+?&gt;
+                </div>
+            </div>
+
+            <div class="exercise">
+                <h4>🏆 Ejercicio 8: Sistema de empleados</h4>
+                <p>Crea un sistema de clases para gestionar empleados:</p>
+                <textarea class="textarea-field" id="ejercicio8">&lt;?php
+// Crea una clase "Empleado" con:
+// - Propiedades: nombre, salario, departamento
+// - Constructor para inicializar las propiedades
+// - Método calcularSalarioAnual()
+// - Método obtenerInfo()
+//
+// Luego crea una clase "Gerente" que herede de Empleado y agregue:
+// - Propiedad: bonus
+// - Método calcularSalarioConBonus()
+
+// Tu código aquí
+
+// Crear instancias y probar los métodos
+
+?&gt;</textarea>
+                <button class="btn" onclick="ejecutarEjercicio8()">Probar Sistema</button>
+                <div id="resultado8" class="output hidden"></div>
+            </div>
+        </div>
+
+        <!-- Sección MySQL -->
+        <div id="mysql" class="section">
+            <h2>🗄️ Conexión con MySQL</h2>
+            
+            <div class="subsection">
+                <h3>¿Qué es MySQL?</h3>
+                <p><span class="highlight">MySQL</span> es un sistema de gestión de bases de datos relacional muy popular. PHP tiene excelente integración con MySQL.</p>
+                <div class="grid">
+                    <div class="card">
+                        <h4>Características</h4>
+                        <ul>
+                            <li>Base de datos relacional</li>
+                            <li>Código abierto</li>
+                            <li>Alto rendimiento</li>
+                            <li>Ampliamente usado</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="card">
+                        <h4>Operaciones CRUD</h4>
+                        <ul>
+                            <li><strong>C</strong>reate - Crear</li>
+                            <li><strong>R</strong>ead - Leer</li>
+                            <li><strong>U</strong>pdate - Actualizar</li>
+                            <li><strong>D</strong>elete - Eliminar</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="subsection">
+                <h3>Conexión con PDO</h3>
+                <p>PDO (PHP Data Objects) es la forma moderna y segura de conectarse a bases de datos:</p>
+                <div class="code-block">
+&lt;?php
+// Configuración de conexión
+$host = 'localhost';
+$dbname = 'mi_base_datos';
+$username = 'usuario';
+$password = 'contraseña';
+
+try {
+    // Crear conexión
+    $pdo = new PDO("mysql:host=$host;dbname=$dbname;charset=utf8", $username, $password);
+    
+    // Configurar PDO para mostrar errores
+    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+    
+    echo "Conexión exitosa";
+    
+} catch(PDOException $e) {
+    echo "Error de conexión: " . $e->getMessage();
+}
+?&gt;
+                </div>
+            </div>
+
+            <div class="subsection">
+                <h3>Operaciones CRUD</h3>
+                <div class="code-block">
+&lt;?php
+// CREATE - Insertar datos
+$sql = "INSERT INTO usuarios (nombre, email, edad) VALUES (:nombre, :email, :edad)";
+$stmt = $pdo->prepare($sql);
+$stmt->execute([
+    ':nombre' => 'Juan Pérez',
+    ':email' => 'juan@email.com',
+    ':edad' => 25
+]);
+
+// READ - Leer datos
+$sql = "SELECT * FROM usuarios WHERE edad > :edad";
+$stmt = $pdo->prepare($sql);
+$stmt->execute([':edad' => 18]);
+$usuarios = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+foreach ($usuarios as $usuario) {
+    echo "Nombre: " . $usuario['nombre'] . "\n";
+}
+
+// UPDATE - Actualizar datos
+$sql = "UPDATE usuarios SET email = :email WHERE id = :id";
+$stmt = $pdo->prepare($sql);
+$stmt->execute([
+    ':email' => 'nuevo@email.com',
+    ':id' => 1
+]);
+
+// DELETE - Eliminar datos
+$sql = "DELETE FROM usuarios WHERE id = :id";
+$stmt = $pdo->prepare($sql);
+$stmt->execute([':id' => 1]);
+
+// Obtener número de filas afectadas
+echo "Filas afectadas: " . $stmt->rowCount();
+?&gt;
+                </div>
+            </div>
+
+            <div class="subsection">
+                <h3>Clase de Conexión Reutilizable</h3>
+                <div class="code-block">
+&lt;?php
+class Database {
+    private $host = 'localhost';
+    private $dbname = 'mi_base_datos';
+    private $username = 'usuario';
+    private $password = 'contraseña';
+    private $pdo;
+    
+    public function __construct() {
+        try {
+            $this->pdo = new PDO(
+                "mysql:host={$this->host};dbname={$this->dbname};charset=utf8",
+                $this->username,
+                $this->password
+            );
+            $this->pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+        } catch(PDOException $e) {
+            throw new Exception("Error de conexión: " . $e->getMessage());
+        }
+    }
+    
+    public function query($sql, $params = []) {
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->execute($params);
+        return $stmt;
+    }
+    
+    public function fetchAll($sql, $params = []) {
+        return $this->query($sql, $params)->fetchAll(PDO::FETCH_ASSOC);
+    }
+    
+    public function fetchOne($sql, $params = []) {
+        return $this->query($sql, $params)->fetch(PDO::FETCH_ASSOC);
+    }
+}
+
+// Uso de la clase
+$db = new Database();
+$usuarios = $db->fetchAll("SELECT * FROM usuarios WHERE activo = ?", [1]);
+?&gt;
+                </div>
+            </div>
+
+            <div class="exercise">
+                <h4>🏆 Ejercicio 9: Sistema de productos</h4>
+                <p>Diseña un sistema para gestionar productos en una base de datos:</p>
+                <textarea class="textarea-field" id="ejercicio9">&lt;?php
+// Escribe las consultas SQL y código PHP para:
+// 1. Crear una tabla 'productos' con campos: id, nombre, precio, categoria, stock
+// 2. Insertar 3 productos de ejemplo
+// 3. Mostrar todos los productos con stock > 0
+// 4. Actualizar el precio de un producto
+// 5. Eliminar productos con stock = 0
+
+// Ejemplo de estructura:
+/*
+CREATE TABLE productos (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    nombre VARCHAR(100) NOT NULL,
+    precio DECIMAL(10,2) NOT NULL,
+    categoria VARCHAR(50),
+    stock INT DEFAULT 0
+);
+*/
+
+// Tu código PHP aquí:
+
+?&gt;</textarea>
+                <button class="btn" onclick="ejecutarEjercicio9()">Simular Base de Datos</button>
+                <div id="resultado9" class="output hidden"></div>
+            </div>
+
+            <div class="subsection">
+                <h3>🎉 ¡Felicitaciones!</h3>
+                <div class="card">
+                    <h4>Has completado el tutorial de PHP</h4>
+                    <p>Ahora conoces:</p>
+                    <ul>
+                        <li>✅ Sintaxis básica de PHP</li>
+                        <li>✅ Variables y tipos de datos</li>
+                        <li>✅ Operadores y estructuras de control</li>
+                        <li>✅ Funciones personalizadas</li>
+                        <li>✅ Arrays y manipulación de datos</li>
+                        <li>✅ Programación orientada a objetos</li>
+                        <li>✅ Conexión y manejo de bases de datos</li>
+                    </ul>
+                    <p><strong>Próximos pasos:</strong> Practica creando proyectos web completos, explora frameworks como Laravel, y profundiza en temas avanzados como APIs y seguridad.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navegación inferior del tutorial -->
+        <div class="tutorial-nav-bottom">
+            <div class="nav-btn-group">
+                <a href="index.html" class="tutorial-nav-btn">
+                    <span>🏠</span>
+                    <span>Menú Principal</span>
+                </a>
+                <a href="html.html" class="tutorial-nav-btn">
+                    <span>⬅️</span>
+                    <span>Anterior: HTML</span>
+                </a>
+            </div>
+            
+            <div class="completion-message">
+                <span class="completion-icon">🐘</span>
+                <strong>¡Tutorial PHP Completado!</strong>
+                <p>Ahora puedes continuar con POO</p>
+            </div>
+            
+            <div class="nav-btn-group">
+                <a href="php_poo.html" class="tutorial-nav-btn primary" id="nextTutorialBtn">
+                    <span>Siguiente: POO</span>
+                    <span>🏛️</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Variables globales
+        let currentSection = 'intro';
+        let progress = 0;
+        const totalSections = 9;
+
+        // Función para mostrar secciones
+        function showSection(sectionId) {
+            // Ocultar todas las secciones
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // Mostrar la sección seleccionada
+            const targetSection = document.getElementById(sectionId);
+            if (targetSection) {
+                targetSection.classList.add('active');
+                currentSection = sectionId;
+            }
+
+            // Actualizar botones de navegación
+            const navButtons = document.querySelectorAll('.nav-btn');
+            navButtons.forEach(btn => {
+                btn.classList.remove('active');
+            });
+
+            // Marcar botón activo
+            const activeButton = Array.from(navButtons).find(btn => 
+                btn.onclick.toString().includes(`'${sectionId}'`)
+            );
+            if (activeButton) {
+                activeButton.classList.add('active');
+            }
+
+            // Actualizar barra de progreso
+            updateProgress();
+        }
+
+        // Actualizar barra de progreso
+        function updateProgress() {
+            const sectionOrder = ['intro', 'sintaxis', 'variables', 'operadores', 'estructuras', 'funciones', 'arrays', 'oop', 'mysql'];
+            const currentIndex = sectionOrder.indexOf(currentSection);
+            const progressPercent = ((currentIndex + 1) / totalSections) * 100;
+            
+            const progressBar = document.getElementById('progressBar');
+            if (progressBar) {
+                progressBar.style.width = progressPercent + '%';
+            }
+        }
+
+        // Funciones para los ejercicios
+        function ejecutarEjercicio1() {
+            const codigo = document.getElementById('ejercicio1').value;
+            const resultado = document.getElementById('resultado1');
+            
+            if (codigo.trim() === '') {
+                mostrarResultado(resultado, '❌ Por favor, escribe algo de código.', 'error');
+                return;
+            }
+
+            if (codigo.includes('echo') && codigo.includes('<?php')) {
+                if (codigo.includes('[tu nombre]')) {
+                    mostrarResultado(resultado, '⚠️ No olvides cambiar "[tu nombre]" por tu nombre real.', 'warning');
+                } else {
+                    mostrarResultado(resultado, '✅ ¡Excelente! Tu script PHP funciona correctamente.\nSalida simulada: ' + extraerTextoEcho(codigo), 'success');
+                }
+            } else {
+                mostrarResultado(resultado, '❌ Asegúrate de usar las etiquetas <?php y el comando echo.', 'error');
+            }
+        }
+
+        function ejecutarEjercicio2() {
+            const codigo = document.getElementById('ejercicio2').value;
+            const resultado = document.getElementById('resultado2');
+            
+            const comentarios = (codigo.match(/\/\//g) || []).length + (codigo.match(/\/\*[\s\S]*?\*\//g) || []).length;
+            
+            if (comentarios >= 2) {
+                mostrarResultado(resultado, '✅ ¡Bien hecho! Has agregado comentarios explicativos al código.', 'success');
+            } else {
+                mostrarResultado(resultado, '⚠️ Agrega más comentarios explicativos usando // o /* */', 'warning');
+            }
+        }
+
+        function ejecutarEjercicio3() {
+            const codigo = document.getElementById('ejercicio3').value;
+            const resultado = document.getElementById('resultado3');
+            
+            if (codigo.includes('$peso') && codigo.includes('$altura') && 
+                (codigo.includes('/') || codigo.includes('pow'))) {
+                
+                // Simular cálculo del IMC
+                const imc = 70 / (1.75 * 1.75);
+                mostrarResultado(resultado, `✅ ¡Perfecto! Cálculo de IMC implementado.\nIMC simulado: ${imc.toFixed(2)}\nInterpretación: ${interpretarIMC(imc)}`, 'success');
+            } else {
+                mostrarResultado(resultado, '❌ Asegúrate de usar las variables $peso y $altura, y la fórmula IMC = peso / (altura * altura)', 'error');
+            }
+        }
+
+        function ejecutarEjercicio4() {
+            const codigo = document.getElementById('ejercicio4').value;
+            const resultado = document.getElementById('resultado4');
+            
+            if (codigo.includes('if') && codigo.includes('>=')) {
+                mostrarResultado(resultado, '✅ ¡Excelente! Sistema de descuentos implementado.\nSimulación con compra de $150:\n- Compra: $150\n- Descuento: 10%\n- Total: $135', 'success');
+            } else {
+                mostrarResultado(resultado, '❌ Usa estructuras if/elseif para implementar los descuentos según el monto.', 'error');
+            }
+        }
+
+        function ejecutarEjercicio5() {
+            const codigo = document.getElementById('ejercicio5').value;
+            const numero = document.getElementById('numeroTabla').value || 7;
+            const resultado = document.getElementById('resultado5');
+            
+            if (codigo.includes('for') && codigo.includes('echo')) {
+                let tabla = `✅ ¡Excelente! Tabla del ${numero}:\n`;
+                for (let i = 1; i <= 10; i++) {
+                    tabla += `${numero} x ${i} = ${numero * i}\n`;
+                }
+                mostrarResultado(resultado, tabla, 'success');
+            } else {
+                mostrarResultado(resultado, '❌ Usa un bucle for y echo para generar la tabla de multiplicar.', 'error');
+            }
+        }
+
+        function ejecutarEjercicio6() {
+            const codigo = document.getElementById('ejercicio6').value;
+            const resultado = document.getElementById('resultado6');
+            
+            if (codigo.includes('function') && codigo.includes('crearPerfil') && 
+                codigo.includes('if') && codigo.includes('return')) {
+                mostrarResultado(resultado, '✅ ¡Perfecto! Función creada correctamente.\nEjemplo de salida:\n- crearPerfil("Ana", 17): "Hola Ana, eres menor de edad"\n- crearPerfil("Luis", 25): "Hola Luis, eres mayor de edad"', 'success');
+            } else {
+                mostrarResultado(resultado, '❌ Crea una función llamada "crearPerfil" que use if/else y return.', 'error');
+            }
+        }
+
+        function ejecutarEjercicio7() {
+            const codigo = document.getElementById('ejercicio7').value;
+            const resultado = document.getElementById('resultado7');
+            
+            if (codigo.includes('$estudiantes') && codigo.includes('[') && 
+                (codigo.includes('foreach') || codigo.includes('for'))) {
+                mostrarResultado(resultado, '✅ ¡Excelente! Sistema de estudiantes implementado.\nSimulación:\n- Ana: Promedio 8.5\n- Luis: Promedio 9.0\n- María: Promedio 7.5\nMejor estudiante: Luis (9.0)\nCalificación más alta: 9.5', 'success');
+            } else {
+                mostrarResultado(resultado, '❌ Crea un array de estudiantes y usa bucles para procesar los datos.', 'error');
+            }
+        }
+
+        function ejecutarEjercicio8() {
+            const codigo = document.getElementById('ejercicio8').value;
+            const resultado = document.getElementById('resultado8');
+            
+            if (codigo.includes('class Empleado') && codigo.includes('class Gerente') && 
+                codigo.includes('extends') && codigo.includes('function __construct')) {
+                mostrarResultado(resultado, '✅ ¡Perfecto! Sistema de empleados con herencia implementado.\nSimulación:\n- Empleado: Juan Pérez, Salario anual: $36,000\n- Gerente: Ana García, Salario con bonus: $55,000', 'success');
+            } else {
+                mostrarResultado(resultado, '❌ Crea las clases Empleado y Gerente, usando herencia (extends) y constructores.', 'error');
+            }
+        }
+
+        function ejecutarEjercicio9() {
+            const codigo = document.getElementById('ejercicio9').value;
+            const resultado = document.getElementById('resultado9');
+            
+            if (codigo.includes('CREATE TABLE') || (codigo.includes('INSERT') && codigo.includes('SELECT'))) {
+                mostrarResultado(resultado, '✅ ¡Excelente! Sistema de productos simulado.\nOperaciones realizadas:\n- Tabla productos creada\n- 3 productos insertados\n- Consulta de productos con stock > 0\n- Precio actualizado\n- Productos sin stock eliminados', 'success');
+            } else {
+                mostrarResultado(resultado, '❌ Incluye las consultas SQL (CREATE, INSERT, SELECT, UPDATE, DELETE) y código PHP.', 'error');
+            }
+        }
+
+        // Funciones auxiliares
+        function mostrarResultado(elemento, mensaje, tipo) {
+            elemento.innerHTML = mensaje;
+            elemento.classList.remove('hidden');
+            
+            // Remover clases anteriores de tipo
+            elemento.classList.remove('success', 'error', 'warning');
+            
+            // Agregar clase según el tipo
+            elemento.classList.add(tipo);
+            
+            // Hacer scroll al resultado
+            elemento.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function extraerTextoEcho(codigo) {
+            const matches = codigo.match(/echo\s+["']([^"']+)["']/g);
+            if (matches) {
+                return matches.map(match => match.replace(/echo\s+["']([^"']+)["']/, '$1')).join(' ');
+            }
+            return 'Hola, [nombre]!';
+        }
+
+        function interpretarIMC(imc) {
+            if (imc < 18.5) return 'Bajo peso';
+            if (imc < 25) return 'Peso normal';
+            if (imc < 30) return 'Sobrepeso';
+            return 'Obesidad';
+        }
+
+        // Mejorar la experiencia de usuario
+        document.addEventListener('DOMContentLoaded', function() {
+            // Inicializar barra de progreso
+            updateProgress();
+
+            // Agregar efectos hover a los botones de navegación
+            const navButtons = document.querySelectorAll('.nav-btn');
+            navButtons.forEach(button => {
+                button.addEventListener('mouseenter', function() {
+                    if (!this.classList.contains('active')) {
+                        this.style.transform = 'translateY(-2px)';
+                    }
+                });
+
+                button.addEventListener('mouseleave', function() {
+                    if (!this.classList.contains('active')) {
+                        this.style.transform = 'translateY(0)';
+                    }
+                });
+            });
+
+            // Auto-resize para textareas
+            const textareas = document.querySelectorAll('.textarea-field');
+            textareas.forEach(textarea => {
+                // Ajustar altura inicial
+                textarea.style.height = 'auto';
+                textarea.style.height = textarea.scrollHeight + 'px';
+                
+                textarea.addEventListener('input', function() {
+                    this.style.height = 'auto';
+                    this.style.height = this.scrollHeight + 'px';
+                });
+            });
+
+            // Keyboard shortcuts
+            document.addEventListener('keydown', function(e) {
+                if (e.ctrlKey || e.metaKey) {
+                    switch(e.key) {
+                        case '1':
+                        case '2':
+                        case '3':
+                        case '4':
+                        case '5':
+                        case '6':
+                        case '7':
+                        case '8':
+                        case '9':
+                            e.preventDefault();
+                            const sections = ['intro', 'sintaxis', 'variables', 'operadores', 'estructuras', 'funciones', 'arrays', 'oop', 'mysql'];
+                            const index = parseInt(e.key) - 1;
+                            if (sections[index]) {
+                                showSection(sections[index]);
+                            }
+                            break;
+                    }
+                }
+            });
+
+            // Mostrar tips de teclado
+            console.log('💡 Tips de teclado:');
+            console.log('Ctrl/Cmd + 1-9: Navegar entre secciones');
+            console.log('Usa las textareas para practicar código PHP');
+        });
+
+        // Easter egg
+        let clickCount = 0;
+        document.querySelector('.header h1').addEventListener('click', function() {
+            clickCount++;
+            if (clickCount === 5) {
+                this.style.background = 'linear-gradient(45deg, #667eea, #764ba2, #f093fb, #f5576c)';
+                this.style.backgroundSize = '400% 400%';
+                this.style.animation = 'gradient 4s ease infinite';
+                this.style.backgroundClip = 'text';
+                this.style.webkitBackgroundClip = 'text';
+                this.style.color = 'transparent';
+                
+                // Añadir keyframes si no existen
+                if (!document.querySelector('#gradient-keyframes')) {
+                    const style = document.createElement('style');
+                    style.id = 'gradient-keyframes';
+                    style.textContent = `
+                        @keyframes gradient {
+                            0% { background-position: 0% 50%; }
+                            50% { background-position: 100% 50%; }
+                            100% { background-position: 0% 50%; }
+                        }
+                    `;
+                    document.head.appendChild(style);
+                }
+                
+                console.log('🎉 ¡Easter egg activado! Título con gradiente animado.');
+                clickCount = 0;
+            }
+        });
+
+        // Función para marcar el tutorial como completado
+        function completeTutorial() {
+            let progress = parseInt(localStorage.getItem('learningProgress') || '0');
+            if (progress === 1) {
+                localStorage.setItem('learningProgress', '2');
+                showCompletionMessage();
+                
+                const nextBtn = document.getElementById('nextTutorialBtn');
+                if (nextBtn) {
+                    nextBtn.style.animation = 'pulse 2s infinite';
+                }
+            }
+        }
+
+        function showCompletionMessage() {
+            const message = document.createElement('div');
+            message.innerHTML = `
+                <div style="
+                    position: fixed;
+                    top: 50%;
+                    left: 50%;
+                    transform: translate(-50%, -50%);
+                    background: linear-gradient(135deg, #4f46e5, #7c3aed);
+                    color: white;
+                    padding: 30px;
+                    border-radius: 15px;
+                    box-shadow: 0 10px 30px rgba(79, 70, 229, 0.3);
+                    z-index: 10000;
+                    text-align: center;
+                    max-width: 400px;
+                    animation: scaleIn 0.5s ease;
+                ">
+                    <div style="font-size: 3em; margin-bottom: 15px;">🐘</div>
+                    <h3 style="margin-bottom: 10px;">¡Felicitaciones!</h3>
+                    <p style="margin-bottom: 20px;">Has completado el tutorial de PHP. El siguiente tutorial (POO) ya está desbloqueado.</p>
+                    <button onclick="this.parentElement.parentElement.remove()" style="
+                        background: rgba(255,255,255,0.2);
+                        color: white;
+                        border: none;
+                        padding: 10px 20px;
+                        border-radius: 25px;
+                        cursor: pointer;
+                        font-weight: 600;
+                    ">Continuar</button>
+                </div>
+            `;
+
+            document.body.appendChild(message);
+
+            if (!document.getElementById('completion-animations')) {
+                const style = document.createElement('style');
+                style.id = 'completion-animations';
+                style.textContent = `
+                    @keyframes scaleIn {
+                        from { transform: translate(-50%, -50%) scale(0.5); opacity: 0; }
+                        to { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+                    }
+                `;
+                document.head.appendChild(style);
+            }
+        }
+
+        // Detectar cuando se completa el último ejercicio
+        function detectCompletion() {
+            // Verificar si el último ejercicio fue completado
+            setTimeout(() => {
+                const result = document.getElementById('resultado9');
+                if (result && result.innerHTML.includes('✅')) {
+                    completeTutorial();
+                }
+            }, 500);
+        }
+
+        // Override de las funciones de ejercicios para detectar finalización
+        let originalEjecutarEjercicio9 = window.ejecutarEjercicio9;
+        window.ejecutarEjercicio9 = function() {
+            originalEjecutarEjercicio9();
+            detectCompletion();
+        };
+
+        // Auto-completar si ya hay progreso guardado
+        document.addEventListener('DOMContentLoaded', function() {
+            const progress = parseInt(localStorage.getItem('learningProgress') || '0');
+            if (progress > 1) {
+                const nextBtn = document.getElementById('nextTutorialBtn');
+                if (nextBtn) {
+                    nextBtn.style.animation = 'pulse 2s infinite';
+                }
+            }
+        });
+    </script>
+
+    <div class="bottom-navigation">
+        <h3>🧭 Navegar por el Manual</h3>
+        <div class="bottom-nav-links">
+            <a href="index.html" class="nav-link">🏠 Inicio</a>
+            <a href="html.html" class="nav-link">📄 HTML</a>
+            <a href="php.html" class="nav-link active">🐘 PHP</a>
+            <a href="php_poo.html" class="nav-link">🔧 POO con PHP</a>
+            <a href="javascript.html" class="nav-link">⚡ JavaScript</a>
+            <a href="xml.html" class="nav-link">📋 XML</a>
+            <a href="ajax.html" class="nav-link">🔄 AJAX</a>
+            <a href="servicios.html" class="nav-link">🌐 Servicios Web</a>
+        </div>
+    </div>
+</body>
+</html>

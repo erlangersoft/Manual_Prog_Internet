@@ -1,0 +1,2315 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutorial Interactivo: Construcción de Servicios Web</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: white;
+            margin-top: 20px;
+            margin-bottom: 20px;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .header {
+            text-align: center;
+            padding: 40px 0;
+            background: linear-gradient(135deg, #2c3e50, #3498db);
+            color: white;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 2.8em;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: #ecf0f1;
+            border-radius: 5px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #3498db, #2ecc71);
+            width: 0%;
+            transition: width 0.3s ease;
+            border-radius: 5px;
+        }
+
+        .nav-menu {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 30px;
+            justify-content: center;
+        }
+
+        .nav-btn {
+            padding: 12px 20px;
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(52, 152, 219, 0.4);
+        }
+
+        .nav-btn.active {
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+            box-shadow: 0 4px 15px rgba(46, 204, 113, 0.3);
+        }
+
+        .section {
+            display: none;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 2.2em;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+
+        .section h3 {
+            color: #34495e;
+            margin: 25px 0 15px 0;
+            font-size: 1.4em;
+        }
+
+        .concept-box {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            padding: 25px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 5px solid #3498db;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .example-box {
+            background: linear-gradient(135deg, #fff3cd, #ffeaa7);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 5px solid #f39c12;
+        }
+
+        .exercise-box {
+            background: linear-gradient(135deg, #d1ecf1, #bee5eb);
+            padding: 25px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 5px solid #17a2b8;
+        }
+
+        .code-block {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            border-radius: 12px;
+            font-family: 'Fira Code', 'Consolas', 'Monaco', 'Courier New', monospace;
+            font-size: 14px;
+            line-height: 1.6;
+            margin: 20px 0;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            border: 1px solid #404040;
+        }
+
+        .code-block::before {
+            content: attr(data-lang);
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 8px 16px;
+            border-bottom-left-radius: 8px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            z-index: 2;
+        }
+
+        .code-content {
+            padding: 50px 20px 20px 60px;
+            overflow-x: auto;
+            position: relative;
+            counter-reset: line-number;
+            white-space: pre;
+        }
+
+        .code-line {
+            display: block;
+            position: relative;
+            padding-left: 20px;
+            counter-increment: line-number;
+            min-height: 1.6em;
+        }
+
+        .code-line::before {
+            content: counter(line-number);
+            position: absolute;
+            left: -40px;
+            top: 0;
+            width: 30px;
+            text-align: right;
+            color: #6a737d;
+            font-size: 12px;
+            line-height: 1.6;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+
+        .code-line:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+
+        /* Syntax highlighting colors */
+        .code-keyword { color: #569cd6; font-weight: 600; }
+        .code-string { color: #ce9178; }
+        .code-comment { color: #6a9955; font-style: italic; }
+        .code-function { color: #dcdcaa; }
+        .code-number { color: #b5cea8; }
+        .code-operator { color: #d4d4d4; }
+        .code-variable { color: #9cdcfe; }
+        .code-property { color: #92c5f8; }
+
+        /* Grid layouts para formularios */
+        .form-grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-grid-3 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 15px;
+        }
+
+        .form-grid-auth {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        /* Clases de utilidad */
+        .hidden {
+            display: none !important;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .mb-20 {
+            margin-bottom: 20px;
+        }
+
+        .fade-in {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Mejorar los contenedores de contenido */
+        .concept-box, .example-box, .exercise-box {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .concept-box:hover, .example-box:hover, .exercise-box:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        /* Mejorar botones */
+        .btn {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        /* Mejorar las opciones de quiz */
+        .quiz-option {
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .quiz-option:hover {
+            background: #e3f2fd;
+            border-color: #2196f3;
+            transform: translateX(5px);
+        }
+
+        /* Mejorar el header */
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #2c3e50 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="75" cy="75" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="50" cy="10" r="0.5" fill="rgba(255,255,255,0.05)"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+            opacity: 0.3;
+            animation: float 20s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(1deg); }
+        }
+
+        /* Mejorar la barra de progreso */
+        .progress-bar {
+            background: #f0f2f5;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #667eea, #764ba2, #2ecc71);
+            background-size: 200% 100%;
+            animation: progressShine 2s linear infinite;
+        }
+
+        @keyframes progressShine {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        /* Mejorar responsive design */
+
+        .interactive-input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #bdc3c7;
+            border-radius: 8px;
+            font-size: 16px;
+            margin: 10px 0;
+            transition: border-color 0.3s;
+        }
+
+        .interactive-input:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 10px rgba(52, 152, 219, 0.3);
+        }
+
+        .btn {
+            padding: 12px 25px;
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin: 10px 5px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(231, 76, 60, 0.3);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+        }
+
+        .btn-success:hover {
+            box-shadow: 0 6px 20px rgba(46, 204, 113, 0.3);
+        }
+
+        .result-box {
+            background: #f8f9fa;
+            border: 2px solid #dee2e6;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+            min-height: 50px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .quiz-container {
+            background: #fff;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .quiz-question {
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #2c3e50;
+        }
+
+        .quiz-option {
+            display: block;
+            margin: 10px 0;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .quiz-option:hover {
+            background: #e9ecef;
+        }
+
+        .quiz-option.correct {
+            background: #d4edda;
+            color: #155724;
+            border: 2px solid #28a745;
+        }
+
+        .quiz-option.incorrect {
+            background: #f8d7da;
+            color: #721c24;
+            border: 2px solid #dc3545;
+        }
+
+        .navigation-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 2px solid #ecf0f1;
+        }
+
+        .api-demo {
+            background: #fff;
+            border: 1px solid #dee2e6;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .api-response {
+            background: #f8f9fa;
+            border-left: 4px solid #28a745;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            white-space: pre-wrap;
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, #a8edea 0%, #fed6e3 100%);
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-weight: 600;
+        }
+
+        .tip-box {
+            background: linear-gradient(135deg, #e8f5e8, #c3e6c3);
+            border-left: 4px solid #28a745;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+
+        .warning-box {
+            background: linear-gradient(135deg, #fff3cd, #ffeaa7);
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+
+        /* Mejorar responsive design */
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+                margin: 10px;
+                border-radius: 10px;
+            }
+            
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .header p {
+                font-size: 14px;
+            }
+            
+            .nav-menu {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .nav-btn {
+                padding: 10px 15px;
+                font-size: 14px;
+            }
+            
+            .section h2 {
+                font-size: 1.8em;
+            }
+            
+            .form-grid-2, .form-grid-3, .form-grid-auth {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+            
+            .navigation-buttons {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .code-content {
+                padding: 40px 15px 15px 45px;
+                font-size: 12px;
+            }
+            
+            .code-line::before {
+                left: -35px;
+                width: 25px;
+                font-size: 10px;
+            }
+            
+            .interactive-input {
+                font-size: 14px;
+                padding: 12px;
+            }
+            
+            .btn {
+                width: 100%;
+                margin: 5px 0;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header h1 {
+                font-size: 1.6em;
+            }
+            
+            .section h2 {
+                font-size: 1.5em;
+            }
+            
+            .concept-box, .example-box, .exercise-box {
+                padding: 15px;
+                margin: 15px 0;
+            }
+            
+            .code-content {
+                padding: 35px 10px 10px 35px;
+                font-size: 11px;
+            }
+        }
+
+        /* Scroll suave */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Mejorar loading states */
+        .loading {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .loading::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            animation: shimmer 1.5s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        /* Mejorar tooltips */
+        [data-tooltip] {
+            position: relative;
+            cursor: help;
+        }
+
+        /* Navegación superior */
+        .top-navigation {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            padding: 15px 0;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: relative;
+            z-index: 100;
+        }
+
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            margin: 0 5px;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            display: inline-block;
+            font-weight: 600;
+        }
+
+        .nav-link:hover {
+            background: rgba(255,255,255,0.2);
+            transform: translateY(-2px);
+        }
+
+        .nav-link.active {
+            background: rgba(255,255,255,0.3);
+            box-shadow: 0 4px 15px rgba(255,255,255,0.2);
+        }
+
+        /* Navegación inferior */
+        .bottom-navigation {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            padding: 20px;
+            text-align: center;
+            margin-top: 40px;
+            border-radius: 15px;
+        }
+
+        .bottom-navigation h3 {
+            color: white;
+            margin-bottom: 15px;
+        }
+
+        .bottom-nav-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .bottom-nav-links .nav-link {
+            background: rgba(255,255,255,0.1);
+            border: 2px solid rgba(255,255,255,0.2);
+        }
+
+        .bottom-nav-links .nav-link:hover {
+            background: rgba(255,255,255,0.2);
+            border-color: rgba(255,255,255,0.3);
+        }
+
+        [data-tooltip]:hover::after {
+            content: attr(data-tooltip);
+            position: absolute;
+            bottom: 125%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #333;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            white-space: nowrap;
+            z-index: 1000;
+            animation: fadeIn 0.3s ease;
+        }
+
+        [data-tooltip]:hover::before {
+            content: '';
+            position: absolute;
+            bottom: 115%;
+            left: 50%;
+            transform: translateX(-50%);
+            border: 5px solid transparent;
+            border-top-color: #333;
+            z-index: 1000;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navegación Superior -->
+    <div class="top-navigation">
+        <a href="index.html" class="nav-link">🏠 Inicio</a>
+        <a href="html.html" class="nav-link">📄 HTML</a>
+        <a href="javascript.html" class="nav-link">⚡ JavaScript</a>
+        <a href="php_poo.html" class="nav-link">🐘 PHP POO</a>
+        <a href="ajax.html" class="nav-link">🔄 AJAX</a>
+        <a href="servicios.html" class="nav-link active">🌐 Servicios Web</a>
+        <a href="xml.html" class="nav-link">📋 XML</a>
+    </div>
+
+    <div class="container">
+        <div class="header">
+            <h1>🚀 Tutorial Interactivo: Construcción de Servicios Web</h1>
+            <p>Aprende a crear, consumir y desplegar servicios web modernos</p>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <nav class="nav-menu">
+            <button class="nav-btn active" onclick="showSection(0)" data-tooltip="Conceptos básicos de servicios web">1. Introducción</button>
+            <button class="nav-btn" onclick="showSection(1)" data-tooltip="Aprende a crear tu primera API">2. Crear Servicios</button>
+            <button class="nav-btn" onclick="showSection(2)" data-tooltip="Cómo consumir APIs externas">3. Consumir APIs</button>
+            <button class="nav-btn" onclick="showSection(3)" data-tooltip="Diseño de APIs siguiendo principios REST">4. APIs RESTful</button>
+            <button class="nav-btn" onclick="showSection(4)" data-tooltip="Protege tus APIs con autenticación">5. Seguridad</button>
+            <button class="nav-btn" onclick="showSection(5)" data-tooltip="Arquitectura de microservicios">6. Microservicios</button>
+            <button class="nav-btn" onclick="showSection(6)" data-tooltip="Integración continua y despliegue">7. DevOps</button>
+            <button class="nav-btn" onclick="showSection(7)" data-tooltip="Ejemplos reales de la industria">8. Casos Reales</button>
+        </nav>
+
+        <!-- Sección 1: Introducción -->
+        <section class="section active" id="section-0">
+            <h2>🌐 Introducción a los Servicios Web</h2>
+            
+            <div class="concept-box">
+                <h3>¿Qué son los Servicios Web?</h3>
+                <p>Los servicios web son <span class="highlight">aplicaciones que se comunican entre sí a través de Internet</span> usando protocolos estándar como HTTP. Permiten que diferentes sistemas intercambien datos de manera eficiente y escalable.</p>
+                
+                <h4>Características principales:</h4>
+                <ul>
+                    <li><strong>Interoperabilidad:</strong> Funcionan independientemente del lenguaje o plataforma</li>
+                    <li><strong>Escalabilidad:</strong> Pueden manejar múltiples solicitudes simultáneas</li>
+                    <li><strong>Reutilización:</strong> Un servicio puede ser usado por múltiples aplicaciones</li>
+                    <li><strong>Mantenimiento:</strong> Se pueden actualizar sin afectar a los clientes</li>
+                </ul>
+            </div>
+
+            <div class="example-box">
+                <h3>🔍 Ejemplo Real</h3>
+                <p>Cuando usas una aplicación de clima en tu teléfono, esta consume un <strong>servicio web meteorológico</strong> que proporciona datos actualizados. La app envía tu ubicación y recibe información del clima en formato JSON.</p>
+            </div>
+
+            <div class="quiz-container">
+                <div class="quiz-question">¿Cuál es la principal ventaja de los servicios web?</div>
+                <label class="quiz-option" onclick="checkAnswer(this, false)">
+                    <input type="radio" name="q1"> Solo funcionan con JavaScript
+                </label>
+                <label class="quiz-option" onclick="checkAnswer(this, true)">
+                    <input type="radio" name="q1"> Permiten comunicación entre diferentes sistemas
+                </label>
+                <label class="quiz-option" onclick="checkAnswer(this, false)">
+                    <input type="radio" name="q1"> Solo funcionan en servidores locales
+                </label>
+            </div>
+
+            <div class="tip-box">
+                <strong>💡 Tip:</strong> Los servicios web modernos utilizan principalmente arquitectura REST y formato JSON por su simplicidad y eficiencia.
+            </div>
+        </section>
+
+        <!-- Sección 2: Creación de Servicios Web -->
+        <section class="section" id="section-1">
+            <h2>🛠️ Creación de un Servicio Web</h2>
+            
+            <div class="concept-box">
+                <h3>Fundamentos de Node.js y Express</h3>
+                <p>Aprenderemos a crear servicios web usando <span class="highlight">Node.js</span> con el framework <span class="highlight">Express</span>, una combinación popular y eficiente.</p>
+            </div>
+
+            <div class="example-box">
+                <h3>Ejemplo: Servicio Web Básico</h3>
+                <div class="code-block" data-lang="JavaScript">
+<div class="code-content">
+<span class="code-line"><span class="code-comment">// server.js - Servidor básico con Express</span></span>
+<span class="code-line"><span class="code-keyword">const</span> <span class="code-variable">express</span> <span class="code-operator">=</span> <span class="code-function">require</span>(<span class="code-string">'express'</span>);</span>
+<span class="code-line"><span class="code-keyword">const</span> <span class="code-variable">app</span> <span class="code-operator">=</span> <span class="code-function">express</span>();</span>
+<span class="code-line"><span class="code-keyword">const</span> <span class="code-variable">PORT</span> <span class="code-operator">=</span> <span class="code-number">3000</span>;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-comment">// Middleware para JSON</span></span>
+<span class="code-line"><span class="code-variable">app</span>.<span class="code-function">use</span>(<span class="code-variable">express</span>.<span class="code-function">json</span>());</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-comment">// Ruta básica</span></span>
+<span class="code-line"><span class="code-variable">app</span>.<span class="code-function">get</span>(<span class="code-string">'/'</span>, (<span class="code-variable">req</span>, <span class="code-variable">res</span>) <span class="code-operator">=></span> {</span>
+<span class="code-line">    <span class="code-variable">res</span>.<span class="code-function">json</span>({ </span>
+<span class="code-line">        <span class="code-property">mensaje</span>: <span class="code-string">'¡Hola! Servicio web funcionando'</span>,</span>
+<span class="code-line">        <span class="code-property">timestamp</span>: <span class="code-keyword">new</span> <span class="code-function">Date</span>().<span class="code-function">toISOString</span>()</span>
+<span class="code-line">    });</span>
+<span class="code-line">});</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-comment">// Ruta con parámetros</span></span>
+<span class="code-line"><span class="code-variable">app</span>.<span class="code-function">get</span>(<span class="code-string">'/usuarios/:id'</span>, (<span class="code-variable">req</span>, <span class="code-variable">res</span>) <span class="code-operator">=></span> {</span>
+<span class="code-line">    <span class="code-keyword">const</span> <span class="code-variable">userId</span> <span class="code-operator">=</span> <span class="code-variable">req</span>.<span class="code-property">params</span>.<span class="code-property">id</span>;</span>
+<span class="code-line">    <span class="code-variable">res</span>.<span class="code-function">json</span>({</span>
+<span class="code-line">        <span class="code-property">id</span>: <span class="code-variable">userId</span>,</span>
+<span class="code-line">        <span class="code-property">nombre</span>: <span class="code-string">`Usuario ${userId}`</span>,</span>
+<span class="code-line">        <span class="code-property">activo</span>: <span class="code-keyword">true</span></span>
+<span class="code-line">    });</span>
+<span class="code-line">});</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-comment">// Iniciar servidor</span></span>
+<span class="code-line"><span class="code-variable">app</span>.<span class="code-function">listen</span>(<span class="code-variable">PORT</span>, () <span class="code-operator">=></span> {</span>
+<span class="code-line">    <span class="code-variable">console</span>.<span class="code-function">log</span>(<span class="code-string">`Servidor ejecutándose en http://localhost:${PORT}`</span>);</span>
+<span class="code-line">});</span>
+</div>
+                </div>
+            </div>
+
+            <div class="exercise-box">
+                <h3>🎯 Ejercicio Interactivo: Crear tu primera API</h3>
+                <p>Completa el código para crear un endpoint que devuelva información de un producto:</p>
+                
+                <textarea 
+                    class="interactive-input" 
+                    id="apiCode" 
+                    placeholder="Escribe tu código aquí..." 
+                    rows="8"
+                    data-tooltip="Tip: Asegúrate de incluir las propiedades 'nombre' y 'precio' en la respuesta JSON">
+app.get('/productos/:id', (req, res) => {
+    const productId = req.params.id;
+    // Completa el código aquí
+    res.json({
+        id: productId,
+        nombre: '???',
+        precio: '???'
+    });
+});
+                </textarea>
+                
+                <button class="btn btn-success" onclick="testApiCode()" data-tooltip="Ejecuta tu código para ver si funciona correctamente">Probar Código</button>
+                <div class="result-box" id="apiResult"></div>
+            </div>
+
+            <div class="api-demo">
+                <h3>🔄 Demo Interactivo: Simulador de API</h3>
+                <p>Prueba diferentes endpoints:</p>
+                <select id="methodSelect">
+                    <option value="GET">GET</option>
+                    <option value="POST">POST</option>
+                </select>
+                <input type="text" id="endpointInput" placeholder="Ingresa endpoint (ej: /usuarios/123)" class="interactive-input">
+                <button class="btn" onclick="simulateApiCall()">Hacer Petición</button>
+                <div class="api-response" id="apiResponse">Respuesta aparecerá aquí...</div>
+            </div>
+        </section>
+
+        <!-- Sección 3: Consumir Servicios Web -->
+        <section class="section" id="section-2">
+            <h2>📡 Consumir Servicios Web</h2>
+            
+            <div class="concept-box">
+                <h3>Fetch API y Axios</h3>
+                <p>Aprende las diferentes formas de <span class="highlight">consumir APIs</span> desde el frontend y backend.</p>
+            </div>
+
+            <div class="example-box">
+                <h3>Ejemplo: Consumir API con Fetch</h3>
+                <div class="code-block" data-lang="JavaScript">
+// Función para obtener datos de usuario
+async function obtenerUsuario(id) {
+    try {
+        const response = await fetch(`/api/usuarios/${id}`);
+        
+        if (!response.ok) {
+            throw new Error(`Error: ${response.status}`);
+        }
+        
+        const usuario = await response.json();
+        return usuario;
+    } catch (error) {
+        console.error('Error al obtener usuario:', error);
+        return null;
+    }
+}
+
+// Función para crear usuario
+async function crearUsuario(datosUsuario) {
+    try {
+        const response = await fetch('/api/usuarios', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(datosUsuario)
+        });
+        
+        return await response.json();
+    } catch (error) {
+        console.error('Error al crear usuario:', error);
+    }
+}
+                </div>
+            </div>
+
+            <div class="exercise-box">
+                <h3>🎯 Ejercicio: Consumir API Pública</h3>
+                <p>Vamos a consumir una API pública para obtener datos de prueba:</p>
+                
+                <button class="btn btn-success" onclick="fetchUserData()">Obtener Usuario Aleatorio</button>
+                <button class="btn" onclick="fetchPostData()">Obtener Post Aleatorio</button>
+                
+                <div class="result-box" id="fetchResult"></div>
+            </div>
+
+            <div class="tip-box">
+                <strong>💡 Mejores Prácticas:</strong>
+                <ul>
+                    <li>Siempre maneja errores con try-catch</li>
+                    <li>Verifica el status de la respuesta antes de procesar</li>
+                    <li>Implementa timeouts para evitar peticiones colgadas</li>
+                    <li>Usa loading states en la interfaz de usuario</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Sección 4: APIs RESTful -->
+        <section class="section" id="section-3">
+            <h2>🎯 Diseño de APIs RESTful</h2>
+            
+            <div class="concept-box">
+                <h3>Principios REST</h3>
+                <p><span class="highlight">REST (Representational State Transfer)</span> es un estilo arquitectónico que define cómo diseñar servicios web escalables y mantenibles.</p>
+                
+                <h4>Principios fundamentales:</h4>
+                <ul>
+                    <li><strong>Stateless:</strong> Cada petición debe contener toda la información necesaria</li>
+                    <li><strong>Recursos:</strong> Todo es un recurso identificado por URLs</li>
+                    <li><strong>Métodos HTTP:</strong> GET, POST, PUT, DELETE para diferentes operaciones</li>
+                    <li><strong>Representaciones:</strong> Los recursos se representan en formatos como JSON</li>
+                </ul>
+            </div>
+
+            <div class="example-box">
+                <h3>Ejemplo: API RESTful Completa</h3>
+                <div class="code-block" data-lang="JavaScript">
+// API RESTful para gestión de productos
+const express = require('express');
+const app = express();
+
+app.use(express.json());
+
+// Base de datos simulada
+let productos = [
+    { id: 1, nombre: 'Laptop', precio: 999.99, categoria: 'electrónicos' },
+    { id: 2, nombre: 'Mouse', precio: 29.99, categoria: 'electrónicos' }
+];
+
+// GET /productos - Obtener todos los productos
+app.get('/productos', (req, res) => {
+    const { categoria, precio_max } = req.query;
+    let resultado = productos;
+    
+    if (categoria) {
+        resultado = resultado.filter(p => p.categoria === categoria);
+    }
+    
+    if (precio_max) {
+        resultado = resultado.filter(p => p.precio <= parseFloat(precio_max));
+    }
+    
+    res.json({
+        productos: resultado,
+        total: resultado.length
+    });
+});
+
+// GET /productos/:id - Obtener producto específico
+app.get('/productos/:id', (req, res) => {
+    const producto = productos.find(p => p.id === parseInt(req.params.id));
+    
+    if (!producto) {
+        return res.status(404).json({ error: 'Producto no encontrado' });
+    }
+    
+    res.json(producto);
+});
+
+// POST /productos - Crear nuevo producto
+app.post('/productos', (req, res) => {
+    const { nombre, precio, categoria } = req.body;
+    
+    if (!nombre || !precio || !categoria) {
+        return res.status(400).json({ 
+            error: 'Faltan campos requeridos: nombre, precio, categoria' 
+        });
+    }
+    
+    const nuevoProducto = {
+        id: productos.length + 1,
+        nombre,
+        precio: parseFloat(precio),
+        categoria
+    };
+    
+    productos.push(nuevoProducto);
+    res.status(201).json(nuevoProducto);
+});
+
+// PUT /productos/:id - Actualizar producto
+app.put('/productos/:id', (req, res) => {
+    const id = parseInt(req.params.id);
+    const index = productos.findIndex(p => p.id === id);
+    
+    if (index === -1) {
+        return res.status(404).json({ error: 'Producto no encontrado' });
+    }
+    
+    productos[index] = { ...productos[index], ...req.body };
+    res.json(productos[index]);
+});
+
+// DELETE /productos/:id - Eliminar producto
+app.delete('/productos/:id', (req, res) => {
+    const id = parseInt(req.params.id);
+    const index = productos.findIndex(p => p.id === id);
+    
+    if (index === -1) {
+        return res.status(404).json({ error: 'Producto no encontrado' });
+    }
+    
+    productos.splice(index, 1);
+    res.status(204).send();
+});
+                </div>
+            </div>
+
+            <div class="exercise-box">
+                <h3>🎯 Ejercicio: Diseña tu API</h3>
+                <p>Diseña los endpoints para una API de biblioteca (libros):</p>
+                
+                <div class="form-grid-2">
+                    <div>
+                        <h4>Método HTTP</h4>
+                        <select id="httpMethod" class="interactive-input">
+                            <option value="GET">GET</option>
+                            <option value="POST">POST</option>
+                            <option value="PUT">PUT</option>
+                            <option value="DELETE">DELETE</option>
+                        </select>
+                    </div>
+                    <div>
+                        <h4>Endpoint</h4>
+                        <input type="text" id="endpoint" class="interactive-input" placeholder="/libros">
+                    </div>
+                </div>
+                
+                <h4>Descripción de la operación:</h4>
+                <textarea id="operationDesc" class="interactive-input" rows="3" placeholder="Describe qué hace este endpoint..."></textarea>
+                
+                <button class="btn btn-success" onclick="addEndpoint()">Agregar Endpoint</button>
+                <button class="btn" onclick="clearEndpoints()">Limpiar</button>
+                
+                <div id="endpointsResult" class="result-box"></div>
+            </div>
+        </section>
+
+        <!-- Sección 5: Autenticación y Seguridad -->
+        <section class="section" id="section-4">
+            <h2>🔐 Autenticación y Seguridad</h2>
+            
+            <div class="concept-box">
+                <h3>Seguridad en APIs</h3>
+                <p>La seguridad es <span class="highlight">crítica</span> en servicios web. Aprende los métodos más comunes para proteger tus APIs.</p>
+            </div>
+
+            <div class="example-box">
+                <h3>Ejemplo: Autenticación JWT</h3>
+                <div class="code-block" data-lang="JavaScript">
+const jwt = require('jsonwebtoken');
+const bcrypt = require('bcrypt');
+
+const SECRET_KEY = 'tu-clave-secreta-muy-segura';
+
+// Middleware de autenticación
+function verificarToken(req, res, next) {
+    const token = req.headers['authorization']?.split(' ')[1];
+    
+    if (!token) {
+        return res.status(401).json({ error: 'Token requerido' });
+    }
+    
+    try {
+        const decoded = jwt.verify(token, SECRET_KEY);
+        req.usuario = decoded;
+        next();
+    } catch (error) {
+        return res.status(403).json({ error: 'Token inválido' });
+    }
+}
+
+// Login endpoint
+app.post('/login', async (req, res) => {
+    const { email, password } = req.body;
+    
+    // Buscar usuario en base de datos (simulado)
+    const usuario = await buscarUsuario(email);
+    
+    if (!usuario || !await bcrypt.compare(password, usuario.passwordHash)) {
+        return res.status(401).json({ error: 'Credenciales inválidas' });
+    }
+    
+    // Crear token JWT
+    const token = jwt.sign(
+        { 
+            id: usuario.id, 
+            email: usuario.email,
+            role: usuario.role 
+        },
+        SECRET_KEY,
+        { expiresIn: '24h' }
+    );
+    
+    res.json({
+        token,
+        usuario: {
+            id: usuario.id,
+            email: usuario.email,
+            nombre: usuario.nombre
+        }
+    });
+});
+
+// Ruta protegida
+app.get('/perfil', verificarToken, (req, res) => {
+    res.json({
+        mensaje: 'Datos del perfil',
+        usuario: req.usuario
+    });
+});
+                </div>
+            </div>
+
+            <div class="exercise-box">
+                <h3>🎯 Ejercicio: Simulador de Autenticación</h3>
+                <p>Prueba el proceso de autenticación:</p>
+                
+                <div class="form-grid-auth">
+                    <input type="email" id="loginEmail" placeholder="Email" class="interactive-input">
+                    <input type="password" id="loginPassword" placeholder="Password" class="interactive-input">
+                </div>
+                
+                <button class="btn btn-success" onclick="simulateLogin()">Iniciar Sesión</button>
+                <button class="btn" onclick="testProtectedRoute()">Probar Ruta Protegida</button>
+                
+                <div class="result-box" id="authResult"></div>
+            </div>
+
+            <div class="warning-box">
+                <strong>⚠️ Medidas de Seguridad Importantes:</strong>
+                <ul>
+                    <li><strong>HTTPS:</strong> Siempre usa conexiones seguras en producción</li>
+                    <li><strong>Rate Limiting:</strong> Limita peticiones por usuario/IP</li>
+                    <li><strong>Validación:</strong> Valida y sanitiza todas las entradas</li>
+                    <li><strong>CORS:</strong> Configura correctamente las políticas de origen cruzado</li>
+                    <li><strong>Headers de Seguridad:</strong> Usa helmet.js para headers seguros</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Sección 6: Microservicios -->
+        <section class="section" id="section-5">
+            <h2>🏗️ Arquitectura de Microservicios</h2>
+            
+            <div class="concept-box">
+                <h3>¿Qué son los Microservicios?</h3>
+                <p>Los <span class="highlight">microservicios</span> son un patrón arquitectónico donde una aplicación se divide en servicios pequeños e independientes que se comunican entre sí.</p>
+                
+                <h4>Ventajas:</h4>
+                <ul>
+                    <li><strong>Escalabilidad independiente:</strong> Cada servicio puede escalarse por separado</li>
+                    <li><strong>Tecnologías diversas:</strong> Cada equipo puede usar diferentes tecnologías</li>
+                    <li><strong>Despliegue independiente:</strong> Se pueden actualizar servicios sin afectar otros</li>
+                    <li><strong>Tolerancia a fallos:</strong> El fallo de un servicio no tumba toda la aplicación</li>
+                </ul>
+            </div>
+
+            <div class="example-box">
+                <h3>Ejemplo: Arquitectura de E-commerce</h3>
+                <div class="code-block" data-lang="JavaScript">
+// Servicio de Usuarios (Puerto 3001)
+const express = require('express');
+const app = express();
+
+app.use(express.json());
+
+app.get('/usuarios/:id', (req, res) => {
+    res.json({
+        id: req.params.id,
+        nombre: 'Juan Pérez',
+        email: 'juan@email.com'
+    });
+});
+
+app.listen(3001);
+
+// Servicio de Productos (Puerto 3002)
+const productApp = express();
+productApp.use(express.json());
+
+productApp.get('/productos/:id', (req, res) => {
+    res.json({
+        id: req.params.id,
+        nombre: 'Laptop Gaming',
+        precio: 1299.99,
+        stock: 15
+    });
+});
+
+productApp.listen(3002);
+
+// API Gateway (Puerto 3000)
+const gateway = express();
+const axios = require('axios');
+
+gateway.use(express.json());
+
+// Proxy para usuarios
+gateway.get('/api/usuarios/:id', async (req, res) => {
+    try {
+        const response = await axios.get(`http://localhost:3001/usuarios/${req.params.id}`);
+        res.json(response.data);
+    } catch (error) {
+        res.status(500).json({ error: 'Servicio de usuarios no disponible' });
+    }
+});
+
+// Proxy para productos
+gateway.get('/api/productos/:id', async (req, res) => {
+    try {
+        const response = await axios.get(`http://localhost:3002/productos/${req.params.id}`);
+        res.json(response.data);
+    } catch (error) {
+        res.status(500).json({ error: 'Servicio de productos no disponible' });
+    }
+});
+
+gateway.listen(3000);
+                </div>
+            </div>
+
+            <div class="exercise-box">
+                <h3>🎯 Ejercicio: Diseño de Microservicios</h3>
+                <p>Diseña la arquitectura de microservicios para una aplicación de delivery:</p>
+                
+                <div class="api-demo">
+                    <h4>Servicios Identificados:</h4>
+                    <div id="microservicesResult" class="result-box">
+                        <div>🍕 <strong>Servicio de Restaurantes</strong> - Gestión de menús y restaurantes</div>
+                        <div>👤 <strong>Servicio de Usuarios</strong> - Autenticación y perfiles</div>
+                        <div>📦 <strong>Servicio de Pedidos</strong> - Gestión de órdenes</div>
+                        <div>💳 <strong>Servicio de Pagos</strong> - Procesamiento de transacciones</div>
+                        <div>🚚 <strong>Servicio de Delivery</strong> - Seguimiento y entrega</div>
+                    </div>
+                    
+                    <input type="text" id="newMicroservice" placeholder="Agregar nuevo servicio..." class="interactive-input">
+                    <button class="btn btn-success" onclick="addMicroservice()">Agregar Servicio</button>
+                </div>
+            </div>
+
+            <div class="tip-box">
+                <strong>💡 Mejores Prácticas:</strong>
+                <ul>
+                    <li><strong>Domain-Driven Design:</strong> Divide por dominios de negocio</li>
+                    <li><strong>Database per Service:</strong> Cada servicio tiene su propia base de datos</li>
+                    <li><strong>API Gateway:</strong> Punto único de entrada para clientes</li>
+                    <li><strong>Service Discovery:</strong> Mecanismo para encontrar servicios dinámicamente</li>
+                    <li><strong>Circuit Breaker:</strong> Patrón para manejar fallos en cascada</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Sección 7: Integración Continua y Despliegue -->
+        <section class="section" id="section-6">
+            <h2>🚀 DevOps: CI/CD para Servicios Web</h2>
+            
+            <div class="concept-box">
+                <h3>Integración y Despliegue Continuo</h3>
+                <p><span class="highlight">CI/CD</span> automatiza el proceso de testing, construcción y despliegue de aplicaciones, mejorando la calidad y velocidad de desarrollo.</p>
+            </div>
+
+            <div class="example-box">
+                <h3>Ejemplo: Pipeline CI/CD con GitHub Actions</h3>
+                <div class="code-block" data-lang="YAML">
+# .github/workflows/deploy.yml
+name: Deploy API
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - uses: actions/checkout@v2
+    
+    - name: Setup Node.js
+      uses: actions/setup-node@v2
+      with:
+        node-version: '16'
+        
+    - name: Install dependencies
+      run: npm install
+      
+    - name: Run tests
+      run: npm test
+      
+    - name: Run security audit
+      run: npm audit
+
+  build:
+    needs: test
+    runs-on: ubuntu-latest
+    
+    steps:
+    - uses: actions/checkout@v2
+    
+    - name: Build Docker image
+      run: |
+        docker build -t mi-api:${{ github.sha }} .
+        docker tag mi-api:${{ github.sha }} mi-api:latest
+        
+    - name: Push to registry
+      run: |
+        echo ${{ secrets.DOCKER_PASSWORD }} | docker login -u ${{ secrets.DOCKER_USERNAME }} --password-stdin
+        docker push mi-api:latest
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    
+    steps:
+    - name: Deploy to production
+      run: |
+        # Comandos de despliegue
+        kubectl apply -f k8s/
+        kubectl rollout status deployment/mi-api
+                </div>
+            </div>
+
+            <div class="example-box">
+                <h3>Dockerfile para Node.js</h3>
+                <div class="code-block" data-lang="Dockerfile">
+# Dockerfile
+FROM node:16-alpine
+
+# Crear directorio de trabajo
+WORKDIR /app
+
+# Copiar package.json y package-lock.json
+COPY package*.json ./
+
+# Instalar dependencias
+RUN npm ci --only=production
+
+# Copiar código fuente
+COPY . .
+
+# Crear usuario no root
+RUN addgroup -g 1001 -S nodejs
+RUN adduser -S nextjs -u 1001
+
+# Cambiar propietario de archivos
+RUN chown -R nextjs:nodejs /app
+USER nextjs
+
+# Exponer puerto
+EXPOSE 3000
+
+# Variables de entorno
+ENV NODE_ENV=production
+
+# Comando de inicio
+CMD ["node", "server.js"]
+                </div>
+            </div>
+
+            <div class="exercise-box">
+                <h3>🎯 Ejercicio: Configuración de Despliegue</h3>
+                <p>Configura las variables de entorno para diferentes ambientes:</p>
+                
+                <div class="form-grid-3">
+                    <select id="environment" class="interactive-input">
+                        <option value="development">Development</option>
+                        <option value="staging">Staging</option>
+                        <option value="production">Production</option>
+                    </select>
+                    <input type="text" id="envKey" placeholder="Variable" class="interactive-input">
+                    <input type="text" id="envValue" placeholder="Valor" class="interactive-input">
+                </div>
+                
+                <button class="btn btn-success" onclick="addEnvVar()">Agregar Variable</button>
+                <button class="btn" onclick="generateDockerCompose()">Generar docker-compose.yml</button>
+                
+                <div class="result-box" id="envResult"></div>
+            </div>
+
+            <div class="warning-box">
+                <strong>鈿狅笍 Consideraciones de Seguridad en Despliegue:</strong>
+                <ul>
+                    <li><strong>Secretos:</strong> Nunca hardcodees credenciales en el código</li>
+                    <li><strong>Variables de entorno:</strong> Usa gestores de secretos</li>
+                    <li><strong>Imágenes base:</strong> Mantén actualizadas las imágenes Docker</li>
+                    <li><strong>Escaneo de vulnerabilidades:</strong> Implementa en el pipeline</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Sección 8: Casos de Estudio -->
+        <section class="section" id="section-7">
+            <h2>⭐ Casos de Estudio y Aplicaciones Reales</h2>
+            
+            <div class="concept-box">
+                <h3>Arquitecturas de Empresas Reales</h3>
+                <p>Analicemos cómo grandes empresas diseñan y escalan sus servicios web.</p>
+            </div>
+
+            <div class="example-box">
+                <h3>Caso 1: Netflix - Arquitectura de Microservicios</h3>
+                <div class="api-demo">
+                    <h4>Servicios Principales:</h4>
+                    <ul>
+                        <li><strong>API Gateway (Zuul):</strong> Enrutamiento y filtrado de peticiones</li>
+                        <li><strong>Service Discovery (Eureka):</strong> Registro y descubrimiento de servicios</li>
+                        <li><strong>Circuit Breaker (Hystrix):</strong> Tolerancia a fallos</li>
+                        <li><strong>Configuration Service:</strong> Gestión centralizada de configuración</li>
+                        <li><strong>Monitoring (Atlas):</strong> Métricas y observabilidad</li>
+                    </ul>
+                    
+                    <div class="tip-box">
+                        <strong>🎯 Lección clave:</strong> Netflix maneja más de 1 billón de peticiones diarias usando más de 700 microservicios diferentes.
+                    </div>
+                </div>
+            </div>
+
+            <div class="example-box">
+                <h3>Caso 2: Uber - API en Tiempo Real</h3>
+                <div class="code-block" data-lang="JavaScript">
+// Ejemplo simplificado de la arquitectura de Uber
+class UberAPI {
+    constructor() {
+        this.drivers = new Map();
+        this.rides = new Map();
+        this.websockets = new Map();
+    }
+    
+    // Buscar conductores cercanos
+    async findNearbyDrivers(lat, lng, radius = 5) {
+        const nearbyDrivers = [];
+        
+        for (let [driverId, driver] of this.drivers) {
+            const distance = this.calculateDistance(
+                lat, lng, 
+                driver.lat, driver.lng
+            );
+            
+            if (distance <= radius && driver.available) {
+                nearbyDrivers.push({
+                    id: driverId,
+                    distance,
+                    rating: driver.rating,
+                    eta: Math.round(distance * 2) // minutos estimados
+                });
+            }
+        }
+        
+        return nearbyDrivers.sort((a, b) => a.distance - b.distance);
+    }
+    
+    // Crear viaje
+    async createRide(passengerId, pickup, destination) {
+        const rideId = this.generateId();
+        const nearbyDrivers = await this.findNearbyDrivers(
+            pickup.lat, pickup.lng
+        );
+        
+        if (nearbyDrivers.length === 0) {
+            throw new Error('No hay conductores disponibles');
+        }
+        
+        const ride = {
+            id: rideId,
+            passengerId,
+            pickup,
+            destination,
+            status: 'searching',
+            requestedAt: new Date(),
+            availableDrivers: nearbyDrivers
+        };
+        
+        this.rides.set(rideId, ride);
+        
+        // Notificar a conductores cercanos
+        this.notifyDrivers(nearbyDrivers, ride);
+        
+        return ride;
+    }
+    
+    // Actualizar ubicación en tiempo real
+    updateDriverLocation(driverId, lat, lng) {
+        const driver = this.drivers.get(driverId);
+        if (driver) {
+            driver.lat = lat;
+            driver.lng = lng;
+            driver.lastUpdate = new Date();
+            
+            // Notificar a pasajeros si está en viaje
+            if (driver.currentRide) {
+                this.notifyPassenger(driver.currentRide, {
+                    type: 'location_update',
+                    lat, lng
+                });
+            }
+        }
+    }
+    
+    // Funciones auxiliares
+    calculateDistance(lat1, lng1, lat2, lng2) {
+        const R = 6371; // Radio de la Tierra en km
+        const dLat = this.toRadians(lat2 - lat1);
+        const dLng = this.toRadians(lng2 - lng1);
+        const a = Math.sin(dLat/2) * Math.sin(dLat/2) +
+                Math.cos(this.toRadians(lat1)) * Math.cos(this.toRadians(lat2)) *
+                Math.sin(dLng/2) * Math.sin(dLng/2);
+        const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+        return R * c;
+    }
+    
+    toRadians(degrees) {
+        return degrees * (Math.PI / 180);
+    }
+    
+    generateId() {
+        return Math.random().toString(36).substr(2, 9);
+    }
+    
+    notifyDrivers(drivers, ride) {
+        drivers.forEach(driver => {
+            // Simular notificación push
+            console.log(`Notificando conductor ${driver.id} sobre nuevo viaje`);
+        });
+    }
+    
+    notifyPassenger(rideId, data) {
+        // Simular notificación WebSocket
+        console.log(`Notificando pasajero sobre viaje ${rideId}:`, data);
+    }
+}
+                </div>
+            </div>
+
+            <div class="example-box">
+                <h3>Caso 3: Twitter/X - API de Redes Sociales</h3>
+                <div class="api-demo">
+                    <h4>Arquitectura de Alto Tráfico:</h4>
+                    <ul>
+                        <li><strong>Timeline Service:</strong> Genera feeds personalizados</li>
+                        <li><strong>Tweet Service:</strong> Gestión de publicaciones y metadatos</li>
+                        <li><strong>User Service:</strong> Perfiles y relaciones sociales</li>
+                        <li><strong>Media Service:</strong> Procesamiento de imágenes y videos</li>
+                        <li><strong>Notification Service:</strong> Menciones y alertas en tiempo real</li>
+                    </ul>
+                    
+                    <div class="code-block" data-lang="JavaScript">
+// Ejemplo simplificado de API de Twitter/X
+class TwitterAPI {
+    async createTweet(userId, content, mediaIds = []) {
+        const tweet = {
+            id: this.generateTweetId(),
+            userId,
+            content: this.sanitizeContent(content),
+            mediaIds,
+            createdAt: new Date(),
+            metrics: {
+                likes: 0,
+                retweets: 0,
+                replies: 0,
+                views: 0
+            }
+        };
+        
+        // Guardar tweet
+        await this.saveTweet(tweet);
+        
+        // Distribuir a seguidores (fanout)
+        await this.fanoutToFollowers(userId, tweet);
+        
+        // Procesar hashtags y menciones
+        await this.processHashtagsAndMentions(tweet);
+        
+        return tweet;
+    }
+    
+    async getTimeline(userId, limit = 20) {
+        // Timeline pre-calculado para mejor rendimiento
+        const timeline = await this.getPrecomputedTimeline(userId);
+        
+        if (timeline.length < limit) {
+            // Completar con tweets en tiempo real
+            const additionalTweets = await this.getMixedTimeline(userId, limit - timeline.length);
+            timeline.push(...additionalTweets);
+        }
+        
+        return timeline.slice(0, limit);
+    }
+    
+    // Funciones auxiliares
+    generateTweetId() {
+        return Date.now().toString(36) + Math.random().toString(36).substr(2);
+    }
+    
+    sanitizeContent(content) {
+        return content.replace(/<script[^>]*>.*?<\/script>/gi, '').trim();
+    }
+    
+    async saveTweet(tweet) {
+        // Simular guardado en base de datos
+        console.log('Tweet guardado:', tweet.id);
+    }
+    
+    async fanoutToFollowers(userId, tweet) {
+        // Simular distribución a seguidores
+        console.log('Distribuyendo tweet a seguidores del usuario:', userId);
+    }
+    
+    async processHashtagsAndMentions(tweet) {
+        // Procesar hashtags y menciones
+        const hashtags = tweet.content.match(/#\w+/g) || [];
+        const mentions = tweet.content.match(/@\w+/g) || [];
+        console.log('Hashtags:', hashtags, 'Menciones:', mentions);
+    }
+    
+    async getPrecomputedTimeline(userId) {
+        // Simular timeline pre-calculado
+        return [];
+    }
+    
+    async getMixedTimeline(userId, limit) {
+        // Simular timeline mixto
+        return [];
+    }
+}
+                    </div>
+                    
+                    <div class="tip-box">
+                        <strong>🔥 Datos impresionantes:</strong> Twitter maneja más de 500 millones de tweets diarios y 1.3 mil millones de cuentas activas mensuales.
+                    </div>
+                </div>
+            </div>
+
+            <div class="example-box">
+                <h3>Caso 4: Spotify - APIs de Streaming</h3>
+                <div class="api-demo">
+                    <h4>Servicios de Audio:</h4>
+                    <ul>
+                        <li><strong>Music Catalog Service:</strong> Metadata de canciones y álbumes</li>
+                        <li><strong>Recommendation Engine:</strong> ML para sugerencias personalizadas</li>
+                        <li><strong>Streaming Service:</strong> Entrega de audio en tiempo real</li>
+                        <li><strong>Playlist Service:</strong> Gestión de listas de reproducción</li>
+                        <li><strong>Social Service:</strong> Compartir y seguir usuarios</li>
+                    </ul>
+                    
+                    <div class="tip-box">
+                        <strong>🎵 Arquitectura clave:</strong> Spotify usa más de 100 microservicios diferentes y procesa más de 4 mil millones de horas de música al mes.
+                    </div>
+                </div>
+            </div>
+
+            <div class="concept-box">
+                <h3>Lecciones Aprendidas de Casos Reales</h3>
+                <div class="form-grid-3">
+                    <div>
+                        <h4>📊 Escalabilidad</h4>
+                        <ul>
+                            <li>Cachear datos frecuentemente accedidos</li>
+                            <li>Usar CDNs para contenido estático</li>
+                            <li>Implementar rate limiting</li>
+                            <li>Particionar bases de datos (sharding)</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4>🔄 Disponibilidad</h4>
+                        <ul>
+                            <li>Redundancia en múltiples regiones</li>
+                            <li>Circuit breakers para tolerancia a fallos</li>
+                            <li>Health checks automatizados</li>
+                            <li>Rollback automático en despliegues</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4>🎯 Performance</h4>
+                        <ul>
+                            <li>Optimización de consultas de base de datos</li>
+                            <li>Compresión de respuestas</li>
+                            <li>Lazy loading de recursos</li>
+                            <li>Monitoreo de métricas en tiempo real</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="exercise-box">
+                <h3>🎯 Proyecto Final: Tu Propia API</h3>
+                <p>Diseña y planifica una API para resolver un problema real:</p>
+                
+                <div class="form-grid-auth">
+                    <div>
+                        <h4>Tipo de Aplicación</h4>
+                        <select id="appType" class="interactive-input">
+                            <option value="">Selecciona...</option>
+                            <option value="social">Red Social</option>
+                            <option value="ecommerce">E-commerce</option>
+                            <option value="health">Salud/Fitness</option>
+                            <option value="education">Educación</option>
+                            <option value="finance">Fintech</option>
+                            <option value="custom">Personalizada</option>
+                        </select>
+                    </div>
+                    <div>
+                        <h4>Nombre del Proyecto</h4>
+                        <input type="text" id="projectName" class="interactive-input" placeholder="Mi Proyecto API">
+                    </div>
+                </div>
+                
+                <h4>Descripción del Problema a Resolver:</h4>
+                <textarea id="problemDescription" class="interactive-input" rows="3" placeholder="Describe el problema que tu API va a resolver..."></textarea>
+                
+                <button class="btn btn-success" onclick="generateAPIDesign()">Generar Diseño de API</button>
+                
+                <div class="result-box" id="finalProjectResult"></div>
+            </div>
+
+            <div class="quiz-container">
+                <h3>📋 Quiz Final: Conocimientos Adquiridos</h3>
+                <div id="finalQuiz">
+                    <div class="quiz-question">¿Cuál es la principal ventaja de los microservicios?</div>
+                    <label class="quiz-option" onclick="checkFinalAnswer(this, false)">
+                        <input type="radio" name="final1"> Son más fáciles de desarrollar
+                    </label>
+                    <label class="quiz-option" onclick="checkFinalAnswer(this, true)">
+                        <input type="radio" name="final1"> Permiten escalabilidad independiente
+                    </label>
+                    <label class="quiz-option" onclick="checkFinalAnswer(this, false)">
+                        <input type="radio" name="final1"> Requieren menos recursos
+                    </label>
+                </div>
+                
+                <div id="quizScore" class="result-box hidden"></div>
+            </div>
+
+            <div class="tip-box">
+                <strong>🎉 ¡Felicitaciones!</strong> Has completado el tutorial de servicios web. Los próximos pasos recomendados son:
+                <ul>
+                    <li>🚀 Practica creando APIs con diferentes frameworks (Express, FastAPI, Spring)</li>
+                    <li>💾 Experimenta con bases de datos (MongoDB, PostgreSQL, Redis)</li>
+                    <li>🐳 Aprende sobre contenedores y orquestación (Docker, Kubernetes)</li>
+                    <li>⚡ Estudia patrones avanzados (Event Sourcing, CQRS, GraphQL)</li>
+                    <li>📊 Profundiza en observabilidad y monitoring (Prometheus, Grafana)</li>
+                    <li>🔒 Implementa seguridad avanzada (OAuth 2.0, JWT, Rate Limiting)</li>
+                    <li>🌐 Explora arquitecturas serverless (AWS Lambda, Vercel Functions)</li>
+                </ul>
+            </div>
+        </section>
+
+        <div class="navigation-buttons">
+            <button class="btn hidden" onclick="previousSection()" id="prevBtn">← Anterior</button>
+            <button class="btn btn-success" onclick="nextSection()" id="nextBtn">Siguiente →</button>
+        </div>
+
+        <!-- Navegación Inferior -->
+        <div class="bottom-navigation">
+            <h3>🧭 Navegar por el Manual</h3>
+            <div class="bottom-nav-links">
+                <a href="index.html" class="nav-link">🏠 Inicio</a>
+                <a href="html.html" class="nav-link">📄 HTML</a>
+                <a href="php.html" class="nav-link">🐘 PHP</a>
+                <a href="php_poo.html" class="nav-link">� POO con PHP</a>
+                <a href="javascript.html" class="nav-link">⚡ JavaScript</a>
+                <a href="xml.html" class="nav-link">📋 XML</a>
+                <a href="ajax.html" class="nav-link">🔄 AJAX</a>
+                <a href="servicios.html" class="nav-link active">🌐 Servicios Web</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentSection = 0;
+        const totalSections = 8;
+        let userToken = null;
+        let envVars = {
+            development: {},
+            staging: {},
+            production: {}
+        };
+        let endpoints = [];
+        let microservices = [];
+        let quizScore = 0;
+
+        function showSection(index) {
+            // Ocultar todas las secciones con efecto fade
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Mostrar sección seleccionada con efecto
+            const targetSection = document.getElementById(`section-${index}`);
+            setTimeout(() => {
+                targetSection.classList.add('active');
+                targetSection.classList.add('fade-in');
+            }, 100);
+            
+            // Actualizar botones de navegación
+            document.querySelectorAll('.nav-btn').forEach((btn, i) => {
+                btn.classList.toggle('active', i === index);
+            });
+            
+            currentSection = index;
+            updateProgress();
+            updateNavigationButtons();
+
+            // Scroll suave al inicio de la sección
+            targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function updateProgress() {
+            const progress = ((currentSection + 1) / totalSections) * 100;
+            document.getElementById('progressFill').style.width = `${progress}%`;
+        }
+
+        function updateNavigationButtons() {
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            
+            if (currentSection > 0) {
+                prevBtn.classList.remove('hidden');
+            } else {
+                prevBtn.classList.add('hidden');
+            }
+            
+            nextBtn.textContent = currentSection === totalSections - 1 ? 'Finalizar' : 'Siguiente →';
+        }
+
+        function nextSection() {
+            if (currentSection < totalSections - 1) {
+                showSection(currentSection + 1);
+            } else {
+                alert('¡Felicitaciones! Has completado el tutorial de servicios web. 🎉');
+            }
+        }
+
+        function previousSection() {
+            if (currentSection > 0) {
+                showSection(currentSection - 1);
+            }
+        }
+
+        function checkAnswer(element, isCorrect) {
+            // Limpiar respuestas anteriores
+            element.parentNode.querySelectorAll('.quiz-option').forEach(option => {
+                option.classList.remove('correct', 'incorrect');
+            });
+            
+            // Marcar respuesta
+            if (isCorrect) {
+                element.classList.add('correct');
+            } else {
+                element.classList.add('incorrect');
+                // Mostrar respuesta correcta
+                element.parentNode.querySelector('.quiz-option input[type="radio"]').closest('.quiz-option').classList.add('correct');
+            }
+        }
+
+        function testApiCode() {
+            const code = document.getElementById('apiCode').value;
+            const result = document.getElementById('apiResult');
+            
+            // Simulación simple de prueba de código
+            if (code.includes('nombre:') && code.includes('precio:')) {
+                result.innerHTML = `
+                    <div style="color: green;">✅ ¡Código correcto!</div>
+                    <div>Respuesta simulada:</div>
+                    <pre>{
+  "id": "123",
+  "nombre": "Producto de prueba",
+  "precio": 99.99
+}</pre>`;
+            } else {
+                result.innerHTML = `<div style="color: red;">❌ El código necesita incluir 'nombre' y 'precio' en la respuesta.</div>`;
+            }
+        }
+
+        function simulateApiCall() {
+            const method = document.getElementById('methodSelect').value;
+            const endpoint = document.getElementById('endpointInput').value;
+            const response = document.getElementById('apiResponse');
+            
+            // Simulación de respuestas
+            const responses = {
+                'GET /usuarios/123': {
+                    id: 123,
+                    nombre: 'Ana García',
+                    email: 'ana@email.com',
+                    activo: true
+                },
+                'GET /productos/456': {
+                    id: 456,
+                    nombre: 'Smartphone',
+                    precio: 699.99,
+                    stock: 25
+                },
+                'POST /usuarios': {
+                    mensaje: 'Usuario creado exitosamente',
+                    id: 124
+                }
+            };
+            
+            const key = `${method} ${endpoint}`;
+            const mockResponse = responses[key] || { mensaje: 'Endpoint no encontrado', status: 404 };
+            
+            response.textContent = JSON.stringify(mockResponse, null, 2);
+        }
+
+        async function fetchUserData() {
+            const result = document.getElementById('fetchResult');
+            result.innerHTML = '⏳ Cargando...';
+            result.classList.add('loading');
+            
+            try {
+                // Simular delay de red
+                await new Promise(resolve => setTimeout(resolve, 1000));
+                
+                const mockUser = {
+                    id: Math.floor(Math.random() * 1000),
+                    name: 'Usuario de Prueba',
+                    email: 'usuario@test.com',
+                    phone: '+1-234-567-8900',
+                    website: 'test.com'
+                };
+                
+                result.classList.remove('loading');
+                result.innerHTML = `
+                    <div style="color: green;">✅ Datos obtenidos:</div>
+                    <pre>${JSON.stringify(mockUser, null, 2)}</pre>
+                `;
+            } catch (error) {
+                result.classList.remove('loading');
+                result.innerHTML = `<div style="color: red;">❌ Error: ${error.message}</div>`;
+            }
+        }
+
+        async function fetchPostData() {
+            const result = document.getElementById('fetchResult');
+            result.innerHTML = '⏳ Cargando...';
+            result.classList.add('loading');
+            
+            try {
+                await new Promise(resolve => setTimeout(resolve, 800));
+                
+                const mockPost = {
+                    id: Math.floor(Math.random() * 100),
+                    title: 'Post de ejemplo',
+                    body: 'Este es el contenido del post de prueba...',
+                    userId: Math.floor(Math.random() * 10)
+                };
+                
+                result.classList.remove('loading');
+                result.innerHTML = `
+                    <div style="color: green;">✅ Post obtenido:</div>
+                    <pre>${JSON.stringify(mockPost, null, 2)}</pre>
+                `;
+            } catch (error) {
+                result.classList.remove('loading');
+                result.innerHTML = `<div style="color: red;">❌ Error: ${error.message}</div>`;
+            }
+        }
+
+        function addEndpoint() {
+            const method = document.getElementById('httpMethod').value;
+            const endpoint = document.getElementById('endpoint').value;
+            const description = document.getElementById('operationDesc').value;
+            
+            if (!endpoint || !description) {
+                alert('Por favor completa todos los campos');
+                return;
+            }
+            
+            endpoints.push({ method, endpoint, description });
+            
+            const result = document.getElementById('endpointsResult');
+            result.innerHTML = `
+                <h4>API Endpoints Diseñados:</h4>
+                ${endpoints.map(ep => `
+                    <div style="margin: 10px 0; padding: 10px; background: #f8f9fa; border-radius: 5px;">
+                        <strong>${ep.method}</strong> ${ep.endpoint}
+                        <br><small>${ep.description}</small>
+                    </div>
+                `).join('')}
+            `;
+            
+            // Limpiar campos
+            document.getElementById('endpoint').value = '';
+            document.getElementById('operationDesc').value = '';
+        }
+
+        function clearEndpoints() {
+            endpoints = [];
+            document.getElementById('endpointsResult').innerHTML = '';
+        }
+
+        function simulateLogin() {
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            const result = document.getElementById('authResult');
+            
+            if (!email || !password) {
+                result.innerHTML = '<div style="color: red;">❌ Email y contraseña requeridos</div>';
+                return;
+            }
+            
+            // Simulación de login exitoso
+            userToken = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTIzLCJlbWFpbCI6InRlc3RAZXhhbXBsZS5jb20ifQ.example';
+            
+            result.innerHTML = `
+                <div style="color: green;">✅ Login exitoso</div>
+                <div><strong>Token JWT:</strong></div>
+                <div style="font-size: 12px; word-break: break-all;">${userToken}</div>
+            `;
+        }
+
+        function testProtectedRoute() {
+            const result = document.getElementById('authResult');
+            
+            if (!userToken) {
+                result.innerHTML = '<div style="color: red;">❌ Token requerido. Inicia sesión primero.</div>';
+                return;
+            }
+            
+            result.innerHTML = `
+                <div style="color: green;">✅ Acceso autorizado a ruta protegida</div>
+                <div>Datos del perfil del usuario</div>
+            `;
+        }
+
+        function addMicroservice() {
+            const input = document.getElementById('newMicroservice');
+            const service = input.value.trim();
+            
+            if (!service) return;
+            
+            microservices.push(service);
+            
+            const result = document.getElementById('microservicesResult');
+            const newServiceDiv = document.createElement('div');
+            newServiceDiv.innerHTML = `🔧 <strong>${service}</strong> - Servicio personalizado`;
+            result.appendChild(newServiceDiv);
+            
+            input.value = '';
+        }
+
+        function addEnvVar() {
+            const env = document.getElementById('environment').value;
+            const key = document.getElementById('envKey').value;
+            const value = document.getElementById('envValue').value;
+            
+            if (!key || !value) {
+                alert('Por favor completa la variable y su valor');
+                return;
+            }
+            
+            envVars[env][key] = value;
+            
+            const result = document.getElementById('envResult');
+            result.innerHTML = `
+                <h4>Variables de Entorno - ${env.toUpperCase()}</h4>
+                <pre>${Object.entries(envVars[env]).map(([k, v]) => `${k}=${v}`).join('\n')}</pre>
+            `;
+            
+            document.getElementById('envKey').value = '';
+            document.getElementById('envValue').value = '';
+        }
+
+        function generateDockerCompose() {
+            const result = document.getElementById('envResult');
+            
+            const compose = `version: '3.8'
+services:
+  api:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+${Object.entries(envVars.production).map(([k, v]) => `      - ${k}=${v}`).join('\n')}
+    depends_on:
+      - db
+      
+  db:
+    image: postgres:13
+    environment:
+      - POSTGRES_DB=miapp
+      - POSTGRES_USER=admin
+      - POSTGRES_PASSWORD=secreto
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:`;
+            
+            result.innerHTML = `
+                <h4>docker-compose.yml generado:</h4>
+                <pre>${compose}</pre>
+            `;
+        }
+
+        function generateAPIDesign() {
+            const appType = document.getElementById('appType').value;
+            const projectName = document.getElementById('projectName').value;
+            const description = document.getElementById('problemDescription').value;
+            
+            if (!appType || !projectName || !description) {
+                alert('Por favor completa todos los campos');
+                return;
+            }
+            
+            const templates = {
+                social: {
+                    endpoints: [
+                        'GET /users/:id - Obtener perfil de usuario',
+                        'POST /posts - Crear nueva publicación',
+                        'GET /feed - Obtener feed personalizado',
+                        'POST /users/:id/follow - Seguir usuario',
+                        'GET /posts/:id/comments - Obtener comentarios'
+                    ],
+                    services: ['User Service', 'Post Service', 'Feed Service', 'Notification Service']
+                },
+                ecommerce: {
+                    endpoints: [
+                        'GET /products - Listar productos',
+                        'POST /cart/items - Agregar al carrito',
+                        'POST /orders - Crear orden',
+                        'GET /orders/:id/status - Estado del pedido',
+                        'POST /payments - Procesar pago'
+                    ],
+                    services: ['Product Service', 'Cart Service', 'Order Service', 'Payment Service', 'Inventory Service']
+                },
+                health: {
+                    endpoints: [
+                        'POST /activities - Registrar actividad',
+                        'GET /stats/:userId - Estadísticas del usuario',
+                        'POST /goals - Establecer objetivos',
+                        'GET /progress/:goalId - Progreso del objetivo'
+                    ],
+                    services: ['Activity Service', 'User Service', 'Goal Service', 'Analytics Service']
+                },
+                education: {
+                    endpoints: [
+                        'GET /courses - Listar cursos disponibles',
+                        'POST /enrollments - Inscribirse a un curso',
+                        'GET /lessons/:id - Obtener contenido de lección',
+                        'POST /submissions - Enviar tarea',
+                        'GET /progress/:userId - Progreso del estudiante'
+                    ],
+                    services: ['Course Service', 'User Service', 'Progress Service', 'Assessment Service', 'Content Service']
+                },
+                finance: {
+                    endpoints: [
+                        'GET /accounts/:id - Obtener información de cuenta',
+                        'POST /transactions - Realizar transferencia',
+                        'GET /transactions/history - Historial de transacciones',
+                        'POST /cards - Agregar tarjeta',
+                        'GET /analytics/spending - Análisis de gastos'
+                    ],
+                    services: ['Account Service', 'Transaction Service', 'Payment Service', 'Analytics Service', 'Security Service']
+                },
+                custom: {
+                    endpoints: [
+                        'GET /resources - Listar recursos',
+                        'POST /resources - Crear recurso',
+                        'PUT /resources/:id - Actualizar recurso',
+                        'DELETE /resources/:id - Eliminar recurso',
+                        'GET /users/profile - Perfil de usuario'
+                    ],
+                    services: ['Resource Service', 'User Service', 'Authentication Service', 'Notification Service']
+                }
+            };
+            
+            const template = templates[appType] || templates.custom;
+            
+            const result = document.getElementById('finalProjectResult');
+            result.innerHTML = `
+                <div style="background: #e8f5e8; padding: 20px; border-radius: 10px;">
+                    <h3>🎯 Diseño de API: ${projectName}</h3>
+                    <p><strong>Tipo:</strong> ${appType.charAt(0).toUpperCase() + appType.slice(1)}</p>
+                    <p><strong>Problema:</strong> ${description}</p>
+                    
+                    <h4>📋 Endpoints Sugeridos:</h4>
+                    <ul>
+                        ${template.endpoints.map(ep => `<li>${ep}</li>`).join('')}
+                    </ul>
+                    
+                    <h4>🔧 Microservicios Recomendados:</h4>
+                    <ul>
+                        ${template.services.map(service => `<li>${service}</li>`).join('')}
+                    </ul>
+                    
+                    <h4>🚀 Próximos Pasos:</h4>
+                    <ol>
+                        <li>Define el esquema de la base de datos</li>
+                        <li>Implementa la autenticación y autorización</li>
+                        <li>Crea los microservicios básicos</li>
+                        <li>Implementa la comunicación entre servicios</li>
+                        <li>Añade monitoreo y logging</li>
+                        <li>Configura el despliegue automatizado</li>
+                        <li>Implementa pruebas automatizadas</li>
+                    </ol>
+                </div>
+            `;
+        }
+
+        function checkFinalAnswer(element, isCorrect) {
+            // Limpiar respuestas anteriores
+            element.parentNode.querySelectorAll('.quiz-option').forEach(option => {
+                option.classList.remove('correct', 'incorrect');
+            });
+            
+            // Marcar respuesta
+            if (isCorrect) {
+                element.classList.add('correct');
+                quizScore++;
+            } else {
+                element.classList.add('incorrect');
+                // Mostrar respuesta correcta
+                element.parentNode.querySelector('.quiz-option[onclick*="true"]').classList.add('correct');
+            }
+        }
+
+        // Inicializar al cargar la página
+        document.addEventListener('DOMContentLoaded', function() {
+            showSection(0);
+            formatCodeBlocks();
+            addSmoothTransitions();
+        });
+
+        function formatCodeBlocks() {
+            const codeBlocks = document.querySelectorAll('.code-block');
+            codeBlocks.forEach(block => {
+                const content = block.textContent.trim();
+                const lines = content.split('\n');
+                
+                // Crear el contenedor de código
+                const codeContent = document.createElement('div');
+                codeContent.className = 'code-content';
+                
+                // Añadir cada línea con numeración
+                lines.forEach(line => {
+                    const lineElement = document.createElement('span');
+                    lineElement.className = 'code-line';
+                    lineElement.textContent = line || ' '; // Línea vacía si no hay contenido
+                    codeContent.appendChild(lineElement);
+                });
+                
+                // Reemplazar el contenido original
+                block.innerHTML = '';
+                block.appendChild(codeContent);
+            });
+        }
+
+        function addSmoothTransitions() {
+            // Añadir clase fade-in a elementos cuando entran en viewport
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('fade-in');
+                    }
+                });
+            }, observerOptions);
+
+            // Observar elementos importantes
+            document.querySelectorAll('.concept-box, .example-box, .exercise-box').forEach(el => {
+                observer.observe(el);
+            });
+        }
+    </script>
+</body>
+</html>
+                    </ul>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>
